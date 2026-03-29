@@ -1,0 +1,2302 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Introduction to the Java Language and the Spring Ecosystem">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/en-java-spring-dec-2015/course-introduction-to-the-jdbc-api.html">
+      
+      
+        <link rel="prev" href="course-introduction-to-the-spring-framework.html">
+      
+      
+        <link rel="next" href="td-implementation-of-the-dao-layer-of-the-td-using-the-jdbc-api.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>6. [Course]: Introduction to the JDBC API - Introduction to the Java Language and the Spring Ecosystem</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Introduction to the Java Language and the Spring Ecosystem";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#6-course-introduction-to-the-jdbc-api" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Introduction to the Java Language and the Spring Ecosystem" class="md-header__button md-logo" aria-label="Introduction to the Java Language and the Spring Ecosystem" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introduction to the Java Language and the Spring Ecosystem
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6. [Course]: Introduction to the JDBC API
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/en-java-spring-dec-2015" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Introduction to the Java Language and the Spring Ecosystem" class="md-nav__button md-logo" aria-label="Introduction to the Java Language and the Spring Ecosystem" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introduction to the Java Language and the Spring Ecosystem
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/en-java-spring-dec-2015" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="assignment-the-problem.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. [Assignment]: The Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-classes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. [TD]: Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-layered-architectures.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. [TD]: Layered architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-introduction-to-the-spring-framework.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. [Course]: Introduction to the Spring Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. [Course]: Introduction to the JDBC API
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="course-introduction-to-the-jdbc-api.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. [Course]: Introduction to the JDBC API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Support
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63-steps-for-operating-a-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Steps for operating a database
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3. Steps for operating a database">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#631-step-1-loading-the-jdbc-driver-into-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.1. Step 1 - Loading the JDBC driver into memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#632-step-2-opening-a-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.2. Step 2 - Opening a connection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#634-step-3-issuing-sql-statements-insert-update-delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.4. Step 3 - Issuing SQL statements [INSERT, UPDATE, DELETE]
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64-a-sample-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. A sample project
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.4. A sample project">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#641-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.1. Support
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#642-the-database-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.2. The Database Used
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#643-the-eclipse-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.3. The Eclipse Project
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#645-the-static-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.5. The [Static] class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#646-the-skeleton-of-the-main-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.6. The skeleton of the main class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#647-deleting-the-contents-of-the-products-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.7. Deleting the contents of the products table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#648-creating-the-contents-of-the-products-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.8. Creating the contents of the products table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#649-displaying-the-contents-of-the-products-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.9. Displaying the contents of the products table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6410-updating-the-table-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.10. Updating the table contents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6411-role-of-the-transaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.11. Role of the transaction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6412-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.12. Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65-using-a-datasource-data-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5. Using a [DataSource] data source
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.5. Using a [DataSource] data source">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#651-the-eclipse-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5.1. The Eclipse Project
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-implementation-of-the-dao-layer-of-the-td-using-the-jdbc-api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. [TD]: Implementation of the [DAO] layer of the TD using the JDBC API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-the-business-layer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. [TD]: The [business] layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-implementation-of-the-ui-layer-with-a-console-program.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. [TD]: Implementation of the [ui] layer with a console program
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="assignment-implementation-of-the-ui-layer-using-a-swing-interface--.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. [Assignment]: Implementation of the [ui] layer using a Swing interface- 
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-managing-relational-databases-with-spring-data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. [Course]: Managing Relational Databases with Spring Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-implementation-of-the-dao-layer-of-the-td-using-spring-data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. [TD]: Implementation of the [DAO] layer of the TD using [Spring Data]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-exposing-a-database-on-the-web-with-spring-mvc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. [Course]: Exposing a Database on the Web with Spring MVC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-web-exposure-of-the-business-layer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. [TD]: Web exposure of the [business] layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-creating-a-client-for-the-web-service.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. [TD]: Creating a client for the web service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-securing-access-to-a-web-service-with-spring-security.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. [Course]: Securing access to a web service with Spring Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-securing-the-web-server--json-for-elections.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. [TD]: Securing the web server / JSON for elections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-cross-origin-resource-sharing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. [Course]: Cross-Origin Resource Sharing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-cross-origin-resource-sharing-cors.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. [TD] Cross-Origin Resource Sharing (CORS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="asynchronous-programming-with-rxjava.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Asynchronous Programming with RxJava
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conclusion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="appendices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Appendices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a id="refheading22673565848973"></a></p>
+<h1 id="6-course-introduction-to-the-jdbc-api">6. <span style="color: #365f91">[Course]: Introduction to the JDBC API</span></h1>
+<p><strong>Keywords</strong>: relational databases, JDBC API, SQLException.</p>
+<p><a id="refheading1217121037674463"></a></p>
+<h2 id="61-support">6.1. <span style="color: #4f81bd">Support</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000BD00000096518BC439.png" style="display:inline-block; margin:4px;width:3.5cm;height:2.778cm;" class="odt-zoomable" data-zoom-src="images/10000000000000BD00000096518BC439.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000E3000001337D6BE978.png" style="display:inline-block; margin:4px;width:4.2cm;height:5.68cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E3000001337D6BE978.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000F60000015AF428CA9B.png" style="display:inline-block; margin:4px;width:4.56cm;height:6.414cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F60000015AF428CA9B.png" /></td></tr></table>
+
+<p><a id="refheading174544695066931"></a></p>
+<p>The folder [support / chap-06] contains the Eclipse projects for this chapter.</p>
+<p><a id="refheading59231820156038"></a></p>
+<h2 id="62-architecture">6.2. <span style="color: #4f81bd">Architecture</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000051B00000107553F3249.png" style="display:inline-block; margin:4px;width:17.291cm;height:3.478cm;" class="odt-zoomable" data-zoom-src="images/100000000000051B00000107553F3249.png" /></td></tr></table>
+
+<p>The JDBC (Java Database Connectivity) layer is a universal database access interface. It always presents the same interface to the [DAO] layer. If you change the DBMS, you simply need to change the JDBC driver. The [DAO] layer remains unchanged.</p>
+<p><a id="refheading440392216381043"></a></p>
+<h2 id="63-steps-for-operating-a-database">6.3. <span style="color: #4f81bd">Steps for operating a database</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000051A000000FFD776E479.png" style="display:inline-block; margin:4px;width:17.277cm;height:3.373cm;" class="odt-zoomable" data-zoom-src="images/100000000000051A000000FFD776E479.png" /></td></tr></table>
+
+<p><a id="refheading592518201560381"></a></p>
+<p>In the architecture above, operating a database via the console program involves the following steps:</p>
+<ol>
+  <li>loading the database’s JDBC driver;
+  </li>
+  <li>opening a connection to the database;
+  </li>
+  <li>executing an SQL statement on the database and processing the results of the SQL statement;
+  </li>
+  <li>closing the connection;
+  </li>
+</ol>
+
+<p>Step 1 is performed only once. Steps 2–4 are performed repeatedly. Note that connections are not left open; they are closed as soon as they are no longer needed.</p>
+<p><a id="refheading251880391218965"></a></p>
+<h3 id="631-step-1-loading-the-jdbc-driver-into-memory">6.3.1. <span style="color: #4f81bd">Step 1 - Loading the JDBC driver into memory</span></h3>
+<p><a id="refheading592718201560381"></a><u>The code</u></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Loading the JDBC driver</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            Class.</span><span style="font-style:italic;color:#000000">forName</span><span style="color:#000000">(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">JDBC driver class name</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ClassNotFoundException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            // handle the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<p>The purpose of the operation on line 3 is to load the database’s JDBC driver into memory. This operation only needs to be performed once. However, repeating it does not cause an error. The JDBC driver class is searched for in the project’s classpath. Therefore, in the Eclipse project, the [jar] file containing the JDBC driver class must have been included in the project’s classpath.</p>
+<p><a id="refheading251882391218965"></a></p>
+<h3 id="632-step-2-opening-a-connection">6.3.2. <span style="color: #4f81bd">Step 2 - Opening a connection</span></h3>
+<p><a id="refheading592918201560381"></a>Once the JDBC driver is in place, we instruct it to open a connection to the database:</p>
+<p><u>The code</u></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">spring.jdbc;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.sql.Connection;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.sql.DriverManager;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.sql.PreparedStatement;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.sql.ResultSet;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.sql.SQLException;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">IntroJdbc01 {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">        Connection </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        PreparedStatement </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        ResultSet </span><span style="color:#6a3e3e">rs </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Open connection</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= DriverManager.</span><span style="font-style:italic;color:#000000">getConnection</span><span style="color:#000000">(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">url</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">user</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">passwd</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">            ...</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">         </span><span style="color:#3f7f5f">// close the connection</span></span>
+<span class="odt-code-line"><span style="color:#000000">         </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">connection </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.close();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e2</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#3f7f5f">// handle the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">                ...</span></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">         }</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>Lines 3–7: The classes that implement the JDBC interface are all in the [java.sql] package. Furthermore, in the event of an error, they all throw a [SQLException] (lines 19, 27). This exception derives from the [Exception] class and is a so-called checked exception: you must use a try/catch block to handle it, or alternatively, choose not to handle it and indicate that the method allows the exception to propagate by adding [throws SQLException] to the method signature;
+  </li>
+  <li>Line 17: [DriverManager.getConnection] is a static method that takes three parameters:
+    <ul>
+      <li>[url]: the database URL. This is a string that depends on the database being used. For MySQL, it is in the form [<i><span style="color: #2a00ff">jdbc:mysql://localhost:3306/db_name</span></i>];
+      </li>
+      <li>[user]: the connection owner;
+      </li>
+      <li>[passwd]: the user&#x27;s password;
+      </li>
+    </ul>
+  </li>
+  <li>lines 24–30: the connection must be closed in the [finally] clause so that it is closed regardless of whether an exception occurs or not.
+<a id="refheading251884391218965"></a>
+
+### 6.3.3. <span style="color: #4f81bd">Step 3 - Executing SQL [SELECT] Statements</span>
+
+  </li>
+</ul>
+
+<p><a id="refheading593118201560381"></a>Once a connection is established, SQL commands can be executed. The way read commands [SELECT] are handled differs from that used for update operations [UPDATE, INSERT, DELETE]. We’ll start with [SELECT] SQL commands:</p>
+<p><u><strong>The code</strong></u></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="color:#000000">Connection </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        PreparedStatement </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        ResultSet </span><span style="color:#6a3e3e">rs </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Open connection</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= DriverManager.</span><span style="font-style:italic;color:#000000">getConnection</span><span style="color:#000000">(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">url</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">user</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">passwd</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Start transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.setAutoCommit(</span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Set to read-only mode</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.setReadOnly(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// read the [PRODUCTS] table</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.prepareStatement(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">&quot;</span><span style="font-weight:bold;font-style:italic;color:#2a00ff">SELECT ID, NAME, CATEGORY, PRICE, DESCRIPTION FROM PRODUCTS</span><span style="font-weight:bold;font-style:italic;color:#0000c0">&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">rs </span><span style="color:#000000">= </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.executeQuery();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;List of products: &quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">while </span><span style="color:#000000">(</span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.next()) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">                System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Product(</span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getInt(1), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getString(2), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getInt(3), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getDouble(4), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getString(5)));</span></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// commit transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.commit();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">             </span><span style="font-style:italic;color:#000000">doCatchException(connection, e1);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the finally block</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">rs</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">ps</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">doFinally(ResultSet </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">, PreparedStatement </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">, Connection </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#3f7f5f">....</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>Lines 8, 10: opening a transaction (line 8) in read-only mode (line 10). A transaction is a sequence of SQL statements that either all succeed or all fail. Thus, in a transaction containing N SQL statements, if the (I+1)th statement fails, then the preceding I statements will be rolled back. For a read operation, a transaction is not necessary. However, creating a read-only transaction can allow certain DBMSs to perform certain optimizations;
+  </li>
+  <li>Line 12: use of a [PreparedStatement]. A [PreparedStatement] normally has parameters denoted by the character ?. Here, it does not. A [PreparedStatement] is a statement prepared by the DBMS. This preparation has a cost and is performed only once. This prepared statement is then executed by the DBMS with actual parameters that replace the formal parameters ?. Note that it is preferable to specify the desired columns rather than using the * notation to retrieve all columns. By specifying the column names, their values can then be retrieved based on their position in the SELECT statement;
+  </li>
+  <li>Line 13: execution of the [PreparedStatement]. A [ResultSet] object is retrieved;
+  </li>
+</ul>
+
+<p>A [ResultSet] object represents a table, i.e., a set of rows and columns. At any given time, we have access to only one row of the table, called the current row. When the [ResultSet] is initially created, there is no current row. We must perform a [ResultSet.next()] operation to obtain it. The signature of the <em>next</em> method is as follows:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">    boolean next()</span></span>
+</code></pre></div>
+
+<p>This method attempts to move to the next row of the [ResultSet] and returns <em>true</em> if successful, <em>false</em> otherwise. If successful, the next row becomes the new current row. The previous row is lost and cannot be retrieved.</p>
+<p>The [ResultSet] table has columns named labelCol1, labelCol2, ... as specified in the executed [SELECT] query. With the query:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="font-weight:bold;font-style:italic;color:#2a00ff">SELECT ID as myId, NAME as myName, CATEGORY as myCategory, PRICE as myPrice, DESCRIPTION as myDescription FROM PRODUCTS</span></span>
+</code></pre></div>
+
+<ul>
+  <li>the [ID] column will go into a column in the [ResultSet] named [myId];
+  </li>
+  <li>the [NAME] column will go into a column in the [ResultSet] named [myName];
+  </li>
+  <li>...
+  </li>
+</ul>
+
+<p>In the example above, the identifiers [myCol] are called <strong>column labels</strong>. Without these labels, the names of the [ResultSet] columns depend on the DBMS. When the [SELECT] operates on a single table, the column labels will by default be the names of the columns requested by the SELECT. The problem arises when the [SELECT] operates on multiple tables and those tables contain identical column names, as in the following example:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="font-weight:bold;font-style:italic;color:#2a00ff">SELECT PRODUCTS.NAME, CATEGORIES.NAME FROM PRODUCTS, CATEGORIES WHERE PRODUCTS.CATEGORY_ID=CATEGORIES.ID</span></span>
+</code></pre></div>
+
+<p>Assuming that the [PRODUCTS] table has a foreign key to the [CATEGORIES] table, represented by the relationship [PRODUCTS].CATEGORY_ID --&gt; [CATEGORIES].ID, and that both the [PRODUCTS] and [CATEGORIES] tables have a [NAME] field. In this case, the names given in the [ResultSet] to the columns [<strong><em><span style="color: #2a00ff">PRODUCTS.NAME</span></em></strong>] and [<strong><em><span style="color: #2a00ff">CATEGORIES.NAME</span></em></strong>] depend on the DBMS. For portability between DBMSs, column labels must therefore be used here, and we will write:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="font-weight:bold;font-style:italic;color:#2a00ff">SELECT PRODUCTS.NAME </span><span style="font-weight:bold;font-style:italic;background-color:#ffccff;color:#2a00ff">as p_NAME</span><span style="font-weight:bold;font-style:italic;color:#2a00ff">, CATEGORIES.NAME </span><span style="font-weight:bold;font-style:italic;background-color:#ffccff;color:#2a00ff">as c_NAME </span><span style="font-weight:bold;font-style:italic;color:#2a00ff">FROM PRODUCTS, CATEGORIES WHERE PRODUCTS.CATEGORY_ID=CATEGORIES.ID</span></span>
+</code></pre></div>
+
+<p>To access the various fields of the current row in the [ResultSet], the following methods are available:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">Type getType(&quot;labelColi&quot;) </span></span>
+</code></pre></div>
+
+<p>to retrieve the column named &quot;labelColi&quot; from the current row, i.e., the column in the [SELECT] statement with that label. <em>Type</em> refers to the data type of the <em>&quot;labelColi&quot;</em> field. The following [getType] methods can be used: getInt, getLong, getString, getDouble, getFloat, getDate, ... Instead of using the column name, you can use its position in the executed [SELECT] query:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">Type getType(i) </span></span>
+</code></pre></div>
+
+<p>where i is the index of the desired column (i&gt;=1).</p>
+<ul>
+  <li>lines 15–17: retrieval of values read from the database;
+  </li>
+  <li>line 19: the transaction is validated (also known as committed). This terminates it and releases the resources that the DBMS had allocated for it;
+  </li>
+  <li>line 25: resources are released in the [finally] block. This calls the following [doFinally] method:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">doFinally(ResultSet </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">, PreparedStatement </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">, Connection </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// close ResultSet</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">rs </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.close();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Close [PreparedStatement]</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">ps </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.close();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e2</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">connection </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#3f7f5f">// close the connection</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.close();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e3</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">                // handle the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+</code></pre></div>
+
+<ul>
+  <li>lines 3-9: close the [ResultSet];
+  </li>
+  <li>lines 11–17: close the [PreparedStatement];
+  </li>
+  <li>lines 18–27: closing the connection;
+  </li>
+</ul>
+
+<p>The closures in lines 3–17 seem redundant since the connection is closed in lines 18–25. In fact, in some cases they are not redundant, and it is recommended to leave them [<a href="http://stackoverflow.com/questions/4507440/must-jdbc-resultsets-and-statements-be-closed-separately-although-the-connection"><u><span style="color: #0563c1">http://stackoverflow.com/questions/4507440/must-jdbc-resultsets-and-statements-be-closed-separately-although-the-connection</span></u></a>].</p>
+<ul>
+  <li>Line 22: The exception is handled by the following [doCatchException] method:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static void </span><span style="color:#000000">doCatchException(Connection </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">, Throwable </span><span style="color:#6a3e3e">th</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// roll back transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">connection </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.rollback();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e2</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// </span><span style="color:#000000">handle the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>lines 4–6: the transaction is rolled back. This terminates it, and the DBMS can release the resources allocated to it;
+  </li>
+</ul>
+
+<p><a id="refheading251886391218965"></a></p>
+<h3 id="634-step-3-issuing-sql-statements-insert-update-delete">6.3.4. <span style="color: #4f81bd">Step 3 - Issuing SQL statements [INSERT, UPDATE, DELETE]</span></h3>
+<p><a id="refheading593318201560381"></a>SQL statements [INSERT, UPDATE, DELETE] are update operations: they modify the database but do not return any rows. The only information returned is the number of rows affected by the update operation.</p>
+<p><u><strong>The code</strong></u></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="color:#000000">Connection </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        PreparedStatement </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// open connection</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= DriverManager.</span><span style="font-style:italic;color:#000000">getConnection</span><span style="color:#000000">(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">url</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">user</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">passwd</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// start transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.setAutoCommit(</span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// in read/write mode</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connexion</span><span style="color:#000000">.setReadOnly(</span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Update the table</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.prepareStatement(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">&quot;</span><span style="font-weight:bold;font-style:italic;color:#2a00ff">UPDATE PRODUCTS SET PRICE=PRICE*1.1 WHERE CATEGORY=?</span><span style="font-weight:bold;font-style:italic;color:#0000c0">&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// category 1</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.setInt(1, 10);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// execute</span></span>
+<span class="odt-code-line"><span style="color:#000000">            int rows = </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.executeUpdate();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// commit transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.commit();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doCatchException</span><span style="color:#000000">(</span><span style="color:#6a3e3e">connection</span><span style="color:#000000">, </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the finally block</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+</code></pre></div>
+
+<ul>
+  <li>line 9: the connection is used for reading and writing;
+  </li>
+  <li>line 11: a [PreparedStatement] with 1 parameter (represented by ?). There can be multiple parameters. They are numbered starting from 1;
+  </li>
+  <li>line 13: its value is assigned to the single parameter. The first parameter of [setType] is the parameter’s position in the [PreparedStatement] (1, 2, ...) and the second is the value assigned to it. You can use the methods [setInt, setLong, setFloat, setDouble, setString, setDate, ...];
+  </li>
+  <li>line 15: the [executeUpdate] method is used, not [executeQuery], which is reserved for SELECT statements. The method returns the number of rows affected by the operation. May be 0.
+  </li>
+  <li>line 17: the transaction is committed;
+<a id="refheading251888391218965"></a>
+
+### 6.3.5. <span style="color: #4f81bd">Step 4 - Closing the connection</span>
+
+  </li>
+</ul>
+
+<p><a id="refheading593518201560381"></a>A connection must be closed as quickly as possible in a multi-user environment because a DBMS accepts a limited number of open connections. In the previous examples, it was closed in the [finally] clause of the SQL operations so that it would be closed regardless of whether an exception occurred or not.</p>
+<p><a id="refheading59371820156038"></a></p>
+<h2 id="64-a-sample-project">6.4. <span style="color: #4f81bd">A sample project</span></h2>
+<p><a id="refheading251890391218965"></a></p>
+<h3 id="641-support">6.4.1. <span style="color: #4f81bd">Support</span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000546000002946CF3B768.png" style="display:inline-block; margin:4px;width:17.859cm;height:8.731cm;" class="odt-zoomable" data-zoom-src="images/1000000000000546000002946CF3B768.png" /></td></tr></table>
+
+<p>The [support / chap5] folder contains the Eclipse projects for this chapter [1, 2]. The [database] folder contains the SQL script for creating the sample MySQL database for this chapter [1, 3].</p>
+<p><a id="refheading59391820156038"></a></p>
+<h3 id="642-the-database-used">6.4.2. <span style="color: #4f81bd">The Database Used</span></h3>
+<p>The following examples use the following MySQL database:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000268000000DD9250EEBF.png" style="display:inline-block; margin:4px;width:11.411cm;height:4.094cm;" class="odt-zoomable" data-zoom-src="images/1000000000000268000000DD9250EEBF.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>[ID]: primary key in AUTO_INCREMENT mode (if no primary key is specified, the DBMS generates it);
+  </li>
+  <li>[NAME]: product name—unique;
+  </li>
+  <li>[CATEGORY]: category number;
+  </li>
+  <li>[PRICE]: its price;
+  </li>
+  <li>[DESCRIPTION]: a description of the product;
+  </li>
+</ul>
+
+<p>We will create it using the [WampServer] tool as follows [1-9]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005CF000001D89A2EDB81.png" style="display:inline-block; margin:4px;width:17.999cm;height:5.713cm;" class="odt-zoomable" data-zoom-src="images/10000000000005CF000001D89A2EDB81.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000567000003F7018B2BEB.png" style="display:inline-block; margin:4px;width:17.999cm;height:13.21cm;" class="odt-zoomable" data-zoom-src="images/1000000000000567000003F7018B2BEB.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003AB0000014F988BC3D8.png" style="display:inline-block; margin:4px;width:12.423cm;height:4.433cm;" class="odt-zoomable" data-zoom-src="images/10000000000003AB0000014F988BC3D8.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003840000039CD1B2AF97.png" style="display:inline-block; margin:4px;width:11.906cm;height:12.224cm;" class="odt-zoomable" data-zoom-src="images/10000000000003840000039CD1B2AF97.png" /></td></tr></table>
+
+<p><a id="refheading59411820156038"></a></p>
+<h3 id="643-the-eclipse-project">6.4.3. <span style="color: #4f81bd">The Eclipse Project</span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000D80000010680364CDD.png" style="display:inline-block; margin:4px;width:4.001cm;height:4.852cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D80000010680364CDD.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>The project is a Maven project defined by the following [pom.xml] file:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project </span><span style="color:#000000">xmlns=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot; </span><span style="color:#7f007f">xmlns:</span><span style="color:#000000">xsi=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#7f007f">xsi:</span><span style="color:#000000">schemaLocation=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span><span style="color:#000000">4.0.0</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/modelVersion</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">istia.st.jdbc</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/groupId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">intro-jdbc-01</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/artifactId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">0.0.1-SNAPSHOT</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/version</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">mysql</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/groupId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">mysql-connector-java</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/artifactId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">5.1.34</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/version</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/dependency</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">com.fasterxml.jackson.core</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/groupId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">jackson-databind</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/artifactId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">2.5.1</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/version</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/dependency</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/dependencies</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/project</span><span style="color:#008080">&gt;</span></span>
+</code></pre></div>
+
+<ul>
+  <li>lines 8–12: the JDBC driver for the MySQL5 DBMS;
+  </li>
+  <li>lines 13–17: a library capable of handling JSON (JavaScript Object Notation) (see Section<a href="#refheading18056265679331"><u><span style="color: #0563c1"> 22.6</span></u></a>). We will use it to display the products from the database in JSON format;
+<a id="refheading59431820156038"></a>
+
+### 6.4.4. <span style="color: #4f81bd">The Product Class</span>
+
+  </li>
+</ul>
+
+<p>The [Product] class is as follows:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.jdbc;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">com.fasterxml.jackson.core.JsonProcessingException;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">com.fasterxml.jackson.databind.ObjectMapper;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">Product {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// fields</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private int </span><span style="color:#0000c0">id</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">String </span><span style="color:#0000c0">name</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private int </span><span style="color:#0000c0">category</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private double </span><span style="color:#0000c0">price</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">String </span><span style="color:#0000c0">description</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// constructors</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Product() {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Product(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">id</span><span style="color:#000000">, String </span><span style="color:#6a3e3e">name</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">category</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">double </span><span style="color:#6a3e3e">price</span><span style="color:#000000">, String </span><span style="color:#6a3e3e">description</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">id </span><span style="color:#000000">= </span><span style="color:#6a3e3e">id</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">name </span><span style="color:#000000">= </span><span style="color:#6a3e3e">name</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">category </span><span style="color:#000000">= </span><span style="color:#6a3e3e">category</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">price </span><span style="color:#000000">= </span><span style="color:#6a3e3e">price</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">description </span><span style="color:#000000">= </span><span style="color:#6a3e3e">description</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// getters and setters</span></span>
+<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// to String</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">String toString() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">return new </span><span style="color:#000000">ObjectMapper().writeValueAsString(</span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(JsonProcessingException </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">e</span><span style="color:#000000">.printStackTrace();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">return null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>Line 34: We use the JSON library to display the product&#x27;s JSON string. This produces an output similar to the following:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">List of products: </span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:1,&quot;name&quot;:&quot;NAME1&quot;,&quot;category&quot;:1,&quot;price&quot;:100.0,&quot;description&quot;:&quot;DESC1&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:2,&quot;name&quot;:&quot;NAME2&quot;,&quot;category&quot;:1,&quot;price&quot;:101.0,&quot;description&quot;:&quot;DESC2&quot;}</span></span>
+</code></pre></div>
+
+<p>The advantage of the [toString] method above is that if fields are added to or removed from the class, its [toString] method remains valid. Furthermore, if the fields themselves are objects (lists, arrays, dictionaries, user objects), JSON libraries can in turn convert them into JSON strings;</p>
+<p><a id="refheading59451820156038"></a></p>
+<h3 id="645-the-static-class">6.4.5. <span style="color: #4f81bd">The [Static] class</span></h3>
+<p>The [Static] class groups together methods containing code frequently used in the main class:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.jdbc;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.util.ArrayList;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.util.List;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">Static {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static </span><span style="color:#000000">List&lt;String&gt; getErrorsFromThrowable(Throwable </span><span style="color:#6a3e3e">th</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// retrieve the list of error messages from the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">        List&lt;String&gt; </span><span style="color:#6a3e3e">errors </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ArrayList&lt;String&gt;();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">while </span><span style="color:#000000">(</span><span style="color:#6a3e3e">th </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// error message of the throwable</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">errors</span><span style="color:#000000">.add(</span><span style="color:#6a3e3e">th</span><span style="color:#000000">.getMessage());</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// move on to the cause of the throwable</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">th </span><span style="color:#000000">= </span><span style="color:#6a3e3e">th</span><span style="color:#000000">.getCause();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// result</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#6a3e3e">errors</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">show(String </span><span style="color:#6a3e3e">title</span><span style="color:#000000">, List&lt;String&gt; </span><span style="color:#6a3e3e">messages</span><span style="color:#000000">){</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// title</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;%s: &quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">title</span><span style="color:#000000">));</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// messages</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000">(String </span><span style="color:#6a3e3e">message </span><span style="color:#000000">: </span><span style="color:#6a3e3e">messages</span><span style="color:#000000">){</span></span>
+<span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;- %s&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">message</span><span style="color:#000000">));</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>lines 8–19: returns a list of errors encapsulated in an object of type [Throwable], which is the superclass of the [Exception] class;
+  </li>
+  <li>lines 21-28: displays a list of messages on the screen;
+  </li>
+</ul>
+
+<p>This code could be in the main class because it is the only one using it here. However, we are considering a broader scenario where other classes might need this code.</p>
+<p><a id="refheading59471820156038"></a></p>
+<h3 id="646-the-skeleton-of-the-main-class">6.4.6. <span style="color: #4f81bd">The skeleton of the main class</span></h3>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.jdbc;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.sql.Connection;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.sql.DriverManager;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.sql.PreparedStatement;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.sql.ResultSet;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.sql.SQLException;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">IntroJdbc01 {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// constants</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">url </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;jdbc:mysql://localhost:3306/dbIntroJdbc&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">user </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;root&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">passwd </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">insert </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;INSERT INTO PRODUCTS(ID, NAME, CATEGORY, PRICE, DESCRIPTION) VALUES (?, ?, ?, ?, ?)&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">delete </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;DELETE FROM PRODUCTS&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">select </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;SELECT ID, NAME, CATEGORY, PRICE, DESCRIPTION FROM PRODUCTS&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">update </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;UPDATE PRODUCTS SET PRICE=PRICE*1.1 WHERE CATEGORY=?&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">insert2 </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;INSERT INTO PRODUCTS(ID, NAME, CATEGORY, PRICE, DESCRIPTION) VALUES (100,&#x27;X&#x27;,1,1,&#x27;x&#x27;)&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">main(String[] </span><span style="color:#6a3e3e">args</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Load the MySQL JDBC driver</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            Class.</span><span style="font-style:italic;color:#000000">forName</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;com.mysql.jdbc.Driver&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ClassNotFoundException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doCatchException</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;JDBC driver not found&quot;</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Clear the [PRODUCTS] table</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic">delete</span><span style="color:#000000">();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// fill it</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic">insert</span><span style="color:#000000">();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// read it</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic">select</span><span style="color:#000000">();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// update</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic">update</span><span style="color:#000000">();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic">select</span><span style="color:#000000">();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// insert two identical elements</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// The insertion should fail, and neither element is inserted because of the transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic">insert2</span><span style="color:#000000">();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// checking</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic">select</span><span style="color:#000000">();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Done</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;Work completed&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// list of products</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static void </span><span style="color:#000000">select() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// delete products</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">delete() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Add products</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">insert() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// add 2 products</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">insert2() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// update certain products</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">update() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">..</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static void </span><span style="color:#000000">doFinally(ResultSet </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">, PreparedStatement </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">, Connection </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Close ResultSet</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">rs </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.close();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Close [PreparedStatement]</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">ps </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.close();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e2</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// close the connection</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">connection </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.close();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e3</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#3f7f5f">// display error messages</span></span>
+<span class="odt-code-line"><span style="color:#000000">                Static.</span><span style="font-style:italic;color:#000000">show</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;The following errors occurred while closing the connection&quot;</span><span style="color:#000000">,</span></span>
+<span class="odt-code-line"><span style="color:#000000">                        Static.</span><span style="font-style:italic;color:#000000">getErrorsFromThrowable</span><span style="color:#000000">(</span><span style="color:#6a3e3e">e3</span><span style="color:#000000">));</span></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static void </span><span style="color:#000000">doCatchException(String </span><span style="color:#6a3e3e">title</span><span style="color:#000000">, Connection </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">, Throwable </span><span style="color:#6a3e3e">th</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display error messages</span></span>
+<span class="odt-code-line"><span style="color:#000000">        Static.</span><span style="font-style:italic;color:#000000">show</span><span style="color:#000000">(</span><span style="color:#6a3e3e">title</span><span style="color:#000000">, Static.</span><span style="font-style:italic;color:#000000">getErrorsFromThrowable</span><span style="color:#000000">(</span><span style="color:#6a3e3e">th</span><span style="color:#000000">));</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// roll back transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">connection </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.rollback();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e2</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// display error messages</span></span>
+<span class="odt-code-line"><span style="color:#000000">            Static.</span><span style="font-style:italic;color:#000000">show</span><span style="color:#000000">(</span><span style="color:#6a3e3e">title</span><span style="color:#000000">, Static.</span><span style="font-style:italic;color:#000000">getErrorsFromThrowable</span><span style="color:#000000">(</span><span style="color:#6a3e3e">e2</span><span style="color:#000000">));</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<p><a id="refheading59491820156038"></a></p>
+<h3 id="647-deleting-the-contents-of-the-products-table">6.4.7. <span style="color: #4f81bd">Deleting the contents of the products table</span></h3>
+<p>The [delete] method deletes the contents of the table:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="color:#3f7f5f">// delete products</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">delete() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        Connection </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        PreparedStatement </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Open connection</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= DriverManager.</span><span style="font-style:italic;color:#000000">getConnection</span><span style="color:#000000">(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">url</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">user</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">passwd</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// start transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.setAutoCommit(</span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// clear the [PRODUCTS] table</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.prepareStatement(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">delete</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.executeUpdate();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// commit transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.commit();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// return to default mode</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.setAutoCommit(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doCatchException</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;The following errors occurred while deleting the table contents&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">, </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the finally block</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+</code></pre></div>
+
+<p>This example uses transactions. A transaction allows you to group SQL statements that must all succeed or all be rolled back. There are four operations to be aware of:</p>
+<ul>
+  <li>starting a transaction: [<b><span style="color: #6a3e3e">connection</span></b><b><span style="color: #000000">.setAutoCommit(</span></b><b><span style="color: #7f0055">false</span></b><b><span style="color: #000000">)</span></b><span style="color: #000000">];</span>
+  </li>
+  <li><span style="color: #000000">end of a transaction successfully: [</span><b><span style="color: #6a3e3e">connection</span></b><b><span style="color: #000000">.commit()</span></b><span style="color: #000000">]. In this case, all operations performed on the database during the transaction are committed;</span>
+  </li>
+  <li><span style="color: #000000">end of a transaction with failure: [</span><b><span style="color: #6a3e3e">connection</span></b><b><span style="color: #000000">.rollback()</span></b><span style="color: #000000">]. In this case, all operations performed on the database during the transaction are rolled back;</span>
+  </li>
+  <li><span style="color: #000000">Return to [auto-commit] mode, which is the default mode for the JDBC API: [</span><b><span style="color: #6a3e3e">connection</span></b><b><span style="color: #000000">.setAutoCommit(</span></b><b><span style="color: #7f0055">true</span></b><b><span style="color: #000000">)</span></b><span style="color: #000000">]. In this mode, each SQL statement is part of a transaction. Thus, if you perform two inserts and the second one fails:</span>
+    <ul>
+      <li><span style="color: #000000">in [AutoCommit=true] mode, the first insertion remains (it was committed by the first AutoCommit);</span>
+      </li>
+      <li><span style="color: #000000">in [AutoCommit=false] mode, the first insertion is rolled back;</span>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>In our examples, whenever an exception occurs, we roll back the transaction in the [<em><span style="color: #000000">doCatchException</span></em>] method:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static void </span><span style="color:#000000">doCatchException(String </span><span style="color:#6a3e3e">title</span><span style="color:#000000">, Connection </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">, Throwable </span><span style="color:#6a3e3e">th</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display error messages</span></span>
+<span class="odt-code-line"><span style="color:#000000">        Static.</span><span style="font-style:italic;color:#000000">show</span><span style="color:#000000">(</span><span style="color:#6a3e3e">title</span><span style="color:#000000">, Static.</span><span style="font-style:italic;color:#000000">getErrorsFromThrowable</span><span style="color:#000000">(</span><span style="color:#6a3e3e">th</span><span style="color:#000000">));</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// roll back transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">connection </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="background-color:#ff950e;color:#6a3e3e">connection</span><span style="background-color:#ff950e;color:#000000">.rollback()</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e2</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// display error messages</span></span>
+<span class="odt-code-line"><span style="color:#000000">            Static.</span><span style="font-style:italic;color:#000000">show</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;Error rolling back the transaction&quot;</span><span style="color:#000000">, Static.</span><span style="font-style:italic;color:#000000">getErrorsFromThrowable</span><span style="color:#000000">(</span><span style="color:#6a3e3e">e2</span><span style="color:#000000">));</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<p><a id="refheading59511820156038"></a></p>
+<h3 id="648-creating-the-contents-of-the-products-table">6.4.8. <span style="color: #4f81bd">Creating the contents of the products table</span></h3>
+<p>The [insert] method creates the table content:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="color:#3f7f5f">// add products</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">insert() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        Connection </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        PreparedStatement </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Open connection</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= DriverManager.</span><span style="font-style:italic;color:#000000">getConnection</span><span style="color:#000000">(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">url</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">user</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">passwd</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Start transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.setAutoCommit(</span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// populate the table</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.prepareStatement(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">insert</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">i </span><span style="color:#000000">= 0; </span><span style="color:#6a3e3e">i </span><span style="color:#000000">&lt; 10; i++) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#3f7f5f">// preparation</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">n </span><span style="color:#000000">= </span><span style="color:#6a3e3e">i </span><span style="color:#000000">+ 1;</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.setInt(1, </span><span style="color:#6a3e3e">n</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.setString(2, String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;NAME%s&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">n</span><span style="color:#000000">));</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.setInt(3, </span><span style="color:#6a3e3e">n </span><span style="color:#000000">/ 5 + 1);</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.setDouble(4, 100 * (1 + (</span><span style="font-weight:bold;color:#7f0055">double</span><span style="color:#000000">) </span><span style="color:#6a3e3e">i </span><span style="color:#000000">/ 100));</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.setString(5, String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;DESC%s&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">n</span><span style="color:#000000">));</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#3f7f5f">// execution</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.executeUpdate();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// commit transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.commit();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// return to default mode</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.setAutoCommit(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doCatchException</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;The following errors occurred while creating the table content&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">, </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// process the finally block</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+</code></pre></div>
+
+<p><a id="refheading59531820156038"></a></p>
+<h3 id="649-displaying-the-contents-of-the-products-table">6.4.9. <span style="color: #4f81bd">Displaying the contents of the products table</span></h3>
+<p>The [select] method displays the table contents:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// list of products</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static void </span><span style="color:#000000">select() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        Connection </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        PreparedStatement </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        ResultSet </span><span style="color:#6a3e3e">rs </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Open connection</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= DriverManager.</span><span style="font-style:italic;color:#000000">getConnection</span><span style="color:#000000">(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">url</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">user</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">passwd</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Start transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.setAutoCommit(</span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// read the [PRODUCTS] table</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.prepareStatement(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">select</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">rs </span><span style="color:#000000">= </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.executeQuery();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;List of products: &quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">while </span><span style="color:#000000">(</span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.next()) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">                System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Product(</span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getInt(1), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getString(2), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getInt(3), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getDouble(4), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getString(5)));</span></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// commit transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.commit();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// return to default mode</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.setAutoCommit(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doCatchException</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;The following errors occurred while reading the table&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">, </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the finally block</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<p><a id="refheading59551820156038"></a></p>
+<h3 id="6410-updating-the-table-contents">6.4.10. <span style="color: #4f81bd">Updating the table contents</span></h3>
+<p>The [update] method updates certain products:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="color:#3f7f5f">// updating certain products</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">update() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        Connection </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        PreparedStatement </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Open connection</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= DriverManager.</span><span style="font-style:italic;color:#000000">getConnection</span><span style="color:#000000">(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">url</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">user</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">passwd</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// start transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.setAutoCommit(</span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Update the table</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.prepareStatement(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">update</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// category 1</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.setInt(1, 1);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// execute</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.executeUpdate();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// commit transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.commit();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// return to default mode</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.setAutoCommit(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doCatchException</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;The following errors occurred while updating the table contents&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">, </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the finally block</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+</code></pre></div>
+
+<p><a id="refheading59571820156038"></a></p>
+<h3 id="6411-role-of-the-transaction">6.4.11. <span style="color: #4f81bd">Role of the transaction</span></h3>
+<p>The [insert2] method inserts two products with the same primary key into the table, which is not allowed. Since we are in a transaction, the first insertion will be rolled back.</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="color:#3f7f5f">// Adding 2 products with the same primary keys</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">insert2() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        Connection </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        PreparedStatement </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Open connection</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= DriverManager.</span><span style="font-style:italic;color:#000000">getConnection</span><span style="color:#000000">(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">url</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">user</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">passwd</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Start transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.setAutoCommit(</span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// add 1 row</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.prepareStatement(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">insert2</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// execute</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.executeUpdate();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// add the same row a second time, so with the same primary key</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// The insertion should fail, and neither of the two records should be inserted due to the transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.executeUpdate();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// commit transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.commit();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// return to default mode</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.setAutoCommit(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doCatchException</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;The following errors occurred during insertion&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">, </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the finally block</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+</code></pre></div>
+
+<p><a id="refheading59591820156038"></a></p>
+<h3 id="6412-results">6.4.12. <span style="color: #4f81bd">Results</span></h3>
+<p>The results of executing the [main] method are as follows:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span style="color:#000000">List of products: </span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:1,&quot;name&quot;:&quot;NAME1&quot;,&quot;category&quot;:1,&quot;price&quot;:100.0,&quot;description&quot;:&quot;DESC1&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:2,&quot;name&quot;:&quot;NAME2&quot;,&quot;category&quot;:1,&quot;price&quot;:101.0,&quot;description&quot;:&quot;DESC2&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:3,&quot;name&quot;:&quot;NAME3&quot;,&quot;category&quot;:1,&quot;price&quot;:102.0,&quot;description&quot;:&quot;DESC3&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:4,&quot;name&quot;:&quot;NAME4&quot;,&quot;category&quot;:1,&quot;price&quot;:103.0,&quot;description&quot;:&quot;DESC4&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:5,&quot;name&quot;:&quot;NAME5&quot;,&quot;category&quot;:2,&quot;price&quot;:104.0,&quot;description&quot;:&quot;DESC5&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:6,&quot;name&quot;:&quot;NAME6&quot;,&quot;category&quot;:2,&quot;price&quot;:105.0,&quot;description&quot;:&quot;DESC6&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:7,&quot;name&quot;:&quot;NAME7&quot;,&quot;category&quot;:2,&quot;price&quot;:106.0,&quot;description&quot;:&quot;DESC7&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:8,&quot;name&quot;:&quot;NAME8&quot;,&quot;category&quot;:2,&quot;price&quot;:107.0,&quot;description&quot;:&quot;DESC8&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:9,&quot;name&quot;:&quot;NAME9&quot;,&quot;category&quot;:2,&quot;price&quot;:108.0,&quot;description&quot;:&quot;DESC9&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:10,&quot;name&quot;:&quot;NAME10&quot;,&quot;category&quot;:3,&quot;price&quot;:109.0,&quot;description&quot;:&quot;DESC10&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">List of products: </span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:1,&quot;name&quot;:&quot;NAME1&quot;,&quot;category&quot;:1,&quot;price&quot;:110.0,&quot;description&quot;:&quot;DESC1&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:2,&quot;name&quot;:&quot;NAME2&quot;,&quot;category&quot;:1,&quot;price&quot;:111.0,&quot;description&quot;:&quot;DESC2&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:3,&quot;name&quot;:&quot;NAME3&quot;,&quot;category&quot;:1,&quot;price&quot;:112.0,&quot;description&quot;:&quot;DESC3&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:4,&quot;name&quot;:&quot;NAME4&quot;,&quot;category&quot;:1,&quot;price&quot;:113.0,&quot;description&quot;:&quot;DESC4&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:5,&quot;name&quot;:&quot;NAME5&quot;,&quot;category&quot;:2,&quot;price&quot;:104.0,&quot;description&quot;:&quot;DESC5&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:6,&quot;name&quot;:&quot;NAME6&quot;,&quot;category&quot;:2,&quot;price&quot;:105.0,&quot;description&quot;:&quot;DESC6&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:7,&quot;name&quot;:&quot;NAME7&quot;,&quot;category&quot;:2,&quot;price&quot;:106.0,&quot;description&quot;:&quot;DESC7&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:8,&quot;name&quot;:&quot;NAME8&quot;,&quot;category&quot;:2,&quot;price&quot;:107.0,&quot;description&quot;:&quot;DESC8&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:9,&quot;name&quot;:&quot;NAME9&quot;,&quot;category&quot;:2,&quot;price&quot;:108.0,&quot;description&quot;:&quot;DESC9&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:10,&quot;name&quot;:&quot;NAME10&quot;,&quot;category&quot;:3,&quot;price&quot;:109.0,&quot;description&quot;:&quot;DESC10&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">The following errors occurred during insertion: </span></span>
+<span class="odt-code-line"><span style="color:#000000">- Duplicate entry &#x27;100&#x27; for key &#x27;PRIMARY&#x27;</span></span>
+<span class="odt-code-line"><span style="color:#000000">List of products: </span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:1,&quot;name&quot;:&quot;NAME1&quot;,&quot;category&quot;:1,&quot;price&quot;:110.0,&quot;description&quot;:&quot;DESC1&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:2,&quot;name&quot;:&quot;NAME2&quot;,&quot;category&quot;:1,&quot;price&quot;:111.0,&quot;description&quot;:&quot;DESC2&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:3,&quot;name&quot;:&quot;NAME3&quot;,&quot;category&quot;:1,&quot;price&quot;:112.0,&quot;description&quot;:&quot;DESC3&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:4,&quot;name&quot;:&quot;NAME4&quot;,&quot;category&quot;:1,&quot;price&quot;:113.0,&quot;description&quot;:&quot;DESC4&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:5,&quot;name&quot;:&quot;NAME5&quot;,&quot;category&quot;:2,&quot;price&quot;:104.0,&quot;description&quot;:&quot;DESC5&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:6,&quot;name&quot;:&quot;NAME6&quot;,&quot;category&quot;:2,&quot;price&quot;:105.0,&quot;description&quot;:&quot;DESC6&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:7,&quot;name&quot;:&quot;NAME7&quot;,&quot;category&quot;:2,&quot;price&quot;:106.0,&quot;description&quot;:&quot;DESC7&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:8,&quot;name&quot;:&quot;NAME8&quot;,&quot;category&quot;:2,&quot;price&quot;:107.0,&quot;description&quot;:&quot;DESC8&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:9,&quot;name&quot;:&quot;NAME9&quot;,&quot;category&quot;:2,&quot;price&quot;:108.0,&quot;description&quot;:&quot;DESC9&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:10,&quot;name&quot;:&quot;NAME10&quot;,&quot;category&quot;:3,&quot;price&quot;:109.0,&quot;description&quot;:&quot;DESC10&quot;}</span></span>
+<span class="odt-code-line"><span style="color:#000000">Work complete</span></span>
+</code></pre></div>
+
+<p><a id="refheading59611820156038"></a></p>
+<h2 id="65-using-a-datasource-data-source">6.5. <span style="color: #4f81bd">Using a [DataSource] data source</span></h2>
+<p>We will revisit the previous application using a [javax.sql.DataSource] data source:</p>
+<p><img src="images/100000000000036C0000025CA9CF067E.png" style="width:17.729cm;height:12.224cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000036C0000025CA9CF067E.png" /></p>
+<p>We will use a data source implemented by the [org.apache.tomcat.jdbc.pool.DataSource] class. This class uses a connection pool, i.e., a set of open connections:</p>
+<ul>
+  <li>when the pool is instantiated, a certain number of connections are opened to the database. This number is configurable;
+  </li>
+  <li>when the Java code opens a connection, it is provided by the pool;
+  </li>
+  <li>when the Java code closes a connection, it is returned to the pool;
+  </li>
+</ul>
+
+<p>Ultimately, connections are opened only once, which improves database access performance. The data source will be defined in a Spring configuration class</p>
+<p><a id="refheading59631820156038"></a></p>
+<h3 id="651-the-eclipse-project">6.5.1. <span style="color: #4f81bd">The Eclipse Project</span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000D30000010D4DBC1498.png" style="display:inline-block; margin:4px;width:3.911cm;height:4.987cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D30000010D4DBC1498.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>The project is a Maven project defined by the following [pom.xml] file:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project </span><span style="color:#000000">xmlns=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot; </span><span style="color:#7f007f">xmlns:</span><span style="color:#000000">xsi=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#7f007f">xsi:</span><span style="color:#000000">schemaLocation=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span><span style="color:#000000">4.0.0</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/modelVersion</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">istia.st.jdbc</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/groupId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">intro-jdbc-02</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/artifactId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">0.0.1-SNAPSHOT</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/version</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f5fbf">&lt;!-- MySQL --&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">mysql</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/groupId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">mysql-connector-java</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/artifactId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">5.1.34</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/version</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/dependency</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f5fbf">&lt;!-- JSON library --&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">com.fasterxml.jackson.core</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/groupId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">jackson-databind</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/artifactId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">2.5.1</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/version</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/dependency</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f5fbf">&lt;!-- Spring --&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">org.springframework</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/groupId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">spring-context</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/artifactId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">4.1.3.RELEASE</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/version</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/dependency</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f5fbf">&lt;!-- Tomcat Jdbc --&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">org.apache.tomcat</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/groupId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">tomcat-jdbc</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/artifactId</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">8.0.20</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/version</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/dependency</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/dependencies</span><span style="color:#008080">&gt;</span></span>
+<span class="odt-code-line"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/project</span><span style="color:#008080">&gt;</span></span>
+</code></pre></div>
+
+<ul>
+  <li>lines 21–25: dependency on Spring;
+  </li>
+  <li>lines 27–31: dependency on the library that provides the data source;
+  </li>
+</ul>
+
+<p>The Spring configuration class [AppConfig] is as follows:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.jdbc;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.apache.tomcat.jdbc.pool.DataSource;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.springframework.context.annotation.Bean;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.springframework.context.annotation.Configuration;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">@Configuration</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">AppConfig {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// constants</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">URL </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;jdbc:mysql://localhost:3306/dbIntroJdbc&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">USER </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;root&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">PASSWD </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">INSERT </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;INSERT INTO PRODUCTS(ID, NAME, CATEGORY, PRICE, DESCRIPTION) VALUES (?, ?, ?, ?, ?)&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">DELETE </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;DELETE FROM PRODUCTS&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">SELECT </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;SELECT ID, NAME, CATEGORY, PRICE, DESCRIPTION FROM PRODUCTS&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">UPDATE </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;UPDATE PRODUCTS SET PRICE=PRICE*1.1 WHERE CATEGORY=?&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">INSERT2 </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;INSERT INTO PRODUCTS(ID, NAME, CATEGORY, PRICE, DESCRIPTION) VALUES (100,&#x27;X&#x27;,1,1,&#x27;x&#x27;)&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">DRIVER_CLASSNAME </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;com.mysql.jdbc.Driver&quot;</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Bean</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">DataSource dataSource() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// TomcatJdbc data source</span></span>
+<span class="odt-code-line"><span style="color:#000000">        DataSource </span><span style="color:#6a3e3e">dataSource </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">DataSource();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// JDBC access configuration</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">dataSource</span><span style="color:#000000">.setDriverClassName(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">DRIVER_CLASSNAME</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">dataSource</span><span style="color:#000000">.setUsername(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">USER</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">dataSource</span><span style="color:#000000">.setPassword(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">PASSWD</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">dataSource</span><span style="color:#000000">.setUrl(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">URL</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// an initially open connection</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">dataSource</span><span style="color:#000000">.setInitialSize(1);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// result</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#6a3e3e">dataSource</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>lines 11–19: the constants previously defined in [IntroJdbc01] have been moved to [AppConfig];
+  </li>
+  <li>lines 31–34: the Spring bean defining the data source;
+  </li>
+  <li>line 24: creation of the data source, which is not yet configured;
+  </li>
+  <li>lines 26–29: the information that allows the data source to connect to the database;
+  </li>
+  <li>line 31: creates a pool of 1 connection. We don’t need more than that here. There are never multiple simultaneous connections;
+<a id="refheading59651820156038"></a>
+
+### 6.5.2. <span style="color: #4f81bd">The main class</span>
+
+  </li>
+</ul>
+
+<p>The main class [IntroJdbc02] is as follows:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.jdbc;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.sql.Connection;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.sql.PreparedStatement;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.sql.ResultSet;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.sql.SQLException;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">javax.sql.DataSource;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.springframework.context.annotation.AnnotationConfigApplicationContext;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">IntroJdbc02 {</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// data source</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static </span><span style="color:#000000">DataSource </span><span style="font-style:italic;color:#0000c0">dataSource</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">main(String[] </span><span style="color:#6a3e3e">args</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// retrieve the Spring context</span></span>
+<span class="odt-code-line"><span style="color:#000000">        AnnotationConfigApplicationContext </span><span style="color:#6a3e3e">ctx </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">AnnotationConfigApplicationContext(AppConfig.</span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Retrieve the data source</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic;color:#0000c0">dataSource </span><span style="color:#000000">= </span><span style="color:#6a3e3e">ctx</span><span style="color:#000000">.getBean(DataSource.</span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Clear the [PRODUCTS] table</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic">delete</span><span style="color:#000000">();</span></span>
+<span class="odt-code-line"><span style="color:#3f7f5f">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// done</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">ctx</span><span style="color:#000000">.close();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;Job completed&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// list of products</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static void </span><span style="color:#000000">select() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        Connection </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        PreparedStatement </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        ResultSet </span><span style="color:#6a3e3e">rs </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Open connection</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-style:italic;color:#0000c0">dataSource</span><span style="color:#000000">.getConnection();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Start transaction</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.setAutoCommit(</span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doCatchException</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;The following errors occurred while reading the table&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">, </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the finally block</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>line 14: the data source. Note that it is of type [javax.sql.DataSource], which is an interface;
+  </li>
+  <li>line 18: instantiation of Spring objects;
+  </li>
+  <li>line 20: obtaining a reference to the data source. Note that the actual class used is never mentioned. Thus, here, there is nothing to suggest that a [TomcatJdbc] implementation is being used;
+  </li>
+  <li>line 36: obtaining an open connection;
+  </li>
+  <li>the rest of the code is identical to that of the [IntroJdbc01] class;
+<a id="refheading440394216381043"></a>
+
+## 6.6. <span style="color: #4f81bd">Conclusion</span>
+
+  </li>
+</ul>
+
+<p>Further information on database management can be found in the document [<a href="http://tahe.developpez.com/tutoriels-cours/spring/spring-data-jpa/serge-tahe-spring-data-jpa-jdbc-mvc-rest-security-cors/"><u><span style="color: #0563c1">Working with a Relational Database Using the Spring Ecosystem</span></u></a>].</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://tahe.developpez.com" target="_blank">
+          https://tahe.developpez.com
+        </a>
+        <br>
+        This tutorial written by <strong>Serge Tahé</strong> is made available to the public under the terms of the
+<em>Creative Commons Attribution – Non-Commercial –
+ShareAlike 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

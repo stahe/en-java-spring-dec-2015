@@ -1,0 +1,1960 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Introduction to the Java Language and the Spring Ecosystem">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/en-java-spring-dec-2015/td-classes.html">
+      
+      
+        <link rel="prev" href="assignment-the-problem.html">
+      
+      
+        <link rel="next" href="td-layered-architectures.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>3. [TD]: Classes - Introduction to the Java Language and the Spring Ecosystem</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Introduction to the Java Language and the Spring Ecosystem";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3-td-classes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Introduction to the Java Language and the Spring Ecosystem" class="md-header__button md-logo" aria-label="Introduction to the Java Language and the Spring Ecosystem" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introduction to the Java Language and the Spring Ecosystem
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3. [TD]: Classes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/en-java-spring-dec-2015" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Introduction to the Java Language and the Spring Ecosystem" class="md-nav__button md-logo" aria-label="Introduction to the Java Language and the Spring Ecosystem" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introduction to the Java Language and the Spring Ecosystem
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/en-java-spring-dec-2015" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="assignment-the-problem.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. [Assignment]: The Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. [TD]: Classes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="td-classes.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. [TD]: Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Support
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-creating-an-exception-class-electionsexception" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Creating an Exception Class [ElectionsException]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-a-unit-test-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. A unit test class
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-mainelections-version-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. MainElections: version 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-layered-architectures.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. [TD]: Layered architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-introduction-to-the-spring-framework.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. [Course]: Introduction to the Spring Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-introduction-to-the-jdbc-api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. [Course]: Introduction to the JDBC API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-implementation-of-the-dao-layer-of-the-td-using-the-jdbc-api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. [TD]: Implementation of the [DAO] layer of the TD using the JDBC API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-the-business-layer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. [TD]: The [business] layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-implementation-of-the-ui-layer-with-a-console-program.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. [TD]: Implementation of the [ui] layer with a console program
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="assignment-implementation-of-the-ui-layer-using-a-swing-interface--.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. [Assignment]: Implementation of the [ui] layer using a Swing interface- 
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-managing-relational-databases-with-spring-data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. [Course]: Managing Relational Databases with Spring Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-implementation-of-the-dao-layer-of-the-td-using-spring-data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. [TD]: Implementation of the [DAO] layer of the TD using [Spring Data]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-exposing-a-database-on-the-web-with-spring-mvc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. [Course]: Exposing a Database on the Web with Spring MVC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-web-exposure-of-the-business-layer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. [TD]: Web exposure of the [business] layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-creating-a-client-for-the-web-service.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. [TD]: Creating a client for the web service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-securing-access-to-a-web-service-with-spring-security.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. [Course]: Securing access to a web service with Spring Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-securing-the-web-server--json-for-elections.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. [TD]: Securing the web server / JSON for elections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-cross-origin-resource-sharing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. [Course]: Cross-Origin Resource Sharing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-cross-origin-resource-sharing-cors.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. [TD] Cross-Origin Resource Sharing (CORS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="asynchronous-programming-with-rxjava.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Asynchronous Programming with RxJava
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conclusion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="appendices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Appendices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a id="refheading317651812363491"></a></p>
+<h1 id="3-td-classes">3. <span style="color: #365f91">[TD]: Classes</span></h1>
+<p><strong>Keywords</strong>: class, interface, inheritance, exception, polymorphism</p>
+<p><strong>Recommended reading</strong>:</p>
+<ul>
+  <li>sections 2.1, 2.2, 2.4, and 2.7 of Chapter 2 of [<a href="http://tahe.developpez.com/java/cours"><u><span style="color: #0563c1">ref1</span></u></a>]: Classes and Interfaces
+  </li>
+  <li>sections 3.3 (String class), 3.5 (ArrayList class), 3.6 (Arrays class)
+  </li>
+</ul>
+
+<p>In Part 1 of the ELECTIONS exercise, no classes were used. We built a solution as we would have built it in the C language. We will now introduce the concept of <strong>Java classes</strong>.</p>
+<p><a id="refheading17454269506693"></a></p>
+<h2 id="31-support">3.1. <span style="color: #4f81bd">Support</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000AE0000007E2A79D0D2.png" style="display:inline-block; margin:4px;width:3.221cm;height:2.332cm;" class="odt-zoomable" data-zoom-src="images/10000000000000AE0000007E2A79D0D2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000ED000000894DDDE97D.png" style="display:inline-block; margin:4px;width:4.39cm;height:2.538cm;" class="odt-zoomable" data-zoom-src="images/10000000000000ED000000894DDDE97D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+
+<p>The folder [support / chap-03] contains the Eclipse project for this chapter.</p>
+<p>We will now work with JDK 1.8 because some of the upcoming projects require this JDK. To determine which JDK is being used, proceed as follows:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004150000023CE56E0D75.png" style="display:inline-block; margin:4px;width:13.825cm;height:7.567cm;" class="odt-zoomable" data-zoom-src="images/10000000000004150000023CE56E0D75.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004B1000001207FC6F553.png" style="display:inline-block; margin:4px;width:15.889cm;height:3.81cm;" class="odt-zoomable" data-zoom-src="images/10000000000004B1000001207FC6F553.png" /></td></tr></table>
+
+<ul>
+  <li>in [4], the JRE (Java Runtime Environment) being used. This JRE is actually a JDK (Java Development Kit) here, specifically [jdk1.8.0_60]. If it is not a JDK or if you have a version lower than 1.8, proceed as follows [5-21];
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000059F000002D0E9975998.png" style="display:inline-block; margin:4px;width:17.999cm;height:9.006cm;" class="odt-zoomable" data-zoom-src="images/100000000000059F000002D0E9975998.png" /></td></tr></table>
+
+<ul>
+  <li>in [8], the JRE currently used by default by Eclipse;
+  </li>
+  <li>in [11], the various JDKs and JREs currently recognized by Eclipse;
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000572000002B85410D524.png" style="display:inline-block; margin:4px;width:17.999cm;height:8.987cm;" class="odt-zoomable" data-zoom-src="images/1000000000000572000002B85410D524.png" /></td></tr></table>
+
+<ul>
+  <li>in [15], <b>choose a JDK rather than a JRE</b>. This document uses Maven projects that require a JDK;
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005B9000002EA31E098E1.png" style="display:inline-block; margin:4px;width:17.999cm;height:9.165cm;" class="odt-zoomable" data-zoom-src="images/10000000000005B9000002EA31E098E1.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000572000001BD639EFE35.png" style="display:inline-block; margin:4px;width:17.999cm;height:5.747cm;" class="odt-zoomable" data-zoom-src="images/1000000000000572000001BD639EFE35.png" /></td></tr></table>
+
+<ul>
+  <li>in [21], we have a JDK version &gt;=1.8;
+  </li>
+  <li>in [22-23], access the facets (different views of the same Eclipse project) of the project;
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002B000000208E7A6D7F1.png" style="display:inline-block; margin:4px;width:9.102cm;height:6.879cm;" class="odt-zoomable" data-zoom-src="images/10000000000002B000000208E7A6D7F1.png" /></td></tr></table>
+
+<ul>
+  <li>in [24], verify that you are using a Java version &gt;=1.8;
+<a id="refheading317671812363491"></a>
+<a id="listeelectorale"></a>
+
+## 3.2. <span style="color: #4f81bd">The class [ ListeElectorale]</span>
+
+  </li>
+</ul>
+
+<p>In C, we would probably have used a <strong>structure</strong> to represent a list of election candidates. It might have looked something like this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>struct t_list
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>   {
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>     char name[15];
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>     long votes;
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>     int  eliminated;
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>     int seats;
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>   };
+</code></pre></div>
+<p>The concept of a structure does not exist in the Java language. It must be replaced by that of <strong>a class</strong>. We therefore decide to create a class to store information about a list of candidates. This class would have the following skeleton:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.elections;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">VoterList {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* list ID</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private int </span><span style="color:#0000c0">id</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* list name</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">String </span><span style="color:#0000c0">name</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* number of votes for the list</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private int </span><span style="color:#0000c0">votes</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* number of seats on the list</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private int </span><span style="color:#0000c0">seats</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* indicates whether the list is eliminated or not</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private boolean </span><span style="color:#0000c0">eliminated</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* default constructor</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">VoterList() {</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@param </span><span style="color:#3f5fbf">name String: the name of the list</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@param </span><span style="color:#3f5fbf">votes int: the number of votes</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@param </span><span style="color:#3f5fbf">seats int: the number of seats</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@param </span><span style="color:#3f5fbf">eliminated boolean: whether it has been eliminated or not</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ElectoralList(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#000000">id, String name, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#000000">votes, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#000000">seats, </span><span style="font-weight:bold;color:#7f0055">boolean </span><span style="color:#000000">eliminated) {</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@return </span><span style="color:#3f5fbf">int: the list&#x27;s identifier</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public int </span><span style="color:#000000">getId() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* Initializes the list ID</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@param </span><span style="color:#3f5fbf">id int: list ID</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@throws </span><span style="color:#3f5fbf">ElectionsException if id&lt;1</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">setId(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#000000">id) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@return </span><span style="color:#3f5fbf">String: the name of the list</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">String getName() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* initializes the name of the list</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@param </span><span style="color:#3f5fbf">name String: name of the list</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*</span><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f9fbf"> @throws </span><span style="color:#3f5fbf">ElectionsException if the name is empty or blank</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">setName(String name) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@return </span><span style="color:#3f5fbf">int: the number of votes for the list</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public int </span><span style="color:#000000">getVotes() {</span></span>
+<span class="odt-code-line"><span style="color:#000000"> ...</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* initializes the number of votes in the list</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@param </span><span style="color:#3f5fbf">voices int: the number of voices in the list</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">setVoices(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#000000">voices) {</span></span>
+<span class="odt-code-line"><span style="color:#000000"> ...</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@return </span><span style="color:#3f5fbf">int: the number of seats on the list</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public int </span><span style="color:#000000">getSeats() {</span></span>
+<span class="odt-code-line"><span style="color:#000000"> ...</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* Sets the number of seats in the list</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@param </span><span style="color:#3f5fbf">seats int: the number of seats in the list</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">setSeats(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#000000">seats) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@return </span><span style="color:#3f5fbf">boolean: value of the removed field</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public boolean </span><span style="color:#000000">isDeleted() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">  ...</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@param </span><span style="color:#3f5fbf">seats int</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">setEliminated(</span><span style="font-weight:bold;color:#7f0055">boolean </span><span style="color:#000000">eliminated) {</span></span>
+<span class="odt-code-line"><span style="color:#000000"> ...</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* </span><span style="font-weight:bold;color:#7f9fbf">@return </span><span style="color:#3f5fbf">String: voter registration ID</span></span>
+<span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">String toString() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">   ...</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
+</code></pre></div>
+
+<ul>
+  <li>line 8: a unique identifier for a list. Not essential here, but reserved for future use.
+  </li>
+  <li>line 13: the name of the list.
+  </li>
+  <li>line 17: the number of votes for the list
+  </li>
+  <li>line 21: the number of seats for the list
+  </li>
+  <li>line 25: a boolean indicating whether the list is eliminated (percentage of votes obtained below the electoral threshold) or not.
+  </li>
+</ul>
+
+<p>Each private field named [xyz] can be initialized using a method named [setXyz]. The [getXyz] method retrieves the value of the private field [xyz]. In the specific case where [xyz] is a Boolean field, the [getXyz] method can be replaced by the [isXyz] method. The specific naming of these methods follows a coding standard called the <strong>JavaBean</strong> standard. Thus, we define the following public methods:</p>
+<ul>
+  <li>getId (line 48), setId (line 57)
+  </li>
+  <li>getName (line 65), setName (line 74)
+  </li>
+  <li>getVoice (line 82), setVoice (line 90)
+  </li>
+  <li>getSeats (line 98), setSeats (line 106)
+  </li>
+  <li>isEliminated (line 114), setEliminated (line 122)
+  </li>
+</ul>
+
+<ul>
+  <li>lines 30-31: define a constructor without parameters. This allows you to create a [VoterList] object without initializing it. It can then be initialized using the <b>set</b> methods.
+  </li>
+  <li>Lines 40–42: define a constructor that creates a [VoterList] object while initializing its five private fields.
+  </li>
+  <li>Lines 130–132: define the [toString] method, which returns a string containing the values of the object’s five fields.
+  </li>
+</ul>
+
+<p>A test program for the [<strong>VoterList</strong>] class could look like this:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.elections.tests;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">istia.st.elections.VoterList;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">MainTest1VoterList {</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">main(String[] args) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Create an electoral list</span></span>
+<span class="odt-code-line"><span style="color:#000000">        VoterList voterList1 = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">VoterList(1, </span><span style="color:#2a00ff">&quot;A&quot;</span><span style="color:#000000">, 32000,</span></span>
+<span class="odt-code-line"><span style="color:#000000">                0, </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display voter list</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;voterList1=&quot; </span><span style="color:#000000">+ voterList1);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Change the number of seats</span></span>
+<span class="odt-code-line">        voterList1.setSeats(2);</span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display list 1</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;voterList1=&quot; </span><span style="color:#000000">+ voterList1);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// a new electoral list</span></span>
+<span class="odt-code-line">        VoterList voterList2 = voterList1;</span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Display the identity of list 2</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;voterList2=&quot; </span><span style="color:#000000">+ voterList2);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// change the number of seats</span></span>
+<span class="odt-code-line">        voterList2.setSeats(3);</span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Display the contents of both lists</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;voterList2=&quot; </span><span style="color:#000000">+ voterList2);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;voterList1=&quot; </span><span style="color:#000000">+ voterList1);</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<p>The Eclipse environment for this test could be as follows:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002E20000016F883805FD.png" style="display:inline-block; margin:4px;width:6.83cm;height:3.395cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E20000016F883805FD.png" /></td></tr></table>
+
+<ul>
+  <li>[1]: the project is named [elections-02A]
+  </li>
+  <li>[2]: The application will be placed in a package, here [istia.st.elections]
+  </li>
+  <li>[3]: [VoterList.java] is the source code for the [VoterList] class
+  </li>
+  <li>[4]: The test classes will be placed in a package, here [istia.st.elections.tests]
+  </li>
+  <li>[5]: the test class [MainTest1VoterList]
+  </li>
+</ul>
+
+<p>The screen display obtained after running the above program is as follows:</p>
+<p><img src="images/1000000000000153000000893AA31019.png" style="width:5.78cm;height:2.335cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000153000000893AA31019.png" /></p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<p><strong>Task</strong>: Using the information above, complete the code for the <strong>VoterList</strong> class.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<p><a id="refheading317691812363491"></a></p>
+<h2 id="33-creating-an-exception-class-electionsexception">3.3. <span style="color: #4f81bd">Creating an Exception Class [ElectionsException]</span></h2>
+<p>Among the various exception classes in the Java language, there is one called [RuntimeException]. This class derives from the [Exception] class, the root of all exception classes. The distinctive feature of [RuntimeException] instances or derived instances is that you are not required to declare or handle them. They are called <strong>uncaught exceptions</strong>.</p>
+<p>Let’s look at a first example. The [BufferedReader] class is a class whose instances allow you to read lines of text from a data stream. It has a [readLine] method with the following signature:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>public String readLine() throws IOException
+</code></pre></div>
+<p>We can see that the method can throw an [IOException]. The class hierarchy for this class is as follows:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span>
+<span class="normal"><a href="#__codelineno-2-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>java.lang.Object
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>  java.lang.Throwable
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>      java.lang.Exception
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>          java.io.IOException
+</code></pre></div></td></tr></table></div>
+<p>The [IOException] class derives from the [Exception] class (line 3). The compiler requires us to handle and declare exceptions of type [java.lang.Exception] or derived types (except for the [RuntimeException] branch, which we will discuss later). Thus, to read a line of text typed on the keyboard, we must write something like:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span>
+<span class="normal"><a href="#__codelineno-3-3">3</a></span>
+<span class="normal"><a href="#__codelineno-3-4">4</a></span>
+<span class="normal"><a href="#__codelineno-3-5">5</a></span>
+<span class="normal"><a href="#__codelineno-3-6">6</a></span>
+<span class="normal"><a href="#__codelineno-3-7">7</a></span>
+<span class="normal"><a href="#__codelineno-3-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>BufferedReader keyboard = ....;
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>String line = null;
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>try{
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a>    line = keyboard.readLine();
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a>} catch (IOException ex) {
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a>    // handle the exception
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a>    ....
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a>}
+</code></pre></div></td></tr></table></div>
+<p>Let&#x27;s take another example. To convert a string to an integer, we can use the static method [Integer.parseInt], whose signature is as follows:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>public static int parseInt(String s) throws NumberFormatException
+</code></pre></div>
+<p>The argument [s] is the string to be converted to an integer. We can see that the method can throw a [NumberFormatException]. The class hierarchy for this class is as follows:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span>
+<span class="normal"><a href="#__codelineno-5-4">4</a></span>
+<span class="normal"><a href="#__codelineno-5-5">5</a></span>
+<span class="normal"><a href="#__codelineno-5-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>java.lang.Object
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>  java.lang.Throwable
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a>      java.lang.Exception
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a>          java.lang.RuntimeException
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a>              java.lang.IllegalArgumentException
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a>                  java.lang.NumberFormatException
+</code></pre></div></td></tr></table></div>
+<p>The [NumberFormatException] class extends the [RuntimeException] class (line 4). The compiler does not require us to handle or declare exceptions of type [java.lang.RuntimeException] or its subclasses. Thus, we can write something like:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span>
+<span class="normal"><a href="#__codelineno-6-4">4</a></span>
+<span class="normal"><a href="#__codelineno-6-5">5</a></span>
+<span class="normal"><a href="#__codelineno-6-6">6</a></span>
+<span class="normal"><a href="#__codelineno-6-7">7</a></span>
+<span class="normal"><a href="#__codelineno-6-8">8</a></span>
+<span class="normal"><a href="#__codelineno-6-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>BufferedReader keyboard = ....;
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>String line = null;
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>try{
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>    line = keyboard.readLine();
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a>} catch (IOException ex) {
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a>    // handle the exception
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a>    ....
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a>}
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a>int age = Integer.parseInt(line);
+</code></pre></div></td></tr></table></div>
+<p>We are not required to include a [try-catch] block to handle any exception generated by [Integer.parseInt] (line 9).</p>
+<p>There are advantages and disadvantages to creating and using exception classes derived from [RuntimeException]:</p>
+<ul>
+  <li>on the plus side: the code is more concise
+  </li>
+  <li>On the downside: we might end up resorting to C-style methods where each function returns an error code—a practice few people use, precisely to keep the code lightweight. When such an unhandled error occurs, the program crashes, usually in an inelegant way.
+  </li>
+</ul>
+
+<p>We have decided to create a special class that groups all exceptions that may occur in our ELECTIONS application. It will be called [ElectionsException] and will be derived from the [RuntimeException] class. Its code is as follows:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.elections;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">ElectionsException </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">RuntimeException {</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static final long </span><span style="font-weight:bold;font-style:italic;color:#0000c0">serialVersionUID </span><span style="color:#000000">= 1L;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ElectionsException() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">();</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ElectionsException(String </span><span style="color:#6a3e3e">message</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">(</span><span style="color:#6a3e3e">message</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ElectionsException(Throwable </span><span style="color:#6a3e3e">cause</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">(</span><span style="color:#6a3e3e">cause</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ElectionsException(String </span><span style="color:#6a3e3e">message</span><span style="color:#000000">, Throwable </span><span style="color:#6a3e3e">cause</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">(</span><span style="color:#6a3e3e">message</span><span style="color:#000000">, </span><span style="color:#6a3e3e">cause</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>Line 1: We place the class in the [istia.st.elections] package;
+  </li>
+  <li>line 3: the class extends [RuntimeException]. It is therefore <b>unchecked</b>;
+  </li>
+  <li>line 4: a serialization identifier that we can ignore for now;
+  </li>
+  <li>In our application, we will use two types of constructors:
+    <ul>
+      <li>the classic one in lines 15–17, as shown below:
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>throw new ElectionsException(&quot;The number of seats must be &gt;0&quot;)
+</code></pre></div>
+<p>In this case, the method that calls a method throwing such an exception can handle it as follows:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// exception test</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line">            voterList2.setSeats(-3);</span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ElectionsException ex) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-style:italic;color:#0000c0">err</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;The following exception occurred: [&quot;</span></span>
+<span class="odt-code-line"><span style="color:#000000">                    + ex.toString() + </span><span style="color:#2a00ff">&quot;]&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line">        }</span>
+</code></pre></div>
+
+<ul>
+  <li>(continued)
+    <ul>
+      <li>or the one in lines 14–20, which is designed to propagate an exception that has already occurred by wrapping it in an [ElectionsException]:
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line">        ...;</span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException ex) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// encapsulate the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">            throw </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ElectionsException(</span><span style="color:#2a00ff">&quot;error closing the database connection&quot;</span><span style="color:#000000">, </span>ex);</span>
+<span class="odt-code-line">        }</span>
+</code></pre></div>
+
+<p>This second method has the advantage of preserving the information contained in the first exception. In this case, the method that calls a method throwing such an exception can handle it as follows:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            ...;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ElectionsException ex) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(ex.getMessage() + </span><span style="color:#2a00ff">&quot;, Cause: &quot; </span>+ ex.getCause().getMessage());</span>
+<span class="odt-code-line">            System.<span style="font-style:italic">exit</span>(1);</span>
+<span class="odt-code-line">        }</span>
+</code></pre></div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<p><strong>Task</strong>: Modify the code of the <strong>ListeElectorale</strong> class so that the <strong>set</strong> methods throw an [ElectionsException] if the requested initialization is incorrect, such as initializing the name with an empty string.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p>The Eclipse test project for this new version could be as follows:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002DE000001891C512EB6.png" style="display:inline-block; margin:4px;width:6.8cm;height:3.641cm;" class="odt-zoomable" data-zoom-src="images/10000000000002DE000001891C512EB6.png" /></td></tr></table>
+
+<ul>
+  <li>[1]: the project is named [elections-02B]
+  </li>
+  <li>[2]: The application is placed in a package, here [istia.st.elections]
+  </li>
+  <li>[3]: the classes [VoterList] and [ElectionsException]
+  </li>
+  <li>[4]: the test classes are located in a package, here [istia.st.elections.tests]
+  </li>
+  <li>[5]: The test class [MainTest1VoterList]
+  </li>
+</ul>
+
+<p>The test class [MainTest1VoterList] discussed earlier has been slightly modified to test exception cases:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.elections.tests;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">istia.st.elections.ElectionsException;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">istia.st.elections.VoterList;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">MainTest1VoterList {</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">main(String[] args) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Create an electoral roll</span></span>
+<span class="odt-code-line"><span style="color:#000000">        VoterList voterList1 = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">VoterList(1, </span><span style="color:#2a00ff">&quot;A&quot;</span><span style="color:#000000">, 32000,</span></span>
+<span class="odt-code-line"><span style="color:#000000">                0, </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display voter list</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;voterList1=&quot; </span><span style="color:#000000">+ voterList1);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Change the number of seats</span></span>
+<span class="odt-code-line">        voterList1.setSeats(2);</span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display list 1</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;voterList1=&quot; </span><span style="color:#000000">+ voterList1);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// a new electoral list</span></span>
+<span class="odt-code-line">        VoterList voterList2 = voterList1;</span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Display the identity of list 2</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;voterList2=&quot; </span><span style="color:#000000">+ voterList2);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// change the number of seats</span></span>
+<span class="odt-code-line">        voterList2.setSeats(3);</span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Display the contents of both lists</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;voterList2=&quot; </span><span style="color:#000000">+ voterList2);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;voterList1=&quot; </span><span style="color:#000000">+ voterList1);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// exception test</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line">            voterList2.setSeats(-3);</span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ElectionsException ex) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-style:italic;color:#0000c0">err</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;The following exception occurred: [&quot;</span></span>
+<span class="odt-code-line"><span style="color:#000000">                    + ex.toString() + </span><span style="color:#2a00ff">&quot;]&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>line 28: we try to initialize the number of seats with an invalid value
+  </li>
+  <li>line 30: if an exception occurs, it is displayed
+  </li>
+</ul>
+
+<p>Running the test yields the following results:</p>
+<p><img src="images/10000000000003990000009D8D7FAF3A.png" style="width:17.06cm;height:2.909cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003990000009D8D7FAF3A.png" /></p>
+<p>Note that the [VoterList] class did indeed throw an exception when we attempted to initialize the number of seats with an invalid value (line 28 of the code).</p>
+<p><a id="refheading317711812363491"></a></p>
+<h2 id="34-a-unit-test-class">3.4. <span style="color: #4f81bd">A unit test class</span></h2>
+<p>The previous type of test relies on visual verification. We check that what is displayed on the screen matches what is expected. This method is not recommended in a professional setting. Tests should always be automated as much as possible and aim to require no human intervention. Humans are indeed prone to fatigue, and their ability to verify tests diminishes over the course of the day.</p>
+<p>An application evolves over time. With each update, we must verify that the application does not &quot;regress,&quot; i.e., that it continues to pass the functional tests that were performed during its initial development. These tests are called &quot;non-regression&quot; tests. A moderately large application may require hundreds of tests. In fact, every method in every class of the application is tested. These are called <strong>unit tests</strong>. They can tie up a lot of developers if they haven’t been automated.</p>
+<p>Tools have been developed to automate testing. One of them is called [JUnit]. It is a library of classes designed to manage tests. We will use this tool to test the [VoterList] class.</p>
+<p>A JUnit test program (version 4.x) has the following form:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.elections.tests;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.junit.Assert;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.junit.After;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.junit.Before;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.junit.Test;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">JUnitTest {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Before</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">before() </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">Exception {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;tearUp&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@After</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">after() </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">Exception {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;tearDown&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Test</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">t1() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;test1&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line">        Assert.<span style="font-style:italic">assertEquals</span>(1, 1);</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Test</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">t2() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;test2&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line">        Assert.<span style="font-style:italic">assertEquals</span>(1, 2);</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line">}</span>
+</code></pre></div>
+
+<ul>
+  <li>line 1: the class has been placed in the [istia.st.elections.tests] package;
+  </li>
+  <li>line 11: the method annotated with the [<b>@Before</b>] annotation is executed <b>before </b>each unit test; 
+  </li>
+  <li>line 16: the method annotated with the [<b>@After</b>] annotation is executed <b>after </b>each unit test;
+  </li>
+  <li>line 21: a method annotated with the [<b>@Test</b>] annotation is a method tested by the unit test. Methods annotated with [@Test] will be executed one after another, unless otherwise specified by the tester, who can select the methods to be tested themselves. Before each execution of a [@Test] method, the [@Before] method is executed.  After each execution of a [@Test] method, the [@After] method is executed;
+  </li>
+  <li>lines 22–25: define a [t1] test method;
+  </li>
+  <li>Line 18: One of the [<b>Assert.</b>assert*] methods used to check assertions. The following [assert] methods are available:
+    <ul>
+      <li><b>assertEquals(expression1, expression2)</b>: checks that the values of the two expressions are equal. Many types of expressions are accepted (int, String, float, double, boolean, char, short). If the two expressions are not equal, then an [AssertionFailedError] exception is thrown,
+      </li>
+      <li><b>assertEquals(real1, real2, delta)</b>: checks that two real numbers are equal to within <b>delta</b>, i.e., abs(real1-real2) &lt;= delta. For example, one could write <b>assertEquals(real1, real2, 1E-6) </b>to verify that two values are equal to within 10⁻⁶,
+      </li>
+      <li><b>assertEquals(message, expression1, expression2) </b>and <b>assertEquals(message, real1, real2, delta) </b>are variants that allow you to specify the error message to be associated with the [AssertionFailedError] exception thrown when the [assertEquals] method fails,
+      </li>
+      <li><b>assertNotNull(Object) </b>and <b>assertNotNull(message, Object)</b>: checks that <b>Object </b>is not equal to <b>null,</b>
+      </li>
+      <li><b>assertNull(Object) </b>and <b>assertNull(message, Object)</b>: checks that <b>Object </b>is equal to <b>null,</b>
+      </li>
+      <li><b>assertSame(Object1, Object2) </b>and <b>assertSame(message, Object1, Object2)</b>: checks that the references <b>Object1 </b>and <b>Object2 </b>point to the same object,
+      </li>
+      <li><b>assertNotSame(Object1, Object2) </b>and <b>assertNotSame(message, Object1, Object2)</b>: checks that the references <b>Object1 </b>and <b>Object2 </b>do not point to the same object;
+      </li>
+    </ul>
+  </li>
+  <li>line 24: this assertion must pass;
+  </li>
+  <li>line 30: this assertion must fail;
+  </li>
+</ul>
+
+<p>In the Eclipse environment, a JUnit test class can be created as follows:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004FD0000037B88E88961.png" style="display:inline-block; margin:4px;width:11.83cm;height:8.253cm;" class="odt-zoomable" data-zoom-src="images/10000000000004FD0000037B88E88961.png" /></td></tr></table>
+
+<ul>
+  <li>[1]: right-click on the package where you want to add the test class, then select [JUnit / New / JUnit Test Case]
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004F90000033A032509E4.png" style="display:inline-block; margin:4px;width:16.842cm;height:10.927cm;" class="odt-zoomable" data-zoom-src="images/10000000000004F90000033A032509E4.png" /></td></tr></table>
+
+<ul>
+  <li>[1]: Select a JUnit version;
+  </li>
+  <li>[2]: Select the folder where the test class should be created;
+  </li>
+  <li>[3]: Select the package in which the test class should be created;
+  </li>
+  <li>[4]: Enter the name of the test class;
+  </li>
+  <li>[5]: Select the methods to include in the class that will be generated;
+  </li>
+  <li>[6]: The <i>JUnitEssai</i> class has been generated
+  </li>
+</ul>
+
+<p>The previous wizard generates a nearly empty class:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.elections.tests;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.junit.Assert;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.junit.After;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.junit.Before;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">JUnitTest {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Before</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">setUp() </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">Exception {        </span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@After</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">tearDown() </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">Exception {</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
+</code></pre></div>
+
+<p>Let&#x27;s complete and modify the previous code as follows:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.elections.tests;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.junit.Assert;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.junit.After;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.junit.Before;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.junit.Test;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">JUnitTest2 {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Before</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">before() </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">Exception {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;tearUp&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@After</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">after() </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">Exception {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;tearDown&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Test</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">t1() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;test1&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line">        Assert.<span style="font-style:italic">assertEquals</span>(1, 1);</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Test</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">t2() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;test2&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line">        Assert.<span style="font-style:italic">assertEquals</span>(1, 2);</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line">}</span>
+</code></pre></div>
+
+<p>In Eclipse, right-click on the test class, then select [Run as / JUnit test] to run it:</p>
+<p><img src="images/10000000000002C00000023086FCFE78.png" style="width:11.18cm;height:8.894cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002C00000023086FCFE78.png" /></p>
+<p>The results obtained when running this test are as follows:</p>
+<p><img src="images/10000000000001710000011C1DE344A2.png" style="width:6.83cm;height:5.256cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001710000011C1DE344A2.png" /></p>
+<p>Above, the [test2] method failed. Whenever a test fails, an error message is associated with it. For [test2], it is the one shown above. The message indicates the line number where the error occurred (line 30). On line 30, the call that failed was:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line">    Assert.<span style="font-style:italic">assertEquals</span>(1, 2);</span>
+</code></pre></div>
+
+<p>The first parameter is called the expected value, the second the actual value. The error message for [test2] above indicates that the expected value was 2 but the actual value was 3.</p>
+<p>Finally, the messages written to the console by the various test methods were as follows:</p>
+<p><img src="images/100000000000012100000099C3174063.png" style="width:4.33cm;height:2.291cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000012100000099C3174063.png" /></p>
+<p>These messages show that the [@Before] and [@After] methods were indeed called, respectively, before and after each test method.</p>
+<p>Test classes are not necessarily written by the developers themselves. They may be written by the people who wrote the application specifications. Some development methods known as TDD (Test-Driven Development) advocate writing test classes even before writing the classes to be tested. This sometimes helps clarify specifications that might otherwise be interpreted in multiple ways.</p>
+<p>Let’s create a JUnit 4 test, named [JUnitTest1VoterList], for the [VoterList] class. In Eclipse, we’ll proceed as described earlier:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001C6000001AB22F05F4D.png" style="display:inline-block; margin:4px;width:8.41cm;height:7.909cm;" class="odt-zoomable" data-zoom-src="images/10000000000001C6000001AB22F05F4D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FA000000DEA23A34D9.png" style="display:inline-block; margin:4px;width:4.63cm;height:4.112cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FA000000DEA23A34D9.png" /></td></tr></table>
+
+<p>We complete the code generated by the wizard as follows:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.elections.tests;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.junit.Assert;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">istia.st.elections.ElectionsException;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">istia.st.elections.VoterList;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.junit.Test;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">JUnitTest1VoterList {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Test</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">t1() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Create voter list</span></span>
+<span class="odt-code-line"><span style="color:#000000">        VoterList voterList = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">VoterList(1, </span><span style="color:#2a00ff">&quot;a&quot;</span><span style="color:#000000">, 32000, 0, </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// checks</span></span>
+<span class="odt-code-line"><span style="color:#000000">        Assert.</span><span style="font-style:italic;color:#000000">assertEquals</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;a&quot;</span><span style="color:#000000">, list.getName());</span></span>
+<span class="odt-code-line">        Assert.<span style="font-style:italic">assertEquals</span>(32000, list.getVotes());</span>
+<span class="odt-code-line"><span style="color:#000000">        Assert.</span><span style="font-style:italic;color:#000000">assertEquals</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">, list.isEliminated());</span></span>
+<span class="odt-code-line">        Assert.<span style="font-style:italic">assertEquals</span>(0, list.getSeats());</span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// ID validity check</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">boolean </span><span style="color:#000000">error = </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line">            list.setId(-4);</span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ElectionsException e) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            error = </span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line"><span style="color:#000000">        Assert.</span><span style="font-style:italic;color:#000000">assertEquals</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">, error);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Check name validity</span></span>
+<span class="odt-code-line"><span style="color:#000000">        error = </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line"><span style="color:#000000">            list.setName(</span><span style="color:#2a00ff">&quot;&quot;</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ElectionsException e) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            error = </span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line"><span style="color:#000000">        Assert.</span><span style="font-style:italic;color:#000000">assertEquals</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">, error);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Check vote validity</span></span>
+<span class="odt-code-line"><span style="color:#000000">        error = </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line">            list.setVotes(-4);</span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ElectionsException e) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            error = </span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line"><span style="color:#000000">        Assert.</span><span style="font-style:italic;color:#000000">assertEquals</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">, error);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Check seat validity</span></span>
+<span class="odt-code-line"><span style="color:#000000">        error = </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
+<span class="odt-code-line">            list.setSeats(-4);</span>
+<span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ElectionsException e) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            error = </span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line"><span style="color:#000000">        Assert.</span><span style="font-style:italic;color:#000000">assertEquals</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">, error);</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line">}</span>
+</code></pre></div>
+
+<p>Running the test yields the following result:</p>
+<p><img src="images/1000000000000173000000C0D6037593.png" style="width:6.87cm;height:3.554cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000173000000C0D6037593.png" /></p>
+<p>The tests passed. We will now consider the [VoterList] class to be operational.</p>
+<p><a id="refheading317731812363491"></a></p>
+<h2 id="35-mainelections-version-2">3.5. <span style="color: #4f81bd">MainElections: version 2</span></h2>
+<p><strong>Recommended reading</strong>:</p>
+<ul>
+  <li>Sections 2.1, 2.2, 2.4, and 2.7 of Chapter 2 in [1]: Classes and Interfaces
+  </li>
+  <li>sections 3.3 (String class), 3.5 (ArrayList class), 3.6 (Arrays class)
+  </li>
+</ul>
+
+<p>We want to rewrite the [Elections] application by adding the following new constraints:</p>
+<ul>
+  <li>We will use the [VoterList] class to represent a list of candidates
+  </li>
+  <li>the application will prompt the user for the following information:
+  </li>
+  <li>the number of seats to be filled
+  </li>
+  <li>the names and votes for the lists. We do not know in advance how many lists there are. The last list will be indicated by a name equal to the string &quot;*&quot;.
+  </li>
+  <li>Since we do not know in advance the number of lists, they will first be stored in an [ArrayList] object. Then, once all lists have been entered, they will be transferred to an array of lists.
+  </li>
+  <li>The results will be displayed in descending order of the number of seats obtained.
+  </li>
+</ul>
+
+<p>To sort an array T, we can use various static methods of the [Arrays] class:</p>
+<ul>
+  <li><b>Arrays.sort(T)</b>: sorts the array T in a natural order if it has one (ascending for numbers, dates, alphabetical for strings, etc.)
+  </li>
+  <li><b>Arrays.sort(T,comparator)</b>: to sort arrays T that do not have a natural order. This is the case here with the array of lists, which must be sorted according to a specific field of the list: the number of seats obtained.
+  </li>
+</ul>
+
+<p>In the <strong>Arrays.sort(T,comparator)</strong> method, the <strong>comparator</strong> parameter is an object that implements the following <strong>Comparator</strong> interface:</p>
+<p><img src="images/10000000000002110000009A0EFC1F82.png" style="width:9.8cm;height:2.852cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002110000009A0EFC1F82.png" /></p>
+<ul>
+  <li>The <b>compare</b> method allows comparing two elements of the array T
+  </li>
+  <li>The <b>equals</b> method determines whether two objects are equal
+  </li>
+</ul>
+
+<p>Both methods compare <strong>Object</strong> types <em>obj1</em> and <em>obj2</em>. Determining whether <em>obj1&lt;obj2</em>, <em>obj1=obj2</em>, or <em>obj1&gt;obj2</em> depends on the ordering relationship we wish to establish between the two objects. It is up to the developer implementing this interface to specify how we know that:</p>
+<ul>
+  <li><i>obj1 </i>is smaller than <i>obj2</i>
+  </li>
+  <li><i>obj1 </i>is greater than <i>obj2</i>
+  </li>
+  <li><i>obj1 </i>is equal to <i>obj2</i>
+  </li>
+</ul>
+
+<p>The <strong>Object</strong> class, from which all Java classes derive, already has an [equals] method. To sort an array T of objects of type O, the [equals] method of class O is not useful. We can therefore leave the default implementation provided by the <strong>Object</strong> class. Only the [compare] method must then be implemented. This method is called repeatedly by the [<strong>Arrays.sort</strong>] method. Each time, [Arrays.sort] passes <strong>obj1</strong> and <strong>obj2</strong>—two elements of the array <strong>T</strong> to be sorted—as parameters to the <strong>compare</strong> method. In our case, these elements will be of type [VoterList]. Note the polymorphism at work here. The [compare] method is defined to accept parameters of type [Object]. This means it can accept parameters of type [Object] or any derived type (polymorphism). Since [Object] is the parent class of all Java classes, the actual parameters can be of type [VoterList].</p>
+<p>For sorting in ascending order, the [compare] method must return:</p>
+<ul>
+  <li>-1 if <i>obj1 </i>is smaller than <i>obj2</i>
+  </li>
+  <li>+1 if <i>obj1 </i>is greater than <i>obj2</i>
+  </li>
+  <li>0 if <i>obj1 </i>is equal to <i>obj2</i>
+  </li>
+</ul>
+
+<p>For sorting in descending order, the values +1 and -1 are reversed. The terms &quot;is smaller than,&quot; &quot;is larger than,&quot; and &quot;is equal to&quot; express an order relation. For objects of type [VoterList], the relation <strong>list1</strong> &quot;is smaller than&quot;  <strong>list2</strong> holds if <strong>list1</strong> has fewer votes than <strong>list2</strong>.</p>
+<p>In the same source file as the [MainElections] class, we can add a second class:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-8-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-8-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-8-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-8-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-8-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-8-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-8-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-8-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-8-10">10</a></span>
+<span class="normal"><a href="#__codelineno-8-11">11</a></span>
+<span class="normal"><a href="#__codelineno-8-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a>// class for comparing electoral lists
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>class CompareElectionLists implements Comparator {
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a>    // comparison of two electoral lists based on the number of votes
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a>    public int compare(Object obj1, Object obj2) {
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a>        // retrieve the electoral lists
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a>        VoterList voterList1 = (VoterList) obj1;
+<a id="__codelineno-8-8" name="__codelineno-8-8"></a>        VoterList voterList2 = (VoterList) obj2;
+<a id="__codelineno-8-9" name="__codelineno-8-9"></a>        // compare the votes of these two lists
+<a id="__codelineno-8-10" name="__codelineno-8-10"></a>....        
+<a id="__codelineno-8-11" name="__codelineno-8-11"></a>    }
+<a id="__codelineno-8-12" name="__codelineno-8-12"></a>}
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>Line 2: The class is not declared <b>as public</b>. In a Java source file, there can be multiple classes, but only one can have the <b>public</b> attribute—the one with the same name as the source file.
+  </li>
+</ul>
+
+<p>In the previous <em>compare</em> method, the parameters are of type <em>Object,</em> which requires lines 7 and 8 to cast the method parameters from type <em>Object</em> to type <em>VoterList</em>. The signature of the <em>compare</em> method is imposed by the <em>Comparator</em> interface, which was written to compare arbitrary objects. Since the JDK 1.5 , there is a generic <em>Comparator</em> interface: <em>Comparator&lt;T&gt;,</em> where <em>T</em> is any Java type. The <em>compare</em> method of <em>the Comparator&lt;T&gt;</em> interface compares objects of type <em>T</em> rather than of type <em>Object</em>, which avoids the previous type casts. The comparison class for objects of type <em>VoterList</em> might look like this:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line">// class for comparing electoral lists</span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">class </span><span style="color:#000000">CompareVoterLists </span><span style="font-weight:bold;color:#7f0055">implements </span><span style="color:#000000">Comparator&lt;VoterList&gt; {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// comparison of two electoral lists based on the number of seats</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public int </span><span style="color:#000000">compare(VoterList voterList1,</span></span>
+<span class="odt-code-line">            VoterList voterList2) {</span>
+<span class="odt-code-line"><span style="color:#3f7f5f">...</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
+</code></pre></div>
+
+<ul>
+  <li>line 2: the class implements the <i>Comparator&lt;VoterList&gt; </i>interface
+  </li>
+  <li>lines 5-6: the parameters of the <i>compare</i> method are of type <i>VoterList</i>. Type casting is no longer necessary.
+  </li>
+</ul>
+
+<p>JDK 1.5 introduced the concept of generic classes/interfaces for various classes/interfaces in JDK 1.4 that initially handled only objects of type <em>Object</em>. This is the case for lists, dictionaries, ...</p>
+<p>We mentioned earlier that, because we didn’t know the number of lists, we couldn’t store them in an array. They can be stored in an <em>ArrayList</em> object, which implements the concept of an “object list.” This class stores objects of type <em>Object</em>. Since JDK 1.5, there have been typed object lists. Thus, we will use an <em>ArrayList&lt;VoterList&gt;</em> object to store the lists before transferring them to an array. If the array is named <em>tLists</em>, it will be sorted using the following statement:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#3f7f5f">// Sort the lists</span></span>
+<span class="odt-code-line"><span style="color:#000000">Arrays.</span><span style="font-style:italic;color:#000000">sort</span><span style="color:#000000">(tLists, </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">CompareVoterLists());</span></span>
+</code></pre></div>
+
+<p>where <em>CompareVoterLists</em> is the class implementing the <em>Comparator&lt;VoterList&gt;</em> interface.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<p><strong>Task</strong>: Rewrite the [Elections] application taking these new specifications into account.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p>The Eclipse project could look like this:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002840000023FCAF6ECB5.png" style="display:inline-block; margin:4px;width:5.96cm;height:5.322cm;" class="odt-zoomable" data-zoom-src="images/10000000000002840000023FCAF6ECB5.png" /></td></tr></table>
+
+<p>An example of the execution of [1] is as follows:</p>
+<p><img src="images/100000000000011F000001C0A7BC39DD.png" style="width:5.309cm;height:8.287cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000011F000001C0A7BC39DD.png" /></p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://tahe.developpez.com" target="_blank">
+          https://tahe.developpez.com
+        </a>
+        <br>
+        This tutorial written by <strong>Serge Tahé</strong> is made available to the public under the terms of the
+<em>Creative Commons Attribution – Non-Commercial –
+ShareAlike 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

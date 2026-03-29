@@ -1,0 +1,1603 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Introduction to the Java Language and the Spring Ecosystem">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/en-java-spring-dec-2015/td-layered-architectures.html">
+      
+      
+        <link rel="prev" href="td-classes.html">
+      
+      
+        <link rel="next" href="course-introduction-to-the-spring-framework.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>4. [TD]: Layered architectures - Introduction to the Java Language and the Spring Ecosystem</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Introduction to the Java Language and the Spring Ecosystem";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4-td-layered-architectures" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Introduction to the Java Language and the Spring Ecosystem" class="md-header__button md-logo" aria-label="Introduction to the Java Language and the Spring Ecosystem" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introduction to the Java Language and the Spring Ecosystem
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4. [TD]: Layered architectures
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/en-java-spring-dec-2015" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Introduction to the Java Language and the Spring Ecosystem" class="md-nav__button md-logo" aria-label="Introduction to the Java Language and the Spring Ecosystem" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introduction to the Java Language and the Spring Ecosystem
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/en-java-spring-dec-2015" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="assignment-the-problem.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. [Assignment]: The Problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-classes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. [TD]: Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. [TD]: Layered architectures
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="td-layered-architectures.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. [TD]: Layered architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-the-interfaces-of-the-elections-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. The Interfaces of the [Elections] Application
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-introduction-to-the-spring-framework.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. [Course]: Introduction to the Spring Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-introduction-to-the-jdbc-api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. [Course]: Introduction to the JDBC API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-implementation-of-the-dao-layer-of-the-td-using-the-jdbc-api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. [TD]: Implementation of the [DAO] layer of the TD using the JDBC API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-the-business-layer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. [TD]: The [business] layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-implementation-of-the-ui-layer-with-a-console-program.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. [TD]: Implementation of the [ui] layer with a console program
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="assignment-implementation-of-the-ui-layer-using-a-swing-interface--.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. [Assignment]: Implementation of the [ui] layer using a Swing interface- 
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-managing-relational-databases-with-spring-data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. [Course]: Managing Relational Databases with Spring Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-implementation-of-the-dao-layer-of-the-td-using-spring-data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. [TD]: Implementation of the [DAO] layer of the TD using [Spring Data]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-exposing-a-database-on-the-web-with-spring-mvc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. [Course]: Exposing a Database on the Web with Spring MVC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-web-exposure-of-the-business-layer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. [TD]: Web exposure of the [business] layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-creating-a-client-for-the-web-service.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. [TD]: Creating a client for the web service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-securing-access-to-a-web-service-with-spring-security.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. [Course]: Securing access to a web service with Spring Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-securing-the-web-server--json-for-elections.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. [TD]: Securing the web server / JSON for elections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="course-cross-origin-resource-sharing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. [Course]: Cross-Origin Resource Sharing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="td-cross-origin-resource-sharing-cors.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. [TD] Cross-Origin Resource Sharing (CORS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="asynchronous-programming-with-rxjava.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Asynchronous Programming with RxJava
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conclusion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="appendices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Appendices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a id="refheading317751812363491"></a></p>
+<h1 id="4-td-layered-architectures">4. <span style="color: #365f91">[TD]: Layered architectures</span></h1>
+<p><strong>Keywords</strong>: multi-layer architecture, Spring, dependency injection.</p>
+<p><a id="refheading317771812363491"></a></p>
+<h2 id="41-introduction">4.1. <span style="color: #4f81bd">Introduction</span></h2>
+<p>Let’s review what we’ve done:</p>
+<ul>
+  <li>In Part 1 of the ELECTIONS exercise, no classes were used. We built a solution as we would have built it in the C language.
+  </li>
+  <li>In Part 2 of the exercise, two classes were introduced:
+    <ul>
+      <li>[VoterList], which represents the attributes (id, name, votes, seats, eliminated) of a candidate list
+      </li>
+      <li>[ElectionsException], a class for unhandled exceptions. This type of exception is used whenever a fatal error occurs in the election application. It is unhandled, meaning the developer is not required to handle it with a try-catch block.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>Until now, the calculation of election results has been handled by a [main] method of a [MainElections] class</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#__codelineno-0-15">15</a></span>
+<span class="normal"><a href="#__codelineno-0-16">16</a></span>
+<span class="normal"><a href="#__codelineno-0-17">17</a></span>
+<span class="normal"><a href="#__codelineno-0-18">18</a></span>
+<span class="normal"><a href="#__codelineno-0-19">19</a></span>
+<span class="normal"><a href="#__codelineno-0-20">20</a></span>
+<span class="normal"><a href="#__codelineno-0-21">21</a></span>
+<span class="normal"><a href="#__codelineno-0-22">22</a></span>
+<span class="normal"><a href="#__codelineno-0-23">23</a></span>
+<span class="normal"><a href="#__codelineno-0-24">24</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="n">package</span> <span class="n">istia</span><span class="o">.</span><span class="n">st</span><span class="o">.</span><span class="n">elections</span><span class="p">;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.</span><span class="o">*</span><span class="p">;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="n">public</span> <span class="k">class</span><span class="w"> </span><span class="nc">MainElections</span> <span class="p">{</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a>  <span class="o">//</span> <span class="n">some</span> <span class="n">data</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a>  <span class="n">private</span> <span class="n">static</span> <span class="n">final</span> <span class="n">double</span> <span class="n">margin</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">;</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a>  <span class="o">//</span> <span class="o">----------------------------------------------------------------------</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a>  <span class="o">//</span> <span class="n">the</span> <span class="n">main</span> <span class="n">procedure</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a>  <span class="n">public</span> <span class="n">static</span> <span class="n">void</span> <span class="n">main</span><span class="p">(</span><span class="n">String</span><span class="p">[]</span> <span class="n">arguments</span><span class="p">)</span> <span class="n">throws</span> <span class="n">IOException</span> <span class="p">{</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a>    <span class="o">//</span> <span class="n">prepare</span> <span class="n">the</span> <span class="n">keyboard</span> <span class="nb">input</span> <span class="n">stream</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a>    <span class="n">BufferedReader</span> <span class="n">keyboard</span> <span class="o">=</span> <span class="n">new</span> <span class="n">BufferedReader</span><span class="p">(</span><span class="n">new</span> <span class="n">InputStreamReader</span><span class="p">(</span><span class="n">System</span><span class="o">.</span><span class="ow">in</span><span class="p">));</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a>
+<a id="__codelineno-0-17" name="__codelineno-0-17"></a>    <span class="o">//</span> <span class="n">Enter</span> <span class="n">the</span> <span class="n">data</span> <span class="n">needed</span> <span class="n">to</span> <span class="n">calculate</span> <span class="n">the</span> <span class="n">seats</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="o">...</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19"></a>    <span class="o">//</span> <span class="n">Calculate</span> <span class="n">the</span> <span class="n">seats</span> <span class="n">won</span> <span class="n">by</span> <span class="n">the</span> <span class="n">different</span> <span class="n">lists</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20"></a><span class="o">....</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21"></a>    <span class="o">//</span> <span class="n">display</span> <span class="n">the</span> <span class="n">results</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22"></a><span class="o">...</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23"></a>  <span class="p">}</span> <span class="o">//</span> <span class="n">main</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24"></a><span class="p">}</span> <span class="o">//</span> <span class="k">class</span>
+</code></pre></div></td></tr></table></div>
+<p>The previous solution includes three standard phases:</p>
+<ul>
+  <li>data acquisition, lines 17-18
+  </li>
+  <li>calculating the solution, lines 19–20
+  </li>
+  <li>displaying and/or saving the results, lines 21–22
+  </li>
+</ul>
+
+<p>Only phase 2 is truly constant. Phase 1 can vary: data can come from the keyboard as in the examples studied, from a text file, from a graphical interface, from a database, from the network, ... Similarly, there are multiple ways to output the results in phase 3: displaying them on the screen as done in the examples studied, saving them to a file, to a database, sending them over the network, etc.</p>
+<p>More generally, an application can often be modeled as three layers, each with a well-defined role:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006E80000018177EC9E34.png" style="display:inline-block; margin:4px;width:16.371cm;height:3.565cm;" class="odt-zoomable" data-zoom-src="images/10000000000006E80000018177EC9E34.png" /></td></tr></table>
+
+<p>This architecture is also called &quot;<strong>three-tier</strong> architecture.&quot; The term &quot;three-tier&quot; normally refers to an architecture where each tier is on a different machine. When the tiers are on the same machine, the architecture becomes a &quot;<strong>three-layer</strong>&quot; architecture.</p>
+<ul>
+  <li>The [business] layer contains the application’s business rules. For our election application, these are the rules that calculate the seats won by the different slates once the votes obtained by each are known. This layer requires data to function. For example, in the election application:
+  </li>
+  <li>the lists, each with its name and number of votes
+  </li>
+  <li>the number of seats to be filled
+  </li>
+  <li>the electoral threshold below which a list is eliminated
+  </li>
+</ul>
+
+<p>In the diagram above, the data can come from two sources:</p>
+<ul>
+  <li>the data access layer or [DAO] (DAO = Data Access Object) for data already stored in files or databases. This could be the case here for the names of the lists, the number of seats to be filled, and the electoral threshold. Indeed, this information is known before the election itself.
+  </li>
+  <li>the user interface layer or [ui] (UI = User Interface) for data entered by the user or displayed to the user. This could be the case here for the votes for the lists, which are only known at the last moment, as well as for the display of the election results.
+  </li>
+</ul>
+
+<ul>
+  <li>Generally speaking, the [DAO] layer handles access to persistent data (files, databases) or non-persistent data (network, sensors, etc.).
+  </li>
+  <li>The [UI] layer, on the other hand, handles interactions with the user, if there is one.
+  </li>
+  <li>The three layers are made independent through the use of Java interfaces.
+  </li>
+  <li>There are various methods for integrating these layers into the application. We will use a tool called &quot;Spring.&quot; In the diagram, it cuts across the other layers.
+  </li>
+</ul>
+
+<p>We will revisit the [Elections] application developed previously to give it a three-tier architecture. To do this, we will examine the [UI, Business, DAO] layers one by one, starting with the [DAO] layer, which handles persistent data.</p>
+<p>First, we need to define the interfaces for the different layers of the [Elections] application.</p>
+<p><a id="refheading317791812363491"></a></p>
+<h2 id="42-the-interfaces-of-the-elections-application">4.2. <span style="color: #4f81bd">The Interfaces of the [Elections] Application</span></h2>
+<p>Remember that an interface defines a set of method signatures. The classes that implement the interface provide the implementation for these methods.</p>
+<p>Let’s return to the 3-layer architecture of our application:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006E80000018177EC9E34.png" style="display:inline-block; margin:4px;width:16.371cm;height:3.565cm;" class="odt-zoomable" data-zoom-src="images/10000000000006E80000018177EC9E34.png" /></td></tr></table>
+
+<p>In this type of architecture, it is often the user who takes the initiative. They make a request at [1] and receive a response at [8]. This is called the request-response cycle. Let’s take the example of calculating the seats won on election night. This will require several steps:</p>
+<ol>
+  <li>The [ui] layer will need to ask the user for the number of votes received by each of the lists. To do this, it will need to display the names of the competing lists to the user. The user will then simply enter the number of votes next to each list and request a seat calculation.
+  </li>
+  <li>The [ui] layer does not have the names of the lists. These are stored in the data source to the right of the diagram. It will use the path [2, 3, 4, 5, 6, 7] to retrieve them. Operation [2] is the request for the lists, and operation [7] is the response to that request. Once this is done, it can present them to the user via [8].
+  </li>
+  <li>The user will transmit to the [ui] layer the number of votes obtained by each list. This is operation [1] above. During this step, the user interacts only with the [ui] layer. It is this layer that will verify the validity of the entered data. Once this is done, the user will request the list of seats obtained by each list.
+  </li>
+  <li>The [ui] layer will ask the business layer to calculate the seats. To do this, it will send the data it received from the user to the business layer. This is operation [2].
+  </li>
+  <li>The [business] layer needs certain information to perform its task. It already has the lists from operation (b). It also needs the number of seats to be filled and the electoral threshold value. It will request this information from the [DAO] layer via the path [3, 4, 5, 6]. [3] is the initial request and [6] is the response to that request.
+  </li>
+  <li>With all the data it needed, the [business] layer calculates the seats won by each list.
+  </li>
+  <li>The [business] layer can now respond to the request from the [ui] layer made in (d). This is path [7].
+  </li>
+  <li>The [UI] layer will format these results to present them to the user in an appropriate form and then display them. This is path [8].
+  </li>
+  <li>One can imagine that these results need to be stored in a file or a database. This can be done automatically. In this case, after operation (f), the [business] layer will ask the [DAO] layer to save the results. This will be path [3, 4, 5, 6]. This can also be done only upon user request. Path [1-8] will be used by the request-response cycle.
+  </li>
+</ol>
+
+<p>We can see from this description that a layer uses the resources of the layer to its right, never those of the layer to its left. Consider two contiguous layers:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004D5000000F627965266.png" style="display:inline-block; margin:4px;width:11.449cm;height:2.277cm;" class="odt-zoomable" data-zoom-src="images/10000000000004D5000000F627965266.png" /></td></tr></table>
+
+<p>Layer [A] makes requests to layer [B]. In the simplest cases, a layer is implemented by a single class. An application evolves over time. Thus, layer [B] may have different implementation classes [B1, B2, ...]. If layer [B] is the [DAO] layer, it may have an initial implementation [B1] that retrieves data from a file. A few years later, we may want to store the data in a database.  We will then build a second implementation class [B2]. If, in the initial application, layer [A] worked directly with class [B1], we are forced to partially rewrite the code for layer [A]. Suppose, for example, that we wrote something like the following in layer [A]:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>B1 b1 = new B1(...);
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>..
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>b1.getData(...);
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>line 1: an instance of class [B1] is created
+  </li>
+  <li>line 3: data is requested from this instance
+  </li>
+</ul>
+
+<p>If we assume that the new implementation class [B2] uses methods with the same signature as those of class [B1], we will have to change all [B1] references to [B2]. This is a very favorable scenario and quite unlikely if we haven’t paid attention to these method signatures. In practice, it is common for classes [B1] and [B2] to have different method signatures, meaning that a significant portion of layer [A] must be completely rewritten.</p>
+<p>We can improve the situation by introducing an interface between layers [A] and [B]. This means that we define the method signatures presented by layer [B] to layer [A] in an interface. The previous diagram then becomes the following:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004DF0000011E86BFD530.png" style="display:inline-block; margin:4px;width:11.55cm;height:2.649cm;" class="odt-zoomable" data-zoom-src="images/10000000000004DF0000011E86BFD530.png" /></td></tr></table>
+
+<p>Layer [A] no longer communicates directly with layer [B] but with its interface [IB]. Thus, in the code for layer [A], the implementation class [Bi] of layer [B] appears only once, at the time of implementing the interface [IB]. Once this is done, it is the interface [IB] and not its implementation class that is used in the code. The previous code becomes the following:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>IB ib = new B1(...);
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>..
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>ib.getData(...);
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>line 1: an instance [ib] implementing the interface [IB] is created by instantiating the class [B1]
+  </li>
+  <li>line 3: data is requested from the instance [ib]
+  </li>
+</ul>
+
+<p>Now, if we replace the implementation [B1] of layer [B] with an implementation [B2], and both implementations adhere to the same interface [IB], then only line 1 of layer [A] needs to be modified, and no other lines. This is a major advantage that alone justifies the systematic use of interfaces between two layers.</p>
+<p>We can go even further and make layer [A] completely independent of layer [B]. In the code above, line 1 poses a problem because it hard-codes a reference to class [B1]. Ideally, layer [A] should be able to use an implementation of interface [IB] without having to specify a class name. This would be consistent with our diagram above. We can see that layer [A] interacts with interface [IB], and there is no reason why it would need to know the name of the class that implements this interface. This detail is not useful to layer [A].</p>
+<p>The Spring framework (http://www.springframework.org) allows us to achieve this result. The previous architecture evolves as follows:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000050800000175AF8E87D4.png" style="display:inline-block; margin:4px;width:10.22cm;height:2.96cm;" class="odt-zoomable" data-zoom-src="images/100000000000050800000175AF8E87D4.png" /></td></tr></table>
+
+<p>The cross-cutting layer [Spring] will allow a layer to obtain, via configuration, a reference to the layer to its right without needing to know the name of the class implementing that layer. This name will be in the configuration files and not in the Java code. The Java code for layer [A] then takes the following form:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span>
+<span class="normal"><a href="#__codelineno-3-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>IB ib; // initialized by Spring
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>..
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>ib.getData(...);
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>line 1: an instance [ib] implementing the [IB] interface of layer [B]. This instance is created by Spring based on information found in a configuration file. Spring will handle creating:
+    <ul>
+      <li>the instance [b] implementing layer [B]
+      </li>
+      <li>the [a] instance implementing layer [A]. This instance will be initialized. The [ib] field above will be assigned the [b] reference of the object implementing layer [B]
+      </li>
+    </ul>
+  </li>
+  <li>line 3: data is requested from the [ib] instance
+  </li>
+</ul>
+
+<p>We can now see that the implementation class [B1] of layer B does not appear anywhere in the code of layer [A]. When the implementation [B1] is replaced by a new implementation [B2], nothing will change in the code of class [A]. We will simply change the Spring configuration files to instantiate [B2] instead of [B1].</p>
+<p>The combination of <strong>Spring</strong> and <strong>Java interfaces</strong> brings a decisive improvement to application maintenance by making the layers of the application tightly coupled with one another. This is the solution we will use for the [Elections] application.</p>
+<p>Let’s return to the three-tier architecture of our application:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006D90000017E26BC8CF3.png" style="display:inline-block; margin:4px;width:13.91cm;height:3.03cm;" class="odt-zoomable" data-zoom-src="images/10000000000006D90000017E26BC8CF3.png" /></td></tr></table>
+
+<p>In simple cases, we can start from the [business] layer to discover the application’s interfaces. To function, it needs data:</p>
+<ul>
+  <li>already available in files, databases, or via the network. This data is provided by the [DAO] layer.
+  </li>
+  <li>not yet available. It is then provided by the [UI] layer, which obtains it from the application user.
+  </li>
+</ul>
+
+<p>What interface should the [DAO] layer provide to the [business] layer? What interactions are possible between these two layers? The [DAO] layer must provide the following data to the [business] layer:</p>
+<ul>
+  <li>the number of seats to be filled
+  </li>
+  <li>the electoral threshold below which a list is eliminated
+  </li>
+  <li>the names of the lists
+  </li>
+</ul>
+
+<p>This information is known before the election and can therefore be stored. In the [business] -&gt; [DAO] direction, the [business] layer can ask the [DAO] layer to record the election results, including the number of seats won by the various lists.</p>
+<p>With this information, we could attempt an initial definition of the [DAO] layer interface:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public interface</span><a id="ielectionsdao"></a><span style="color:#000000"> IElectionsDao {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public double </span><span style="color:#000000">getVotingThreshold();</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public int </span><span style="color:#000000">getNumberOfSeatsToBeFilled();</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">VoterList[] getVoterLists();</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">setVoterLists(VoterList[] voterLists);</span></span>
+<span class="odt-code-line">}</span>
+</code></pre></div>
+
+<ul>
+  <li>Line 1: The interface is called [IElectionsDao]. It defines four methods:
+    <ul>
+      <li>three methods for reading data from the data source: [getVotingThreshold, getNumberOfSeatsToBeFilled, getVoterLists]. These three methods will allow the [business] layer to obtain the data characterizing the current election.
+      </li>
+      <li>one method for writing data to the data source: [setVoterLists]. This method will allow the [business] layer to request the recording of the results it has calculated.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>Let’s return to the three-layer architecture of our application:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006D90000017E26BC8CF3.png" style="display:inline-block; margin:4px;width:13.91cm;height:3.03cm;" class="odt-zoomable" data-zoom-src="images/10000000000006D90000017E26BC8CF3.png" /></td></tr></table>
+
+<p>What interface should the [business] layer present to the [ui] layer? Let’s examine the possible interactions between these two layers.</p>
+<ol>
+  <li>The [ui] layer will be responsible for asking the user for votes for the various competing lists. To do this, it must know the number of lists. It can request this information from the [business] layer, which in turn can request the table of competing lists from the [dao] layer. If the [business] layer has this table, it might as well transfer it to the [UI] layer. The [UI] layer will then have the names of the lists and can refine its messages to the user by asking, for example, &quot;Number of votes for List A.&quot;
+  </li>
+  <li>Once the [UI] layer has obtained the votes for all lists, it will request the seat calculation from the [business] layer. The [business] layer can perform this calculation and return the result to the [UI] layer.
+  </li>
+  <li>The [ui] layer can then present these results to the user. The user may also request that they be saved.
+  </li>
+  <li>The [ui] layer may also wish to present additional information to the user, such as the electoral threshold or the number of seats to be filled.
+  </li>
+</ol>
+
+<p>With this information, we could attempt an initial definition of the interface for the [<a id="interfacemetier"></a> metier] layer: </p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public interface </span><span style="color:#000000">IElectionsMetier {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">VoterList[] getVoterLists();</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public int </span><span style="color:#000000">getNbSeatsToBeFilled();</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public double </span><span style="color:#000000">getVoterThreshold();</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">recordResults(VoterList[] </span><span style="color:#6a3e3e">voterLists</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">VoterList[] calculateSeats(VoterList[] </span><span style="color:#6a3e3e">voterLists</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>Line 1: The interface is called [IElectionsMetier]. It defines the following methods:
+    <ul>
+      <li>line 3: a method [getVoterLists] that will allow the [ui] layer to obtain the array of competing lists;
+      </li>
+      <li>line 5: the [<span style="color: #000000">getNbSiegesAPourvoir</span>] method retrieves the number of seats to be filled;
+      </li>
+      <li>line 7: the method [<span style="color: #000000">getElectoralThreshold</span>] retrieves the electoral threshold;
+      </li>
+      <li>line 11: a method [calculateSeats] (line 36) that will allow the [ui] layer to request the calculation of seats once the vote counts for the various lists are known. The parameter is the array of competing lists, without their seats and without the &quot;eliminated&quot; boolean. The returned result is this same array, but this time with the [seats, eliminated] fields initialized;
+      </li>
+      <li>Line 9: a method [recordResults] that will allow the [ui] layer to request the recording of results.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><strong>Note</strong>: Due to its position, the [business] layer reuses some of the methods from the [DAO] layer to make them available to the [UI] layer. Because of this redundancy, one might be tempted to group everything into a single layer that would combine both the business logic and data access. This single layer is sometimes called the <strong>model</strong>, the M in the <strong>MVC</strong> acronym (Model-View-Controller). MVC is a design pattern widely used in web applications.</p>
+<p>Let’s examine the signature of the [calculateSeats] method:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">VoterList[] calculateSeats(VoterList[] </span><span style="color:#6a3e3e">voterLists</span><span style="color:#000000">);</span></span>
+</code></pre></div>
+
+<p>It was stated earlier: “The parameter is the array of competing lists, without their seats and without the ‘eliminated’ boolean. The result is the same array, but this time with the [seats, eliminated] fields.” The method signature could also be as follows:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">void calculateSeats(ElectoralList[] </span><span style="color:#6a3e3e">electoralLists</span><span style="color:#000000">);</span></span>
+</code></pre></div>
+
+<p>The parameter [<span style="color: #6a3e3e">voterLists</span>] is an object reference, in this case an array. Each element is in turn an object reference, in this case of type [VoterList]. The method [calculateSeats] will modify the fields [seats, eliminated] of each of these objects. The calling method holds a pointer [<span style="color: #6a3e3e">voterLists</span>] that:</p>
+<ul>
+  <li>before the call, is a reference to an array of [VoterList] objects with their [seats, eliminated] fields uninitialized;
+  </li>
+  <li>after the call, is the reference (the same one) to an array of [VoterList] objects with their [seats, eliminated] fields initialized;
+  </li>
+</ul>
+
+<p>So why use the signature:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">VoterList[] calculateSeats(VoterList[] </span><span style="color:#6a3e3e">voterLists</span><span style="color:#000000">);</span></span>
+</code></pre></div>
+
+<p>When writing an interface, it is important to remember that it can be used in two different contexts: <em>local</em> and <em>remote</em><a id="interface-locale-distante"></a> . In the <em>local</em> context, the calling method and the called method are executed in the same JVM (Java Virtual Machine):</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006D90000017E26BC8CF3.png" style="display:inline-block; margin:4px;width:13.91cm;height:3.03cm;" class="odt-zoomable" data-zoom-src="images/10000000000006D90000017E26BC8CF3.png" /></td></tr></table>
+
+<p>If the [ui] layer calls the <em><span style="color: #000000">calculateSeats</span></em> method of the [DAO] layer, it does indeed have a reference to the [<span style="color: #000000">VoterList[] </span><span style="color: #6a3e3e">voterLists</span>] parameter that it passes to the method.</p>
+<p>In the <em>remote</em> context, the calling method and the called method are executed in different JVMs:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000070000000191104E68B3.png" style="display:inline-block; margin:4px;width:14.22cm;height:3.182cm;" class="odt-zoomable" data-zoom-src="images/100000000000070000000191104E68B3.png" /></td></tr></table>
+
+<p>In the example above, the [ui] layer runs in JVM 1 and the [business] layer in JVM 2 on two different machines. The two layers do not communicate directly. Between them lies a layer we will call the communication layer [1]. This consists of a transmission layer [2] and a reception layer [3]. The developer generally does not have to write these communication layers. They are automatically generated by software tools. The [business] layer is written as if it were running in the same JVM as the [DAO] layer. Therefore, no code changes are required.</p>
+<p>The communication mechanism between the [ui] layer and the [business] layer is as follows:</p>
+<ul>
+  <li>the [ui] layer calls the <i><span style="color: #000000">calculateSeats</span></i> method of the [business] layer, passing it the parameter [<span style="color: #000000">VoterList[] </span><i><span style="color: #6a3e3e">voterLists1</span></i>];
+  </li>
+  <li>this parameter is actually passed to the transmission layer [2]. This layer will transmit the <b>value </b>of the `<i><span style="color: #6a3e3e">listesElectorales1` </span></i>parameter over the network, not its <b>reference</b>. The exact form of this value depends on the communication protocol used;
+  </li>
+  <li>the receiving layer [3] will retrieve this value and use it to reconstruct an object [<span style="color: #000000">VoterList[] </span><span style="color: #6a3e3e">voterLists2</span>] that mirrors the initial parameter sent by the [business] layer. We now have two identical objects (in terms of content) in two different JVMs: <i><span style="color: #6a3e3e">voterLists1 </span></i>and <i><span style="color: #6a3e3e">voterLists2</span></i>.
+  </li>
+  <li>The receiving layer will pass the <i><span style="color: #6a3e3e">listesElectorales2</span></i> object to the <i>calculerSieges</i> method of the [business] layer, which will persist it in the database. After this operation, the <i><span style="color: #6a3e3e">listesElectorales2</span></i> reference points to an array of [VoterList] objects with their [seats, eliminated] fields initialized. This is not the case for the <i><span style="color: #6a3e3e">listesElectorales1</span></i> object, to which the [ui] layer has a reference. If we want the [ui] layer to have a reference to the <i><span style="color: #6a3e3e">listesElectorales2</span></i> object, we must pass it to the [ui] layer. Therefore, we use the following signature for the [<span style="color: #000000">calculerSieges</span>] method:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">VoterList[] calculateSeats(VoterList[] </span><span style="color:#6a3e3e">voterLists</span><span style="color:#000000">);</span></span>
+</code></pre></div>
+
+<ul>
+  <li>With this signature, the <i><span style="color: #000000">`calculateSeats` </span></i>method will return the <i><span style="color: #6a3e3e">`electoralLists2` </span></i>reference as its result. This result is returned to the receiving layer [3], which had called the [business] layer. The [business] layer will return the <b>value </b>(not the <b>reference</b>) of <i><span style="color: #6a3e3e">`electoralLists2` </span></i>to the sending layer [2];
+  </li>
+  <li>The sending layer [2] will retrieve this value and use it to reconstruct an object [<span style="color: #000000">VoterList[] </span><i><span style="color: #6a3e3e">voterLists3</span></i>] that mirrors the result returned by the <i><span style="color: #000000">calculateSeats</span></i> method of the [business] layer.
+  </li>
+  <li>The object [<span style="color: #000000">VoterList[] </span><i><span style="color: #6a3e3e">voterLists3</span></i>] is returned to the method in the [UI] layer whose call to the <i><span style="color: #000000">calculateSeats</span></i> method of the [DAO] layer had initiated this entire mechanism;
+  </li>
+</ul>
+
+<p>In this process, objects of type [VoterList] will pass between layers [2] and [3]:</p>
+<ul>
+  <li>When layer [2] transmits the value of a [VoterList] object to layer [3], the object is said to be <b>serialized</b>. The exact form of this serialization depends on the communication protocol used;
+  </li>
+  <li>When layer [3] retrieves the value of a [VoterList] object in order to create a new [VoterList] object, the object is said to be <b>deserialized</b>;
+  </li>
+</ul>
+
+<p>For an object to undergo this serialization/deserialization, certain protocols require that the object implement the [Serializable] interface. This interface is merely a marker; there are no methods to implement. Therefore, the [VoterList] class will now be declared as follows:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public abstract class </span><span style="color:#000000">VoterList </span><span style="font-weight:bold;color:#7f0055">implements </span><span style="color:#000000">Serializable {</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static final long </span><span style="font-weight:bold;font-style:italic;color:#0000c0">serialVersionUID </span><span style="color:#000000">= 1L;</span></span>
+</code></pre></div>
+
+<ul>
+  <li>The field on line 2 is mandatory. It can be kept as is and used for any class of type [Serializable].
+<a id="refheading1626141501930048"></a>
+
+## 4.3. <span style="color: #4f81bd">The exception class</span>
+
+  </li>
+</ul>
+
+<p>Let’s return to the [DAO] layer interface:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006E600000186C15E5B12.png" style="display:inline-block; margin:4px;width:14.019cm;height:3.096cm;" class="odt-zoomable" data-zoom-src="images/10000000000006E600000186C15E5B12.png" /></td></tr></table>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public interface</span><a id="ielectionsdao1"></a><span style="color:#000000"> IElectionsDao {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public double </span><span style="color:#000000">getVotingThreshold();</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public int </span><span style="color:#000000">getNumberOfSeatsToBeFilled();</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">VoterList[] getVoterLists();</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">setVoterLists(VoterList[] voterLists);</span></span>
+<span class="odt-code-line">}</span>
+</code></pre></div>
+
+<p>These methods work with a database and may encounter various errors, such as a database being unavailable. When writing a method, you must always handle error cases. These are typically signaled by an exception. We have already encountered the [ElectionsException] class in Section<a href="#refheading317691812363491"><u><span style="color: #0563c1"> 3.3</span></u></a>. We will continue to use it but enhance it as follows:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">...;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.io.Serializable;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.util.ArrayList;</span></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.util.List;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">// exception class for the Elections application</span></span>
+<span class="odt-code-line"><span style="color:#000000">// the exception is unchecked</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">ElectionsException </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">RuntimeException </span><span style="font-weight:bold;color:#7f0055">implements </span><span style="color:#000000">Serializable {</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// serial ID</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static final long </span><span style="font-weight:bold;font-style:italic;color:#0000c0">serialVersionUID </span><span style="color:#000000">= 1L;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// local fields</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private int </span><span style="color:#0000c0">code</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">List&lt;String&gt; </span><span style="color:#0000c0">errors</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// constructors</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ElectionsException() {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">();</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ElectionsException(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">code</span><span style="color:#000000">, Throwable </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// parent</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">(</span><span style="color:#6a3e3e">e</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// local</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">code </span><span style="color:#000000">= </span><span style="color:#6a3e3e">code</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">errors </span><span style="color:#000000">= getErrorsForException(</span><span style="color:#6a3e3e">e</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ElectionsException(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">code</span><span style="color:#000000">, String </span><span style="color:#6a3e3e">message</span><span style="color:#000000">, Throwable </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// parent</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">(</span><span style="color:#6a3e3e">message</span><span style="color:#000000">, </span><span style="color:#6a3e3e">e</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// local</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">code </span><span style="color:#000000">= </span><span style="color:#6a3e3e">code</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">errors </span><span style="color:#000000">= getErrorsForException(</span><span style="color:#6a3e3e">e</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ElectionsException(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">code</span><span style="color:#000000">, String </span><span style="color:#6a3e3e">message</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// parent</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">(</span><span style="color:#6a3e3e">message</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// local</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">code </span><span style="color:#000000">= </span><span style="color:#6a3e3e">code</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        List&lt;String&gt; </span><span style="color:#6a3e3e">errors </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ArrayList&lt;&gt;();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">errors</span><span style="color:#000000">.add(</span><span style="color:#6a3e3e">message</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">errors </span><span style="color:#000000">= </span><span style="color:#6a3e3e">errors</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ElectionsException(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">code</span><span style="color:#000000">, List&lt;String&gt; </span><span style="color:#6a3e3e">errors</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// super</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// local</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">code </span><span style="color:#000000">= </span><span style="color:#6a3e3e">code</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">errors </span><span style="color:#000000">= </span><span style="color:#6a3e3e">errors</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// list of error messages for an exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">List&lt;String&gt; getErrorsForException(Throwable </span><span style="color:#6a3e3e">th</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// retrieve the list of error messages for the exception</span></span>
+<span class="odt-code-line"><span style="color:#000000">        Throwable </span><span style="color:#6a3e3e">cause </span><span style="color:#000000">= </span><span style="color:#6a3e3e">th</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">        List&lt;String&gt; </span><span style="color:#6a3e3e">errors </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ArrayList&lt;&gt;();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">while </span><span style="color:#000000">(</span><span style="color:#6a3e3e">cause </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// retrieve the message only if it is not null and not empty</span></span>
+<span class="odt-code-line"><span style="color:#000000">            String </span><span style="color:#6a3e3e">message </span><span style="color:#000000">= </span><span style="color:#6a3e3e">cause</span><span style="color:#000000">.getMessage();</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">message </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">message </span><span style="color:#000000">= </span><span style="color:#6a3e3e">message</span><span style="color:#000000">.trim();</span></span>
+<span class="odt-code-line"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">message</span><span style="color:#000000">.length() != 0) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#6a3e3e">errors</span><span style="color:#000000">.add(</span><span style="color:#6a3e3e">message</span><span style="color:#000000">);</span></span>
+<span class="odt-code-line"><span style="color:#000000">                }</span></span>
+<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// next cause</span></span>
+<span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">cause </span><span style="color:#000000">= </span><span style="color:#6a3e3e">cause</span><span style="color:#000000">.getCause();</span></span>
+<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#6a3e3e">errors</span><span style="color:#000000">;</span></span>
+<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line"></span>
+<span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// getters and setters</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>lines 16-17: the [ElectionsException] type encapsulates:
+    <ul>
+      <li>an error code, line 16;
+      </li>
+      <li>a list of error messages, line 17;
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>The class supports five constructors:</p>
+<ul>
+  <li><span style="color: #000000">line 20: </span><b><span style="color: #000000">ElectionsException</span></b><span style="color: #000000">()</span>
+  </li>
+  <li><span style="color: #000000">Line 24: </span><b><span style="color: #000000">ElectionsException</span></b><span style="color: #000000">(</span><b><span style="color: #7f0055">int </span></b><span style="color: #6a3e3e">code</span><span style="color: #000000">, Throwable </span><span style="color: #6a3e3e">e</span><span style="color: #000000">): The second parameter is of type [Throwable], which is the superclass of the [Exception] class. This constructor allows the exception </span><b><span style="color: #000000">e</span></b><span style="color: #000000"> to be encapsulated along with an error code. The [Throwable] type (and therefore the Exception type) allows you to encapsulate one or more exceptions. The idea is:</span>
+    <ul>
+      <li><span style="color: #000000">to catch an exception that occurs;</span>
+      </li>
+      <li><span style="color: #000000">enrich it with a message by encapsulating it in a new exception;</span>
+      </li>
+      <li><span style="color: #000000">to throw the new exception;</span>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">try{</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">} catch (Exception1 e1) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">   throw new Exception2(&quot;a message&quot;, e1);</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<p><span style="color: #000000">Encapsulation occurs on line 34 via the [</span><strong><span style="color: #7f0055">super</span></strong><span style="color: #000000">(</span><span style="color: #6a3e3e">message</span><span style="color: #000000">, </span><span style="color: #6a3e3e">e</span><span style="color: #000000">)] statement. This encapsulation process can be repeated, and the initial exception can be enriched with different messages. This is referred to as an exception stack. The method [</span><strong><span style="color: #7f0055">private </span></strong><span style="color: #000000">List&lt;String&gt; getErrorsForException(Throwable </span><span style="color: #6a3e3e">th</span><span style="color: #000000">)] allows you to retrieve the various messages associated with the encapsulated exceptions:</span></p>
+<ul>
+  <li><span style="color: #000000">(continued)</span>
+    <ul>
+      <li><span style="color: #000000">(continued)</span>
+        <ul>
+          <li><span style="color: #000000">The encapsulated exception is obtained using the Throwable method [Throwable].getCause();</span>
+          </li>
+          <li><span style="color: #000000">the message associated with an exception is obtained via the method String [Throwable].getMessage();</span>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><span style="color: #000000">lines 28–29: the [code, errors] fields are constructed;</span>
+  </li>
+  <li><span style="color: #000000">line 32: </span><b><span style="color: #7f0055">public </span></b><span style="color: #000000">ElectionsException(</span><b><span style="color: #7f0055">int </span></b><span style="color: #6a3e3e">code</span><span style="color: #000000">, String </span><span style="color: #6a3e3e">message</span><span style="color: #000000">, Throwable </span><span style="color: #6a3e3e">e</span><span style="color: #000000">): this constructor is similar to the previous one, except that it enriches the exception it will encapsulate with a code and a message;</span>
+  </li>
+  <li><span style="color: #000000">line 40: </span><b><span style="color: #7f0055">public </span></b><span style="color: #000000">ElectionsException(</span><b><span style="color: #7f0055">int </span></b><span style="color: #6a3e3e">code</span><span style="color: #000000">, String </span><span style="color: #6a3e3e">message</span><span style="color: #000000">): constructor without exception encapsulation;</span>
+  </li>
+  <li><span style="color: #000000">line 50: </span><b><span style="color: #7f0055">public </span></b><span style="color: #000000">ElectionsException(</span><b><span style="color: #7f0055">int </span></b><span style="color: #6a3e3e">code</span><span style="color: #000000">, List&lt;String&gt; </span><span style="color: #6a3e3e">errors</span><span style="color: #000000">): constructor without exception encapsulation or message;</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">The [ElectionsException] class can be used as follows:</span></p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">try{</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">} catch (Exception1 e1) {</span></span>
+<span class="odt-code-line"><span style="color:#000000">   throw new ElectionsException(a_code, a_message, e1);</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+<p><span style="color: #000000">where the message may or may not be present. Once created, the [ElectionsException] exception is not intended to encapsulate new exceptions. In the example above, it encapsulates the exception </span><em><span style="color: #000000">e1 </span></em><span style="color: #000000">and the exceptions that </span><em><span style="color: #000000">e1 </span></em><span style="color: #000000">encapsulates. There are no further encapsulations beyond that.</span></p>
+<p><span style="color: #000000">The [ElectionsException] class can also be used as follows:</span></p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span style="color:#000000">// code likely to encounter an error (but not in the form of an exception)</span></span>
+<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line"><span style="color:#000000">if(error){</span></span>
+<span class="odt-code-line"><span style="color:#000000">    throw new ElectionsException(some_code, some_message);</span></span>
+<span class="odt-code-line"><span style="color:#000000">}</span></span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://tahe.developpez.com" target="_blank">
+          https://tahe.developpez.com
+        </a>
+        <br>
+        This tutorial written by <strong>Serge Tahé</strong> is made available to the public under the terms of the
+<em>Creative Commons Attribution – Non-Commercial –
+ShareAlike 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
