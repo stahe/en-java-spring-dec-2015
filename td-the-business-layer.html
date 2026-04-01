@@ -1118,7 +1118,7 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">istia.st.elections</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/groupId</span><span style="color:#008080">&gt;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">elections-dao-jdbc-01</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/artifactId</span><span style="color:#008080">&gt;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">0.0.1-SNAPSHOT</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/version</span><span style="color:#008080">&gt;</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">...</span>
 </code></pre></div>
 
 <ul>
@@ -1140,10 +1140,10 @@
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.springframework.context.annotation.Import;</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#646464">@Import</span><span style="color:#000000">({ elections.dao.config.AppConfig.</span><span style="font-weight:bold;color:#7f0055">class </span><span style="color:#000000">})</span></span>
-<span class="odt-code-line"><span style="color:#000000">@EnableCaching</span></span>
+<span class="odt-code-line">@EnableCaching</span>
 <span class="odt-code-line"><span style="color:#646464">@ComponentScan</span><span style="color:#000000">(basePackages = { </span><span style="color:#2a00ff">&quot;elections.business.service&quot; </span><span style="color:#000000">})</span></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">BusinessConfiguration {</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1176,7 +1176,7 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">VoterList[] calculateSeats(VoterList[] </span><span style="color:#6a3e3e">voterLists</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p><a id="refheading318251812363491"></a>
@@ -1195,7 +1195,7 @@
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">elections.dao.entities.VoterList;</span></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">elections.dao.service.IElectionsDao;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">@Component</span></span>
+<span class="odt-code-line">@Component</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">ElectionsMetier </span><span style="font-weight:bold;color:#7f0055">implements </span><span style="color:#000000">IElectionsMetier {</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// the access point to the [DAO] layer instantiated by [Spring]</span></span>
@@ -1207,33 +1207,33 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">VoterList[] calculateSeats(VoterList[] </span><span style="color:#6a3e3e">voterLists</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#000000">RuntimeException(</span><span style="color:#2a00ff">&quot;[calculateSeats] not yet implemented&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// competing lists</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ElectoralList[] getElectoralLists() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#000000">RuntimeException(</span><span style="color:#2a00ff">&quot;[getListesElectorales] not yet implemented&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// saving results</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">recordResults(VoterList[] </span><span style="color:#6a3e3e">voterLists</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#000000">RuntimeException(</span><span style="color:#2a00ff">&quot;[recordResultats] not yet implemented&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// number of seats to be filled</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public int </span><span style="color:#000000">getNumberOfSeatsToBeFilled() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#000000">RuntimeException(</span><span style="color:#2a00ff">&quot;[getNbSiegesAPourvoir] not yet implemented&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// electoral threshold</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public double </span><span style="color:#000000">getVotingThreshold() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#000000">RuntimeException(</span><span style="color:#2a00ff">&quot;[getSeuilElectoral] not yet implemented&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1278,8 +1278,8 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">static private </span><span style="color:#000000">IElectionsMetier </span><span style="font-style:italic;text-decoration:underline;color:#0000c0">electionsMetier</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
-<span class="odt-code-line"><span style="color:#000000">     * Test 1: Seat calculation method—lists are hard-coded</span></span>
-<span class="odt-code-line"><span style="color:#000000">     */</span></span>
+<span class="odt-code-line">     * Test 1: Seat calculation method—lists are hard-coded</span>
+<span class="odt-code-line">     */</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Test</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">calculateSeats1() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Create an array of the 7 candidate lists (name, votes)</span></span>
@@ -1290,12 +1290,12 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// temporary</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#000000">RuntimeException(</span><span style="color:#2a00ff">&quot;[calculSieges1] not yet implemented&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
-<span class="odt-code-line"><span style="color:#000000">     * Check 2: Seat calculation method—we request the lists from the</span></span>
-<span class="odt-code-line"><span style="color:#000000">     * [business] layer, then hard-code the votes</span></span>
-<span class="odt-code-line"><span style="color:#000000">     */</span></span>
+<span class="odt-code-line">     * Check 2: Seat calculation method—we request the lists from the</span>
+<span class="odt-code-line">     * [business] layer, then hard-code the votes</span>
+<span class="odt-code-line">     */</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Test</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">calculateSeats2() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// retrieve the array of the 7 candidate lists from the database</span></span>
@@ -1308,11 +1308,11 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// temporary</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#000000">RuntimeException(</span><span style="color:#2a00ff">&quot;[calculSieges2] not yet implemented&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
-<span class="odt-code-line"><span style="color:#000000">     * Check 3: seat calculation method throws an exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">     */</span></span>
+<span class="odt-code-line">     * Check 3: seat calculation method throws an exception</span>
+<span class="odt-code-line">     */</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Test</span><span style="color:#000000">(expected = ElectionsException.</span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000">)</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Write a test that throws an [ElectionsException]</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">calculateSeats3() {</span></span>
@@ -1324,11 +1324,11 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// temporary</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#000000">RuntimeException(</span><span style="color:#2a00ff">&quot;[calculSieges3] not yet implemented&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span>
-<span class="odt-code-line"><span style="color:#000000">     * recording election results</span></span>
-<span class="odt-code-line"><span style="color:#000000">     */</span></span>
+<span class="odt-code-line">     * recording election results</span>
+<span class="odt-code-line">     */</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Test</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">saveElectionResults() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// create an array of the 7 candidate lists</span></span>
@@ -1345,8 +1345,8 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// temporary</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">throw new </span><span style="color:#000000">RuntimeException(</span><span style="color:#2a00ff">&quot;[writeElectionResults] not yet implemented&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />

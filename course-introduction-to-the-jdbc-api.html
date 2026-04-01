@@ -1226,14 +1226,14 @@
 <p>Step 1 is performed only once. Steps 2–4 are performed repeatedly. Note that connections are not left open; they are closed as soon as they are no longer needed.</p>
 <p><a id="refheading251880391218965"></a></p>
 <h3 id="631-step-1-loading-the-jdbc-driver-into-memory">6.3.1. <span style="color: #4f81bd">Step 1 - Loading the JDBC driver into memory</span></h3>
-<p><a id="refheading592718201560381"></a><u>The code</u></p>
+<p><u><a id="refheading592718201560381"></a>The code</u></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Loading the JDBC driver</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">            Class.</span><span style="font-style:italic;color:#000000">forName</span><span style="color:#000000">(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">JDBC driver class name</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ClassNotFoundException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">            // handle the exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">            // handle the exception</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>The purpose of the operation on line 3 is to load the database’s JDBC driver into memory. This operation only needs to be performed once. However, repeating it does not cause an error. The JDBC driver class is searched for in the project’s classpath. Therefore, in the Eclipse project, the [jar] file containing the JDBC driver class must have been included in the project’s classpath.</p>
@@ -1252,17 +1252,17 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">IntroJdbc01 {</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">...</span>
 <span class="odt-code-line"><span style="color:#000000">        Connection </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">        PreparedStatement </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">        ResultSet </span><span style="color:#6a3e3e">rs </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Open connection</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= DriverManager.</span><span style="font-style:italic;color:#000000">getConnection</span><span style="color:#000000">(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">url</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">user</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">passwd</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">...</span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">            ...</span></span>
+<span class="odt-code-line">            ...</span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">         </span><span style="color:#3f7f5f">// close the connection</span></span>
 <span class="odt-code-line"><span style="color:#000000">         </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">connection </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
@@ -1270,10 +1270,10 @@
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.close();</span></span>
 <span class="odt-code-line"><span style="color:#000000">            } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e2</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#3f7f5f">// handle the exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">                ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
-<span class="odt-code-line"><span style="color:#000000">         }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">                ...</span>
+<span class="odt-code-line">            }</span>
+<span class="odt-code-line">         }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1316,7 +1316,7 @@
 <span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;List of products: &quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">while </span><span style="color:#000000">(</span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.next()) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">                System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Product(</span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getInt(1), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getString(2), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getInt(3), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getDouble(4), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getString(5)));</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line">            }</span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// commit transaction</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.commit();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
@@ -1325,11 +1325,11 @@
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the finally block</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">rs</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">ps</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">doFinally(ResultSet </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">, PreparedStatement </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">, Connection </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">) {</span></span>
-<span class="odt-code-line"><span style="color:#3f7f5f">....</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">....</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1342,16 +1342,12 @@
 </ul>
 
 <p>A [ResultSet] object represents a table, i.e., a set of rows and columns. At any given time, we have access to only one row of the table, called the current row. When the [ResultSet] is initially created, there is no current row. We must perform a [ResultSet.next()] operation to obtain it. The signature of the <em>next</em> method is as follows:</p>
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">    boolean next()</span></span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>    boolean next()
 </code></pre></div>
-
 <p>This method attempts to move to the next row of the [ResultSet] and returns <em>true</em> if successful, <em>false</em> otherwise. If successful, the next row becomes the new current row. The previous row is lost and cannot be retrieved.</p>
 <p>The [ResultSet] table has columns named labelCol1, labelCol2, ... as specified in the executed [SELECT] query. With the query:</p>
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-sql">
-<span class="odt-code-line"><span style="font-weight:bold;font-style:italic;color:#2a00ff">SELECT ID as myId, NAME as myName, CATEGORY as myCategory, PRICE as myPrice, DESCRIPTION as myDescription FROM PRODUCTS</span></span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">ID</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">myId</span><span class="p">,</span><span class="w"> </span><span class="n">NAME</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">myName</span><span class="p">,</span><span class="w"> </span><span class="n">CATEGORY</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">myCategory</span><span class="p">,</span><span class="w"> </span><span class="n">PRICE</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">myPrice</span><span class="p">,</span><span class="w"> </span><span class="n">DESCRIPTION</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">myDescription</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">PRODUCTS</span>
 </code></pre></div>
-
 <ul>
   <li>the [ID] column will go into a column in the [ResultSet] named [myId];
   </li>
@@ -1362,25 +1358,19 @@
 </ul>
 
 <p>In the example above, the identifiers [myCol] are called <strong>column labels</strong>. Without these labels, the names of the [ResultSet] columns depend on the DBMS. When the [SELECT] operates on a single table, the column labels will by default be the names of the columns requested by the SELECT. The problem arises when the [SELECT] operates on multiple tables and those tables contain identical column names, as in the following example:</p>
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-sql">
-<span class="odt-code-line"><span style="font-weight:bold;font-style:italic;color:#2a00ff">SELECT PRODUCTS.NAME, CATEGORIES.NAME FROM PRODUCTS, CATEGORIES WHERE PRODUCTS.CATEGORY_ID=CATEGORIES.ID</span></span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">PRODUCTS</span><span class="p">.</span><span class="n">NAME</span><span class="p">,</span><span class="w"> </span><span class="n">CATEGORIES</span><span class="p">.</span><span class="n">NAME</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">PRODUCTS</span><span class="p">,</span><span class="w"> </span><span class="n">CATEGORIES</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">PRODUCTS</span><span class="p">.</span><span class="n">CATEGORY_ID</span><span class="o">=</span><span class="n">CATEGORIES</span><span class="p">.</span><span class="n">ID</span>
 </code></pre></div>
-
 <p>Assuming that the [PRODUCTS] table has a foreign key to the [CATEGORIES] table, represented by the relationship [PRODUCTS].CATEGORY_ID --&gt; [CATEGORIES].ID, and that both the [PRODUCTS] and [CATEGORIES] tables have a [NAME] field. In this case, the names given in the [ResultSet] to the columns [<strong><em><span style="color: #2a00ff">PRODUCTS.NAME</span></em></strong>] and [<strong><em><span style="color: #2a00ff">CATEGORIES.NAME</span></em></strong>] depend on the DBMS. For portability between DBMSs, column labels must therefore be used here, and we will write:</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-sql">
 <span class="odt-code-line"><span style="font-weight:bold;font-style:italic;color:#2a00ff">SELECT PRODUCTS.NAME </span><span style="font-weight:bold;font-style:italic;background-color:#ffccff;color:#2a00ff">as p_NAME</span><span style="font-weight:bold;font-style:italic;color:#2a00ff">, CATEGORIES.NAME </span><span style="font-weight:bold;font-style:italic;background-color:#ffccff;color:#2a00ff">as c_NAME </span><span style="font-weight:bold;font-style:italic;color:#2a00ff">FROM PRODUCTS, CATEGORIES WHERE PRODUCTS.CATEGORY_ID=CATEGORIES.ID</span></span>
 </code></pre></div>
 
 <p>To access the various fields of the current row in the [ResultSet], the following methods are available:</p>
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">Type getType(&quot;labelColi&quot;) </span></span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Type getType(&quot;labelColi&quot;) 
 </code></pre></div>
-
 <p>to retrieve the column named &quot;labelColi&quot; from the current row, i.e., the column in the [SELECT] statement with that label. <em>Type</em> refers to the data type of the <em>&quot;labelColi&quot;</em> field. The following [getType] methods can be used: getInt, getLong, getString, getDouble, getFloat, getDate, ... Instead of using the column name, you can use its position in the executed [SELECT] query:</p>
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">Type getType(i) </span></span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Type getType(i) 
 </code></pre></div>
-
 <p>where i is the index of the desired column (i&gt;=1).</p>
 <ul>
   <li>lines 15–17: retrieval of values read from the database;
@@ -1399,25 +1389,25 @@
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.close();</span></span>
 <span class="odt-code-line"><span style="color:#000000">            } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">            }</span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Close [PreparedStatement]</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">ps </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.close();</span></span>
 <span class="odt-code-line"><span style="color:#000000">            } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e2</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">            }</span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">connection </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#3f7f5f">// close the connection</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.close();</span></span>
 <span class="odt-code-line"><span style="color:#000000">            } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e3</span><span style="color:#000000">) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">                // handle the exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">                // handle the exception</span>
+<span class="odt-code-line">            }</span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    }</span>
 </code></pre></div>
 
 <ul>
@@ -1441,11 +1431,11 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">connection </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.rollback();</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line">            }</span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e2</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// </span><span style="color:#000000">handle the exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1481,8 +1471,8 @@
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the finally block</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    }</span>
 </code></pre></div>
 
 <ul>
@@ -1594,7 +1584,7 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// constructors</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Product() {</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Product(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">id</span><span style="color:#000000">, String </span><span style="color:#6a3e3e">name</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">category</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">double </span><span style="color:#6a3e3e">price</span><span style="color:#000000">, String </span><span style="color:#6a3e3e">description</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">id </span><span style="color:#000000">= </span><span style="color:#6a3e3e">id</span><span style="color:#000000">;</span></span>
@@ -1602,10 +1592,10 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">category </span><span style="color:#000000">= </span><span style="color:#6a3e3e">category</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">price </span><span style="color:#000000">= </span><span style="color:#6a3e3e">price</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">description </span><span style="color:#000000">= </span><span style="color:#6a3e3e">description</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// getters and setters</span></span>
-<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
+<span class="odt-code-line">    ...</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// to String</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">String toString() {</span></span>
@@ -1614,9 +1604,9 @@
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(JsonProcessingException </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">e</span><span style="color:#000000">.printStackTrace();</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">return null</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1624,12 +1614,10 @@
   </li>
 </ul>
 
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">List of products: </span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:1,&quot;name&quot;:&quot;NAME1&quot;,&quot;category&quot;:1,&quot;price&quot;:100.0,&quot;description&quot;:&quot;DESC1&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:2,&quot;name&quot;:&quot;NAME2&quot;,&quot;category&quot;:1,&quot;price&quot;:101.0,&quot;description&quot;:&quot;DESC2&quot;}</span></span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>List of products: 
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>{&quot;id&quot;:1,&quot;name&quot;:&quot;NAME1&quot;,&quot;category&quot;:1,&quot;price&quot;:100.0,&quot;description&quot;:&quot;DESC1&quot;}
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>{&quot;id&quot;:2,&quot;name&quot;:&quot;NAME2&quot;,&quot;category&quot;:1,&quot;price&quot;:101.0,&quot;description&quot;:&quot;DESC2&quot;}
 </code></pre></div>
-
 <p>The advantage of the [toString] method above is that if fields are added to or removed from the class, its [toString] method remains valid. Furthermore, if the fields themselves are objects (lists, arrays, dictionaries, user objects), JSON libraries can in turn convert them into JSON strings;</p>
 <p><a id="refheading59451820156038"></a></p>
 <h3 id="645-the-static-class">6.4.5. <span style="color: #4f81bd">The [Static] class</span></h3>
@@ -1650,20 +1638,20 @@
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">errors</span><span style="color:#000000">.add(</span><span style="color:#6a3e3e">th</span><span style="color:#000000">.getMessage());</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// move on to the cause of the throwable</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">th </span><span style="color:#000000">= </span><span style="color:#6a3e3e">th</span><span style="color:#000000">.getCause();</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// result</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#6a3e3e">errors</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    </span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">    </span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">show(String </span><span style="color:#6a3e3e">title</span><span style="color:#000000">, List&lt;String&gt; </span><span style="color:#6a3e3e">messages</span><span style="color:#000000">){</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// title</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;%s: &quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">title</span><span style="color:#000000">));</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// messages</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000">(String </span><span style="color:#6a3e3e">message </span><span style="color:#000000">: </span><span style="color:#6a3e3e">messages</span><span style="color:#000000">){</span></span>
 <span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;- %s&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">message</span><span style="color:#000000">));</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1704,7 +1692,7 @@
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ClassNotFoundException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doCatchException</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;JDBC driver not found&quot;</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Clear the [PRODUCTS] table</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic">delete</span><span style="color:#000000">();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// fill it</span></span>
@@ -1722,32 +1710,32 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic">select</span><span style="color:#000000">();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Done</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;Work completed&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// list of products</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static void </span><span style="color:#000000">select() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// delete products</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">delete() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Add products</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">insert() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">...</span>
 <span class="odt-code-line"><span style="color:#000000">    }</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// add 2 products</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">insert2() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// update certain products</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">update() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">..</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">..</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static void </span><span style="color:#000000">doFinally(ResultSet </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">, PreparedStatement </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">, Connection </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Close ResultSet</span></span>
@@ -1756,16 +1744,16 @@
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.close();</span></span>
 <span class="odt-code-line"><span style="color:#000000">            } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">            }</span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Close [PreparedStatement]</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">ps </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.close();</span></span>
 <span class="odt-code-line"><span style="color:#000000">            } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e2</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">            }</span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// close the connection</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">connection </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
@@ -1774,9 +1762,9 @@
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#3f7f5f">// display error messages</span></span>
 <span class="odt-code-line"><span style="color:#000000">                Static.</span><span style="font-style:italic;color:#000000">show</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;The following errors occurred while closing the connection&quot;</span><span style="color:#000000">,</span></span>
 <span class="odt-code-line"><span style="color:#000000">                        Static.</span><span style="font-style:italic;color:#000000">getErrorsFromThrowable</span><span style="color:#000000">(</span><span style="color:#6a3e3e">e3</span><span style="color:#000000">));</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">            }</span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static void </span><span style="color:#000000">doCatchException(String </span><span style="color:#6a3e3e">title</span><span style="color:#000000">, Connection </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">, Throwable </span><span style="color:#6a3e3e">th</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display error messages</span></span>
@@ -1785,20 +1773,20 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">connection </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.rollback();</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line">            }</span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e2</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// display error messages</span></span>
 <span class="odt-code-line"><span style="color:#000000">            Static.</span><span style="font-style:italic;color:#000000">show</span><span style="color:#000000">(</span><span style="color:#6a3e3e">title</span><span style="color:#000000">, Static.</span><span style="font-style:italic;color:#000000">getErrorsFromThrowable</span><span style="color:#000000">(</span><span style="color:#6a3e3e">e2</span><span style="color:#000000">));</span></span>
 <span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p><a id="refheading59491820156038"></a></p>
 <h3 id="647-deleting-the-contents-of-the-products-table">6.4.7. <span style="color: #4f81bd">Deleting the contents of the products table</span></h3>
 <p>The [delete] method deletes the contents of the table:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
-<span class="odt-code-line"><span style="color:#3f7f5f">// delete products</span></span>
+<span class="odt-code-line">// delete products</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">delete() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        Connection </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">        PreparedStatement </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
@@ -1820,8 +1808,8 @@
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the finally block</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    }</span>
 </code></pre></div>
 
 <p>This example uses transactions. A transaction allows you to group SQL statements that must all succeed or all be rolled back. There are four operations to be aware of:</p>
@@ -1851,19 +1839,19 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">connection </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="background-color:#ff950e;color:#6a3e3e">connection</span><span style="background-color:#ff950e;color:#000000">.rollback()</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line">            }</span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e2</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// display error messages</span></span>
 <span class="odt-code-line"><span style="color:#000000">            Static.</span><span style="font-style:italic;color:#000000">show</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;Error rolling back the transaction&quot;</span><span style="color:#000000">, Static.</span><span style="font-style:italic;color:#000000">getErrorsFromThrowable</span><span style="color:#000000">(</span><span style="color:#6a3e3e">e2</span><span style="color:#000000">));</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p><a id="refheading59511820156038"></a></p>
 <h3 id="648-creating-the-contents-of-the-products-table">6.4.8. <span style="color: #4f81bd">Creating the contents of the products table</span></h3>
 <p>The [insert] method creates the table content:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
-<span class="odt-code-line"><span style="color:#3f7f5f">// add products</span></span>
+<span class="odt-code-line">// add products</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">insert() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        Connection </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">        PreparedStatement </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
@@ -1884,7 +1872,7 @@
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.setString(5, String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;DESC%s&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">n</span><span style="color:#000000">));</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#3f7f5f">// execution</span></span>
 <span class="odt-code-line"><span style="color:#000000">                </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.executeUpdate();</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line">            }</span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// commit transaction</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.commit();</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// return to default mode</span></span>
@@ -1895,8 +1883,8 @@
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// process the finally block</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    }</span>
 </code></pre></div>
 
 <p><a id="refheading59531820156038"></a></p>
@@ -1919,7 +1907,7 @@
 <span class="odt-code-line"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;List of products: &quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">while </span><span style="color:#000000">(</span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.next()) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">                System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Product(</span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getInt(1), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getString(2), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getInt(3), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getDouble(4), </span><span style="color:#6a3e3e">rs</span><span style="color:#000000">.getString(5)));</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
+<span class="odt-code-line">            }</span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// commit transaction</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.commit();</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// return to default mode</span></span>
@@ -1930,15 +1918,15 @@
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the finally block</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p><a id="refheading59551820156038"></a></p>
 <h3 id="6410-updating-the-table-contents">6.4.10. <span style="color: #4f81bd">Updating the table contents</span></h3>
 <p>The [update] method updates certain products:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
-<span class="odt-code-line"><span style="color:#3f7f5f">// updating certain products</span></span>
+<span class="odt-code-line">// updating certain products</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">update() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        Connection </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">        PreparedStatement </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
@@ -1963,15 +1951,15 @@
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the finally block</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    }</span>
 </code></pre></div>
 
 <p><a id="refheading59571820156038"></a></p>
 <h3 id="6411-role-of-the-transaction">6.4.11. <span style="color: #4f81bd">Role of the transaction</span></h3>
 <p>The [insert2] method inserts two products with the same primary key into the table, which is not allowed. Since we are in a transaction, the first insertion will be rolled back.</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
-<span class="odt-code-line"><span style="color:#3f7f5f">// Adding 2 products with the same primary keys</span></span>
+<span class="odt-code-line">// Adding 2 products with the same primary keys</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">insert2() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        Connection </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">        PreparedStatement </span><span style="color:#6a3e3e">ps </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
@@ -1998,51 +1986,84 @@
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the finally block</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 </code></pre></div>
 
 <p><a id="refheading59591820156038"></a></p>
 <h3 id="6412-results">6.4.12. <span style="color: #4f81bd">Results</span></h3>
 <p>The results of executing the [main] method are as follows:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
-<span class="odt-code-line"><span style="color:#000000">List of products: </span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:1,&quot;name&quot;:&quot;NAME1&quot;,&quot;category&quot;:1,&quot;price&quot;:100.0,&quot;description&quot;:&quot;DESC1&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:2,&quot;name&quot;:&quot;NAME2&quot;,&quot;category&quot;:1,&quot;price&quot;:101.0,&quot;description&quot;:&quot;DESC2&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:3,&quot;name&quot;:&quot;NAME3&quot;,&quot;category&quot;:1,&quot;price&quot;:102.0,&quot;description&quot;:&quot;DESC3&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:4,&quot;name&quot;:&quot;NAME4&quot;,&quot;category&quot;:1,&quot;price&quot;:103.0,&quot;description&quot;:&quot;DESC4&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:5,&quot;name&quot;:&quot;NAME5&quot;,&quot;category&quot;:2,&quot;price&quot;:104.0,&quot;description&quot;:&quot;DESC5&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:6,&quot;name&quot;:&quot;NAME6&quot;,&quot;category&quot;:2,&quot;price&quot;:105.0,&quot;description&quot;:&quot;DESC6&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:7,&quot;name&quot;:&quot;NAME7&quot;,&quot;category&quot;:2,&quot;price&quot;:106.0,&quot;description&quot;:&quot;DESC7&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:8,&quot;name&quot;:&quot;NAME8&quot;,&quot;category&quot;:2,&quot;price&quot;:107.0,&quot;description&quot;:&quot;DESC8&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:9,&quot;name&quot;:&quot;NAME9&quot;,&quot;category&quot;:2,&quot;price&quot;:108.0,&quot;description&quot;:&quot;DESC9&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:10,&quot;name&quot;:&quot;NAME10&quot;,&quot;category&quot;:3,&quot;price&quot;:109.0,&quot;description&quot;:&quot;DESC10&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">List of products: </span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:1,&quot;name&quot;:&quot;NAME1&quot;,&quot;category&quot;:1,&quot;price&quot;:110.0,&quot;description&quot;:&quot;DESC1&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:2,&quot;name&quot;:&quot;NAME2&quot;,&quot;category&quot;:1,&quot;price&quot;:111.0,&quot;description&quot;:&quot;DESC2&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:3,&quot;name&quot;:&quot;NAME3&quot;,&quot;category&quot;:1,&quot;price&quot;:112.0,&quot;description&quot;:&quot;DESC3&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:4,&quot;name&quot;:&quot;NAME4&quot;,&quot;category&quot;:1,&quot;price&quot;:113.0,&quot;description&quot;:&quot;DESC4&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:5,&quot;name&quot;:&quot;NAME5&quot;,&quot;category&quot;:2,&quot;price&quot;:104.0,&quot;description&quot;:&quot;DESC5&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:6,&quot;name&quot;:&quot;NAME6&quot;,&quot;category&quot;:2,&quot;price&quot;:105.0,&quot;description&quot;:&quot;DESC6&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:7,&quot;name&quot;:&quot;NAME7&quot;,&quot;category&quot;:2,&quot;price&quot;:106.0,&quot;description&quot;:&quot;DESC7&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:8,&quot;name&quot;:&quot;NAME8&quot;,&quot;category&quot;:2,&quot;price&quot;:107.0,&quot;description&quot;:&quot;DESC8&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:9,&quot;name&quot;:&quot;NAME9&quot;,&quot;category&quot;:2,&quot;price&quot;:108.0,&quot;description&quot;:&quot;DESC9&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:10,&quot;name&quot;:&quot;NAME10&quot;,&quot;category&quot;:3,&quot;price&quot;:109.0,&quot;description&quot;:&quot;DESC10&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">The following errors occurred during insertion: </span></span>
-<span class="odt-code-line"><span style="color:#000000">- Duplicate entry &#x27;100&#x27; for key &#x27;PRIMARY&#x27;</span></span>
-<span class="odt-code-line"><span style="color:#000000">List of products: </span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:1,&quot;name&quot;:&quot;NAME1&quot;,&quot;category&quot;:1,&quot;price&quot;:110.0,&quot;description&quot;:&quot;DESC1&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:2,&quot;name&quot;:&quot;NAME2&quot;,&quot;category&quot;:1,&quot;price&quot;:111.0,&quot;description&quot;:&quot;DESC2&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:3,&quot;name&quot;:&quot;NAME3&quot;,&quot;category&quot;:1,&quot;price&quot;:112.0,&quot;description&quot;:&quot;DESC3&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:4,&quot;name&quot;:&quot;NAME4&quot;,&quot;category&quot;:1,&quot;price&quot;:113.0,&quot;description&quot;:&quot;DESC4&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:5,&quot;name&quot;:&quot;NAME5&quot;,&quot;category&quot;:2,&quot;price&quot;:104.0,&quot;description&quot;:&quot;DESC5&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:6,&quot;name&quot;:&quot;NAME6&quot;,&quot;category&quot;:2,&quot;price&quot;:105.0,&quot;description&quot;:&quot;DESC6&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:7,&quot;name&quot;:&quot;NAME7&quot;,&quot;category&quot;:2,&quot;price&quot;:106.0,&quot;description&quot;:&quot;DESC7&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:8,&quot;name&quot;:&quot;NAME8&quot;,&quot;category&quot;:2,&quot;price&quot;:107.0,&quot;description&quot;:&quot;DESC8&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:9,&quot;name&quot;:&quot;NAME9&quot;,&quot;category&quot;:2,&quot;price&quot;:108.0,&quot;description&quot;:&quot;DESC9&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">{&quot;id&quot;:10,&quot;name&quot;:&quot;NAME10&quot;,&quot;category&quot;:3,&quot;price&quot;:109.0,&quot;description&quot;:&quot;DESC10&quot;}</span></span>
-<span class="odt-code-line"><span style="color:#000000">Work complete</span></span>
-</code></pre></div>
-
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span>
+<span class="normal"><a href="#__codelineno-6-11">11</a></span>
+<span class="normal"><a href="#__codelineno-6-12">12</a></span>
+<span class="normal"><a href="#__codelineno-6-13">13</a></span>
+<span class="normal"><a href="#__codelineno-6-14">14</a></span>
+<span class="normal"><a href="#__codelineno-6-15">15</a></span>
+<span class="normal"><a href="#__codelineno-6-16">16</a></span>
+<span class="normal"><a href="#__codelineno-6-17">17</a></span>
+<span class="normal"><a href="#__codelineno-6-18">18</a></span>
+<span class="normal"><a href="#__codelineno-6-19">19</a></span>
+<span class="normal"><a href="#__codelineno-6-20">20</a></span>
+<span class="normal"><a href="#__codelineno-6-21">21</a></span>
+<span class="normal"><a href="#__codelineno-6-22">22</a></span>
+<span class="normal"><a href="#__codelineno-6-23">23</a></span>
+<span class="normal"><a href="#__codelineno-6-24">24</a></span>
+<span class="normal"><a href="#__codelineno-6-25">25</a></span>
+<span class="normal"><a href="#__codelineno-6-26">26</a></span>
+<span class="normal"><a href="#__codelineno-6-27">27</a></span>
+<span class="normal"><a href="#__codelineno-6-28">28</a></span>
+<span class="normal"><a href="#__codelineno-6-29">29</a></span>
+<span class="normal"><a href="#__codelineno-6-30">30</a></span>
+<span class="normal"><a href="#__codelineno-6-31">31</a></span>
+<span class="normal"><a href="#__codelineno-6-32">32</a></span>
+<span class="normal"><a href="#__codelineno-6-33">33</a></span>
+<span class="normal"><a href="#__codelineno-6-34">34</a></span>
+<span class="normal"><a href="#__codelineno-6-35">35</a></span>
+<span class="normal"><a href="#__codelineno-6-36">36</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="nx">List</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">products</span><span class="o">:</span><span class="w"> </span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">1</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME1&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">1</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">100.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC1&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME2&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">1</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">101.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC2&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">3</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME3&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">1</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">102.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC3&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">4</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME4&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">1</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">103.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC4&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">5</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME5&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">104.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC5&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">6</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME6&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">105.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC6&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">7</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME7&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">106.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC7&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">8</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME8&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">107.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC8&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">9</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME9&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">108.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC9&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">10</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME10&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">3</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">109.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC10&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a><span class="nx">List</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">products</span><span class="o">:</span><span class="w"> </span>
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">1</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME1&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">1</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">110.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC1&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME2&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">1</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">111.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC2&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">3</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME3&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">1</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">112.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC3&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">4</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME4&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">1</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">113.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC4&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">5</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME5&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">104.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC5&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">6</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME6&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">105.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC6&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">7</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME7&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">106.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC7&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">8</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME8&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">107.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC8&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">9</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME9&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">108.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC9&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">10</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME10&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">3</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">109.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC10&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23"></a><span class="nx">The</span><span class="w"> </span><span class="nx">following</span><span class="w"> </span><span class="nx">errors</span><span class="w"> </span><span class="nx">occurred</span><span class="w"> </span><span class="nx">during</span><span class="w"> </span><span class="nx">insertion</span><span class="o">:</span><span class="w"> </span>
+<a id="__codelineno-6-24" name="__codelineno-6-24"></a><span class="o">-</span><span class="w"> </span><span class="nx">Duplicate</span><span class="w"> </span><span class="nx">entry</span><span class="w"> </span><span class="s1">&#39;100&#39;</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nx">key</span><span class="w"> </span><span class="s1">&#39;PRIMARY&#39;</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25"></a><span class="nx">List</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">products</span><span class="o">:</span><span class="w"> </span>
+<a id="__codelineno-6-26" name="__codelineno-6-26"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">1</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME1&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">1</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">110.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC1&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME2&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">1</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">111.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC2&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">3</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME3&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">1</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">112.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC3&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">4</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME4&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">1</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">113.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC4&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-30" name="__codelineno-6-30"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">5</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME5&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">104.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC5&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">6</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME6&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">105.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC6&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-32" name="__codelineno-6-32"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">7</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME7&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">106.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC7&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-33" name="__codelineno-6-33"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">8</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME8&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">107.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC8&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-34" name="__codelineno-6-34"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">9</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME9&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">2</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">108.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC9&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-35" name="__codelineno-6-35"></a><span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="o">:</span><span class="mf">10</span><span class="p">,</span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="s2">&quot;NAME10&quot;</span><span class="p">,</span><span class="s2">&quot;category&quot;</span><span class="o">:</span><span class="mf">3</span><span class="p">,</span><span class="s2">&quot;price&quot;</span><span class="o">:</span><span class="mf">109.0</span><span class="p">,</span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="s2">&quot;DESC10&quot;</span><span class="p">}</span>
+<a id="__codelineno-6-36" name="__codelineno-6-36"></a><span class="nx">Work</span><span class="w"> </span><span class="nx">complete</span>
+</code></pre></div></td></tr></table></div>
 <p><a id="refheading59611820156038"></a></p>
 <h2 id="65-using-a-datasource-data-source">6.5. <span style="color: #4f81bd">Using a [DataSource] data source</span></h2>
 <p>We will revisit the previous application using a [javax.sql.DataSource] data source:</p>
@@ -2114,7 +2135,7 @@
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.springframework.context.annotation.Bean;</span></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.springframework.context.annotation.Configuration;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">@Configuration</span></span>
+<span class="odt-code-line">@Configuration</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">AppConfig {</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// constants</span></span>
@@ -2127,7 +2148,7 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">UPDATE </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;UPDATE PRODUCTS SET PRICE=PRICE*1.1 WHERE CATEGORY=?&quot;</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">INSERT2 </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;INSERT INTO PRODUCTS(ID, NAME, CATEGORY, PRICE, DESCRIPTION) VALUES (100,&#x27;X&#x27;,1,1,&#x27;x&#x27;)&quot;</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final static </span><span style="color:#000000">String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">DRIVER_CLASSNAME </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;com.mysql.jdbc.Driver&quot;</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    </span></span>
+<span class="odt-code-line">    </span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Bean</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">DataSource dataSource() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// TomcatJdbc data source</span></span>
@@ -2141,8 +2162,8 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">dataSource</span><span style="color:#000000">.setInitialSize(1);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// result</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#6a3e3e">dataSource</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -2186,11 +2207,11 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic;color:#0000c0">dataSource </span><span style="color:#000000">= </span><span style="color:#6a3e3e">ctx</span><span style="color:#000000">.getBean(DataSource.</span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Clear the [PRODUCTS] table</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-style:italic">delete</span><span style="color:#000000">();</span></span>
-<span class="odt-code-line"><span style="color:#3f7f5f">...</span></span>
+<span class="odt-code-line">...</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// done</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">ctx</span><span style="color:#000000">.close();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;Job completed&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// list of products</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private static void </span><span style="color:#000000">select() {</span></span>
@@ -2202,17 +2223,17 @@
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection </span><span style="color:#000000">= </span><span style="font-style:italic;color:#0000c0">dataSource</span><span style="color:#000000">.getConnection();</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Start transaction</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">.setAutoCommit(</span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">...</span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the exception</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doCatchException</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;The following errors occurred while reading the table&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">, </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// handle the finally block</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connection</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>

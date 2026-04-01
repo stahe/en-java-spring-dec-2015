@@ -1040,133 +1040,133 @@
 <h2 id="23-the-algorithmic-solution">2.3. <span style="color: #4f81bd">The algorithmic solution</span></h2>
 <p>An algorithmic solution could be as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
-<span class="odt-code-line"><span style="color:#000000">program-start</span></span>
-<span class="odt-code-line"><span style="color:#000000">    // data</span></span>
-<span class="odt-code-line"><span style="color:#000000">    inputOK: boolean</span></span>
-<span class="odt-code-line"><span style="color:#000000">    numberOfSeatsToFill: integer</span></span>
-<span class="odt-code-line"><span style="color:#000000">    numberOfLists: integer</span></span>
-<span class="odt-code-line"><span style="color:#000000">    listNames[]: strings</span></span>
+<span class="odt-code-line">program-start</span>
+<span class="odt-code-line">    // data</span>
+<span class="odt-code-line">    inputOK: boolean</span>
+<span class="odt-code-line">    numberOfSeatsToFill: integer</span>
+<span class="odt-code-line">    numberOfLists: integer</span>
+<span class="odt-code-line">    listNames[]: strings</span>
 <span class="odt-code-line"><span style="color:#000000">    votesList[]: integer</span></span>
-<span class="odt-code-line"><span style="color:#000000">    removeList[]: boolean</span></span>
-<span class="odt-code-line"><span style="color:#000000">    seatsList[] : integer</span></span>
-<span class="odt-code-line"><span style="color:#000000">    averageList[]: real</span></span>
-<span class="odt-code-line"><span style="color:#000000">    i: integer</span></span>
-<span class="odt-code-line"><span style="color:#000000">    validVotes: integer</span></span>
-<span class="odt-code-line"><span style="color:#000000">    electoralQuotient: real</span></span>
-<span class="odt-code-line"><span style="color:#000000">    numberOfFilledSeats: integer</span></span>
-<span class="odt-code-line"><span style="color:#000000">    MaxAverage: real</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Max: integer iSeat: integer</span></span>
+<span class="odt-code-line">    removeList[]: boolean</span>
+<span class="odt-code-line">    seatsList[] : integer</span>
+<span class="odt-code-line">    averageList[]: real</span>
+<span class="odt-code-line">    i: integer</span>
+<span class="odt-code-line">    validVotes: integer</span>
+<span class="odt-code-line">    electoralQuotient: real</span>
+<span class="odt-code-line">    numberOfFilledSeats: integer</span>
+<span class="odt-code-line">    MaxAverage: real</span>
+<span class="odt-code-line">    Max: integer iSeat: integer</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">    // code</span></span>
-<span class="odt-code-line"><span style="color:#000000">    // number of seats to be filled</span></span>
-<span class="odt-code-line"><span style="color:#000000">    inputOK&lt;-false</span></span>
-<span class="odt-code-line"><span style="color:#000000">    while not inputOK</span></span>
-<span class="odt-code-line"><span style="color:#000000">        write &quot;Number of seats to be filled: &quot;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        read numSeatsToFill</span></span>
-<span class="odt-code-line"><span style="color:#000000">        if nSeatsToFill is not a positive integer &gt;0 then</span></span>
-<span class="odt-code-line"><span style="color:#000000">            print &quot;Error: Enter an integer &gt;0&quot;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        else</span></span>
-<span class="odt-code-line"><span style="color:#000000">            inputOK &lt;- true</span></span>
-<span class="odt-code-line"><span style="color:#000000">        endif</span></span>
-<span class="odt-code-line"><span style="color:#000000">    endwhile</span></span>
-<span class="odt-code-line"><span style="color:#000000">    // number of competing lists</span></span>
-<span class="odt-code-line"><span style="color:#000000">    inputOK &lt;- false</span></span>
-<span class="odt-code-line"><span style="color:#000000">    while not inputOK</span></span>
-<span class="odt-code-line"><span style="color:#000000">        print &quot;Number of competing lists: &quot;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        read nbLists</span></span>
-<span class="odt-code-line"><span style="color:#000000">        if nbLists is not a positive integer &gt;0 then</span></span>
-<span class="odt-code-line"><span style="color:#000000">            print &quot;Error: Enter an integer &gt;0&quot;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        else</span></span>
-<span class="odt-code-line"><span style="color:#000000">            inputOK &lt;- true</span></span>
-<span class="odt-code-line"><span style="color:#000000">        endif</span></span>
-<span class="odt-code-line"><span style="color:#000000">    endwhile</span></span>
+<span class="odt-code-line">    // code</span>
+<span class="odt-code-line">    // number of seats to be filled</span>
+<span class="odt-code-line">    inputOK&lt;-false</span>
+<span class="odt-code-line">    while not inputOK</span>
+<span class="odt-code-line">        write &quot;Number of seats to be filled: &quot;</span>
+<span class="odt-code-line">        read numSeatsToFill</span>
+<span class="odt-code-line">        if nSeatsToFill is not a positive integer &gt;0 then</span>
+<span class="odt-code-line">            print &quot;Error: Enter an integer &gt;0&quot;</span>
+<span class="odt-code-line">        else</span>
+<span class="odt-code-line">            inputOK &lt;- true</span>
+<span class="odt-code-line">        endif</span>
+<span class="odt-code-line">    endwhile</span>
+<span class="odt-code-line">    // number of competing lists</span>
+<span class="odt-code-line">    inputOK &lt;- false</span>
+<span class="odt-code-line">    while not inputOK</span>
+<span class="odt-code-line">        print &quot;Number of competing lists: &quot;</span>
+<span class="odt-code-line">        read nbLists</span>
+<span class="odt-code-line">        if nbLists is not a positive integer &gt;0 then</span>
+<span class="odt-code-line">            print &quot;Error: Enter an integer &gt;0&quot;</span>
+<span class="odt-code-line">        else</span>
+<span class="odt-code-line">            inputOK &lt;- true</span>
+<span class="odt-code-line">        endif</span>
+<span class="odt-code-line">    endwhile</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">    // allocate arrays</span></span>
-<span class="odt-code-line"><span style="color:#000000">    allocate the arrays nameList, voteList, eliminatedList, seatsList, averageList to nbLists elements</span></span>
+<span class="odt-code-line">    // allocate arrays</span>
+<span class="odt-code-line">    allocate the arrays nameList, voteList, eliminatedList, seatsList, averageList to nbLists elements</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">    // Entering list names and votes</span></span>
-<span class="odt-code-line"><span style="color:#000000">    totalVotes &lt;- 0</span></span>
-<span class="odt-code-line"><span style="color:#000000">    for i ranging from 0 to nbLists-1</span></span>
-<span class="odt-code-line"><span style="color:#000000">        // Enter the name of list i</span></span>
-<span class="odt-code-line"><span style="color:#000000">        entryOK &lt;- false</span></span>
-<span class="odt-code-line"><span style="color:#000000">        while not entryOK</span></span>
-<span class="odt-code-line"><span style="color:#000000">        print &quot;List name # &quot;, i, &quot; : &quot;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        read listName[i]</span></span>
-<span class="odt-code-line"><span style="color:#000000">        if listName[i] is empty then</span></span>
-<span class="odt-code-line"><span style="color:#000000">            print &quot;Error: Enter a non-empty name&quot;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        else</span></span>
-<span class="odt-code-line"><span style="color:#000000">            inputOK&lt;-true</span></span>
-<span class="odt-code-line"><span style="color:#000000">        end</span></span>
+<span class="odt-code-line">    // Entering list names and votes</span>
+<span class="odt-code-line">    totalVotes &lt;- 0</span>
+<span class="odt-code-line">    for i ranging from 0 to nbLists-1</span>
+<span class="odt-code-line">        // Enter the name of list i</span>
+<span class="odt-code-line">        entryOK &lt;- false</span>
+<span class="odt-code-line">        while not entryOK</span>
+<span class="odt-code-line">        print &quot;List name # &quot;, i, &quot; : &quot;</span>
+<span class="odt-code-line">        read listName[i]</span>
+<span class="odt-code-line">        if listName[i] is empty then</span>
+<span class="odt-code-line">            print &quot;Error: Enter a non-empty name&quot;</span>
+<span class="odt-code-line">        else</span>
+<span class="odt-code-line">            inputOK&lt;-true</span>
+<span class="odt-code-line">        end</span>
 <span class="odt-code-line"><span style="color:#000000">    endwhile</span></span>
-<span class="odt-code-line"><span style="color:#000000">    // Enter the number of votes for list i</span></span>
-<span class="odt-code-line"><span style="color:#000000">    inputOK &lt;- false</span></span>
-<span class="odt-code-line"><span style="color:#000000">    while not inputOK</span></span>
-<span class="odt-code-line"><span style="color:#000000">        print &quot;Number of votes for list &quot;, listName[i] , &quot; : &quot;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        read votesList[i]</span></span>
-<span class="odt-code-line"><span style="color:#000000">        if votesList[i] is not an integer &gt;= 0 then</span></span>
-<span class="odt-code-line"><span style="color:#000000">            print &quot;Error: Enter an integer &gt;=0&quot;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        else</span></span>
-<span class="odt-code-line"><span style="color:#000000">            inputOK &lt;- true</span></span>
-<span class="odt-code-line"><span style="color:#000000">        endif</span></span>
-<span class="odt-code-line"><span style="color:#000000">    endwhile</span></span>
-<span class="odt-code-line"><span style="color:#000000">  </span></span>
-<span class="odt-code-line"><span style="color:#000000">    // increment the total votes</span></span>
-<span class="odt-code-line"><span style="color:#000000">    totalVotes &lt;- totalVotes + votesList[i]79.endfor 80.</span></span>
-<span class="odt-code-line"><span style="color:#000000">    // calculate valid votes</span></span>
-<span class="odt-code-line"><span style="color:#000000">    validVotes &lt;- 0</span></span>
-<span class="odt-code-line"><span style="color:#000000">    for i ranging from 0 to nbLists-1</span></span>
-<span class="odt-code-line"><span style="color:#000000">        if (voteList[i] / totalVotes) &lt; 0.05 then</span></span>
-<span class="odt-code-line"><span style="color:#000000">            eliminateList[i] &lt;- true</span></span>
-<span class="odt-code-line"><span style="color:#000000">        else</span></span>
-<span class="odt-code-line"><span style="color:#000000">            removeList[i] &lt;- false</span></span>
-<span class="odt-code-line"><span style="color:#000000">            validVotes &lt;- validVotes + listVote[i]</span></span>
-<span class="odt-code-line"><span style="color:#000000">        endif</span></span>
-<span class="odt-code-line"><span style="color:#000000">    endif</span></span>
-<span class="odt-code-line"><span style="color:#000000">    // Are there any lists left?</span></span>
-<span class="odt-code-line"><span style="color:#000000">    if validVotes = 0 then</span></span>
-<span class="odt-code-line"><span style="color:#000000">        print &quot;Error: all lists have been eliminated&quot;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        end program</span></span>
-<span class="odt-code-line"><span style="color:#000000">    end</span></span>
-<span class="odt-code-line"><span style="color:#000000">    // Allocate seats based on the quotient</span></span>
-<span class="odt-code-line"><span style="color:#000000">    electoralQuotient &lt;- validVotes / seatsToBeFilled</span></span>
-<span class="odt-code-line"><span style="color:#000000">    seatsFilled &lt;- 0</span></span>
-<span class="odt-code-line"><span style="color:#000000">    for i ranging from 0 to nbLists-1</span></span>
-<span class="odt-code-line"><span style="color:#000000">        if not eliminatedList[i] then</span></span>
-<span class="odt-code-line"><span style="color:#000000">            seatsList[i] &lt;- integer part of (votesList[i] / electoralQuotient)</span></span>
-<span class="odt-code-line"><span style="color:#000000">            averageList[i] &lt;- votesList[i] / (seatsList[i]+1)</span></span>
-<span class="odt-code-line"><span style="color:#000000">            numberOfSeatsFilled &lt;- numberOfSeatsFilled + listSeats[i]</span></span>
-<span class="odt-code-line"><span style="color:#000000">        else</span></span>
-<span class="odt-code-line"><span style="color:#000000">            seatsList[i] &lt;- 0</span></span>
-<span class="odt-code-line"><span style="color:#000000">        end</span></span>
-<span class="odt-code-line"><span style="color:#000000">    endFor</span></span>
-<span class="odt-code-line"><span style="color:#000000">    // Allocate remaining seats to the highest average</span></span>
-<span class="odt-code-line"><span style="color:#000000">    // 1 seat is allocated in each loop iteration</span></span>
-<span class="odt-code-line"><span style="color:#000000">    for iSeat ranging from 0 to numSeatsToFill - numSeatsFilled - 1</span></span>
-<span class="odt-code-line"><span style="color:#000000">        // find the list with the highest average</span></span>
-<span class="odt-code-line"><span style="color:#000000">        maxAverage &lt;- (-1)</span></span>
-<span class="odt-code-line"><span style="color:#000000">        for i ranging from 0 to nbLists-1</span></span>
-<span class="odt-code-line"><span style="color:#000000">            if not eliminateList[i] then</span></span>
-<span class="odt-code-line"><span style="color:#000000">                if listMean[i] &gt; maxMean then</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    averageMax &lt;- averageList[i]</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    iMax &lt;- i</span></span>
+<span class="odt-code-line">    // Enter the number of votes for list i</span>
+<span class="odt-code-line">    inputOK &lt;- false</span>
+<span class="odt-code-line">    while not inputOK</span>
+<span class="odt-code-line">        print &quot;Number of votes for list &quot;, listName[i] , &quot; : &quot;</span>
+<span class="odt-code-line">        read votesList[i]</span>
+<span class="odt-code-line">        if votesList[i] is not an integer &gt;= 0 then</span>
+<span class="odt-code-line">            print &quot;Error: Enter an integer &gt;=0&quot;</span>
+<span class="odt-code-line">        else</span>
+<span class="odt-code-line">            inputOK &lt;- true</span>
+<span class="odt-code-line">        endif</span>
+<span class="odt-code-line">    endwhile</span>
+<span class="odt-code-line">  </span>
+<span class="odt-code-line">    // increment the total votes</span>
+<span class="odt-code-line">    totalVotes &lt;- totalVotes + votesList[i]79.endfor 80.</span>
+<span class="odt-code-line">    // calculate valid votes</span>
+<span class="odt-code-line">    validVotes &lt;- 0</span>
+<span class="odt-code-line">    for i ranging from 0 to nbLists-1</span>
+<span class="odt-code-line">        if (voteList[i] / totalVotes) &lt; 0.05 then</span>
+<span class="odt-code-line">            eliminateList[i] &lt;- true</span>
+<span class="odt-code-line">        else</span>
+<span class="odt-code-line">            removeList[i] &lt;- false</span>
+<span class="odt-code-line">            validVotes &lt;- validVotes + listVote[i]</span>
+<span class="odt-code-line">        endif</span>
+<span class="odt-code-line">    endif</span>
+<span class="odt-code-line">    // Are there any lists left?</span>
+<span class="odt-code-line">    if validVotes = 0 then</span>
+<span class="odt-code-line">        print &quot;Error: all lists have been eliminated&quot;</span>
+<span class="odt-code-line">        end program</span>
+<span class="odt-code-line">    end</span>
+<span class="odt-code-line">    // Allocate seats based on the quotient</span>
+<span class="odt-code-line">    electoralQuotient &lt;- validVotes / seatsToBeFilled</span>
+<span class="odt-code-line">    seatsFilled &lt;- 0</span>
+<span class="odt-code-line">    for i ranging from 0 to nbLists-1</span>
+<span class="odt-code-line">        if not eliminatedList[i] then</span>
+<span class="odt-code-line">            seatsList[i] &lt;- integer part of (votesList[i] / electoralQuotient)</span>
+<span class="odt-code-line">            averageList[i] &lt;- votesList[i] / (seatsList[i]+1)</span>
+<span class="odt-code-line">            numberOfSeatsFilled &lt;- numberOfSeatsFilled + listSeats[i]</span>
+<span class="odt-code-line">        else</span>
+<span class="odt-code-line">            seatsList[i] &lt;- 0</span>
+<span class="odt-code-line">        end</span>
+<span class="odt-code-line">    endFor</span>
+<span class="odt-code-line">    // Allocate remaining seats to the highest average</span>
+<span class="odt-code-line">    // 1 seat is allocated in each loop iteration</span>
+<span class="odt-code-line">    for iSeat ranging from 0 to numSeatsToFill - numSeatsFilled - 1</span>
+<span class="odt-code-line">        // find the list with the highest average</span>
+<span class="odt-code-line">        maxAverage &lt;- (-1)</span>
+<span class="odt-code-line">        for i ranging from 0 to nbLists-1</span>
+<span class="odt-code-line">            if not eliminateList[i] then</span>
+<span class="odt-code-line">                if listMean[i] &gt; maxMean then</span>
+<span class="odt-code-line">                    averageMax &lt;- averageList[i]</span>
+<span class="odt-code-line">                    iMax &lt;- i</span>
 <span class="odt-code-line"><span style="color:#000000">                end</span></span>
-<span class="odt-code-line"><span style="color:#000000">            end</span></span>
-<span class="odt-code-line"><span style="color:#000000">        endfor</span></span>
-<span class="odt-code-line"><span style="color:#000000">        // assign 1 seat to the list with the highest average</span></span>
-<span class="odt-code-line"><span style="color:#000000">        seatList[iMax] &lt;- seatList[iMax]+1</span></span>
-<span class="odt-code-line"><span style="color:#000000">        // and we update its average</span></span>
-<span class="odt-code-line"><span style="color:#000000">        listAverage[iMax] &lt;- listVotes[iMax] / (listSeats[iMax] + 1)</span></span>
-<span class="odt-code-line"><span style="color:#000000">    endfor</span></span>
-<span class="odt-code-line"><span style="color:#000000">    // display results without sorting</span></span>
-<span class="odt-code-line"><span style="color:#000000">    for i ranging from 0 to nbLists-1</span></span>
-<span class="odt-code-line"><span style="color:#000000">        if listEliminated[i] then</span></span>
-<span class="odt-code-line"><span style="color:#000000">            print &quot;The list &quot;, listName[i], &quot; has been eliminated&quot;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        else</span></span>
-<span class="odt-code-line"><span style="color:#000000">            print &quot;The list &quot;, listName[i], &quot; received &quot;,</span></span>
-<span class="odt-code-line"><span style="color:#000000">            seatsList[i], &quot; seat(s)&quot;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        endif</span></span>
-<span class="odt-code-line"><span style="color:#000000">    endfor</span></span>
-<span class="odt-code-line"><span style="color:#000000">end-program</span></span>
+<span class="odt-code-line">            end</span>
+<span class="odt-code-line">        endfor</span>
+<span class="odt-code-line">        // assign 1 seat to the list with the highest average</span>
+<span class="odt-code-line">        seatList[iMax] &lt;- seatList[iMax]+1</span>
+<span class="odt-code-line">        // and we update its average</span>
+<span class="odt-code-line">        listAverage[iMax] &lt;- listVotes[iMax] / (listSeats[iMax] + 1)</span>
+<span class="odt-code-line">    endfor</span>
+<span class="odt-code-line">    // display results without sorting</span>
+<span class="odt-code-line">    for i ranging from 0 to nbLists-1</span>
+<span class="odt-code-line">        if listEliminated[i] then</span>
+<span class="odt-code-line">            print &quot;The list &quot;, listName[i], &quot; has been eliminated&quot;</span>
+<span class="odt-code-line">        else</span>
+<span class="odt-code-line">            print &quot;The list &quot;, listName[i], &quot; received &quot;,</span>
+<span class="odt-code-line">            seatsList[i], &quot; seat(s)&quot;</span>
+<span class="odt-code-line">        endif</span>
+<span class="odt-code-line">    endfor</span>
+<span class="odt-code-line">end-program</span>
 </code></pre></div>
 
 <p><a id="refheading17454069506693"></a></p>

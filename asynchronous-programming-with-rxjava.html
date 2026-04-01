@@ -1128,7 +1128,7 @@
 </ul>
 
 <p>The user interface will function as before. If the server’s response times are fast, the user will not notice a difference. If they are noticeable, the user will see a cancel button appear and will have the option to interrupt the current operation.</p>
-<p>The [<a href="http://reactivex.io/"><u><span style="color: #0563c1">Rx</span></u></a>] library enables asynchronous programming. Its major advantage lies in the fact that it has been ported to numerous environments (Java, .NET, JS, etc.) and that proficiency in one environment can be easily transferred to another. Here, we will refer to Chapter 2 of the document [<a href="http://tahe.developpez.com/tutoriels-cours/rxjava-rxswing-rxandroid/documents/rxjava.pdf"><u><span style="color: #000080">Introduction to RxJava. Application </span></u><u><span style="color: #000080">to Swing and Android Environments</span></u></a>]. The reader is encouraged to read it. In the following sections, we will use code from the examples in this chapter.</p>
+<p>The [<a href="http://reactivex.io/"><u><span style="color: #0563c1">Rx</span></u></a>] library enables asynchronous programming. Its major advantage lies in the fact that it has been ported to numerous environments (Java, .NET, JS, etc.) and that proficiency in one environment can be easily transferred to another. Here, we will refer to Chapter 2 of the document [<a href="http://tahe.developpez.com/tutoriels-cours/rxjava-rxswing-rxandroid/documents/rxjava.pdf"><u><span style="color: #000080">Introduction to RxJava. Application to Swing and Android Environments</span></u></a>]. The reader is encouraged to read it. In the following sections, we will use code from the examples in this chapter.</p>
 <p>We will evolve the application’s architecture as follows:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003BD000001460AF459F1.png" style="display:inline-block; margin:4px;width:12.661cm;height:4.313cm;" class="odt-zoomable" data-zoom-src="images/10000000000003BD000001460AF459F1.png" /></td></tr></table>
 
@@ -1287,7 +1287,7 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// seat calculation</span></span>
 <span class="odt-code-line"><span style="color:#000000">  Observable&lt;VoterList[]&gt; calculateSeats(User </span><span style="color:#6a3e3e">user</span><span style="color:#000000">, VoterList[] </span><span style="color:#6a3e3e">voterLists</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>The [IRxElectionsMetier] interface inherits the methods from the [IElectionsMetier] interface, but where a method M in the [IElectionsMetier] interface returned a result of type <strong>T</strong>, the method M in the [IRxElectionsMetier] interface returns a result of type <strong>Observable</strong>&lt;<strong>T</strong>&gt;. The [Observable] type is provided by the RxJava library. An Observable&lt;T&gt; type provides the [subscribe] method, which retrieves the type T asynchronously. Three events are associated with this method:</p>
@@ -1311,7 +1311,7 @@
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.springframework.stereotype.Component;</span></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">rx.Observable;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">@Component</span></span>
+<span class="odt-code-line">@Component</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">RxElectionsMetier </span><span style="font-weight:bold;color:#7f0055">implements </span><span style="color:#000000">IRxElectionsMetier {</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Autowired</span></span>
@@ -1319,44 +1319,44 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;Void&gt; authenticate(User </span><span style="color:#6a3e3e">user</span><span style="color:#000000">) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">    ...</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Override</span></span>
+<span class="odt-code-line">  @Override</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;VoterList[]&gt; getVoterLists(User user) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">Observable.create(subscriber -&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// call synchronous method then respond to subscriber</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onNext(business.getVoterLists(user));</span></span>
+<span class="odt-code-line">        subscriber.onNext(business.getVoterLists(user));</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// signal the end of the observable</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onCompleted();</span></span>
+<span class="odt-code-line">        subscriber.onCompleted();</span>
 <span class="odt-code-line"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(Exception e) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// propagate the exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onError(e);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    });</span></span>
-<span class="odt-code-line"><span style="color:#646464">  }</span></span>
+<span class="odt-code-line">        subscriber.onError(e);</span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    });</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;Integer&gt; getNbSeatsAvailable(User </span><span style="color:#6a3e3e">user</span><span style="color:#000000">) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">    ...</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;Double&gt; getVotingThreshold(User </span><span style="color:#6a3e3e">user</span><span style="color:#000000">) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">    ...</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;Void&gt; recordResults(User </span><span style="color:#6a3e3e">user</span><span style="color:#000000">, VoterLists[] </span><span style="color:#6a3e3e">voterLists</span><span style="color:#000000">) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">    ...</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;VoterList[]&gt; calculateSeats(User </span><span style="color:#6a3e3e">user</span><span style="color:#000000">, VoterList[] </span><span style="color:#6a3e3e">voterLists</span><span style="color:#000000">) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    ...</span>
+<span class="odt-code-line">  }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1383,10 +1383,8 @@
 </code></pre></div>
 
 <p>To implement a single-method functional interface <strong>m(param1, param2, ..., paramn)</strong>, you can use the following simplified syntax:</p>
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">(param1, param2, ..., paramn) -&gt; { code for method m}</span></span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>(param1, param2, ..., paramn) -&gt; { code for method m}
 </code></pre></div>
-
 <p>This is what is done in lines 22–34:</p>
 <ul>
   <li>[subscriber] is the parameter of the [Observable.OnSubscribe.<b>call</b>] method;
@@ -1415,103 +1413,103 @@
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.springframework.stereotype.Component;</span></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">rx.Observable;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">@Component</span></span>
+<span class="odt-code-line">@Component</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">RxElectionsMetier </span><span style="font-weight:bold;color:#7f0055">implements </span><span style="color:#000000">IRxElectionsMetier {</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Autowired</span></span>
+<span class="odt-code-line">  @Autowired</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">IElectionsMetier business;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Override</span></span>
+<span class="odt-code-line">  @Override</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;Void&gt; authenticate(User user) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">Observable.create(subscriber -&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// call synchronous method</span></span>
-<span class="odt-code-line"><span style="color:#000000">        business.authenticate(user);</span></span>
+<span class="odt-code-line">        business.authenticate(user);</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// signal the end of the observable</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onCompleted();</span></span>
+<span class="odt-code-line">        subscriber.onCompleted();</span>
 <span class="odt-code-line"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(Exception e) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// propagate the exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onError(e);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    });</span></span>
+<span class="odt-code-line">        subscriber.onError(e);</span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    });</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Override</span></span>
+<span class="odt-code-line">  @Override</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;VoterList[]&gt; getVoterLists(User user) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">Observable.create(subscriber -&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// call synchronous method then respond to subscriber</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onNext(business.getVoterLists(user));</span></span>
+<span class="odt-code-line">        subscriber.onNext(business.getVoterLists(user));</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// signal the end of the observable</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onCompleted();</span></span>
+<span class="odt-code-line">        subscriber.onCompleted();</span>
 <span class="odt-code-line"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(Exception e) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// propagate the exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onError(e);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    });</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">        subscriber.onError(e);</span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    });</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Override</span></span>
+<span class="odt-code-line">  @Override</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;Integer&gt; getNbSeatsAvailable(User user) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">Observable.create(subscriber -&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// call synchronous method then respond to subscriber</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onNext(businessLogic.getNbSiegesAPourvoir(user));</span></span>
+<span class="odt-code-line">        subscriber.onNext(businessLogic.getNbSiegesAPourvoir(user));</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// signal the end of the observable</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onCompleted();</span></span>
+<span class="odt-code-line">        subscriber.onCompleted();</span>
 <span class="odt-code-line"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(Exception e) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// propagate the exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onError(e);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    });</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">        subscriber.onError(e);</span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    });</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Override</span></span>
+<span class="odt-code-line">  @Override</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;Double&gt; getVotingThreshold(User user) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">Observable.create(subscriber -&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// call synchronous method then respond to subscriber</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onNext(business.getVotingThreshold(user));</span></span>
+<span class="odt-code-line">        subscriber.onNext(business.getVotingThreshold(user));</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// signal the end of the observable</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onCompleted();</span></span>
+<span class="odt-code-line">        subscriber.onCompleted();</span>
 <span class="odt-code-line"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(Exception e) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// propagate the exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onError(e);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    });</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">        subscriber.onError(e);</span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    });</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Override</span></span>
+<span class="odt-code-line">  @Override</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;Void&gt; recordResults(User user, VoterLists[] voterLists) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">Observable.create(subscriber -&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// call synchronous method</span></span>
-<span class="odt-code-line"><span style="color:#000000">        businessLogic.recordResults(user, voterLists);</span></span>
+<span class="odt-code-line">        businessLogic.recordResults(user, voterLists);</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// signal the end of the observable</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onCompleted();</span></span>
+<span class="odt-code-line">        subscriber.onCompleted();</span>
 <span class="odt-code-line"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(Exception e) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// propagate the exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onError(e);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    });</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">        subscriber.onError(e);</span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    });</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Override</span></span>
+<span class="odt-code-line">  @Override</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">Observable&lt;VoterList[]&gt; calculateSeats(User user, VoterList[] voterLists) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">Observable.create(subscriber -&gt; {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// call synchronous method then respond to subscriber</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onNext(businessLogic.calculateSeats(user, electoralLists));</span></span>
+<span class="odt-code-line">        subscriber.onNext(businessLogic.calculateSeats(user, electoralLists));</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// signal the end of the observable</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onCompleted();</span></span>
+<span class="odt-code-line">        subscriber.onCompleted();</span>
 <span class="odt-code-line"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(Exception e) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// propagate the exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">        subscriber.onError(e);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    });</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">        subscriber.onError(e);</span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    });</span>
+<span class="odt-code-line">  }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1554,7 +1552,7 @@
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">Test01 {</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// [electionsMetier] layer</span></span>
-<span class="odt-code-line"><span style="color:#000000">  @Autowired</span></span>
+<span class="odt-code-line">  @Autowired</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">IRxElectionsMetier electionsMetier;</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// JSON mapper</span></span>
@@ -1565,52 +1563,52 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">static private </span><span style="color:#000000">User user;</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">static private </span><span style="color:#000000">User unknown;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @BeforeClass</span></span>
+<span class="odt-code-line">  @BeforeClass</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">initTest() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    admin = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">User(</span><span style="color:#2a00ff">&quot;admin&quot;</span><span style="color:#000000">, </span><span style="color:#2a00ff">&quot;admin&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    user = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">User(</span><span style="color:#2a00ff">&quot;user&quot;</span><span style="color:#000000">, </span><span style="color:#2a00ff">&quot;user&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    unknown = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">User(</span><span style="color:#2a00ff">&quot;x&quot;</span><span style="color:#000000">, </span><span style="color:#2a00ff">&quot;y&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Test()</span></span>
+<span class="odt-code-line">  @Test()</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">checkUserUser() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    ElectionsException se = </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#ff0000">BlockingObservable</span><span style="color:#000000">.from(electionsMetier.authenticate(user)).firstOrDefault(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ElectionsException e) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">      se = e;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertNotNull(se);</span></span>
+<span class="odt-code-line">      se = e;</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">    Assert.assertNotNull(se);</span>
 <span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(</span><span style="color:#2a00ff">&quot;403 Forbidden&quot;</span><span style="color:#000000">, se.getErrors().get(0));</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Test()</span></span>
+<span class="odt-code-line">  @Test()</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">checkUserUnknown() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    ElectionsException se = </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#ff0000">BlockingObservable</span><span style="color:#000000">.from(electionsMetier.authenticate(unknown)).firstOrDefault(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ElectionsException e) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">      se = e;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertNotNull(se);</span></span>
+<span class="odt-code-line">      se = e;</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">    Assert.assertNotNull(se);</span>
 <span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(</span><span style="color:#2a00ff">&quot;401 Unauthorized&quot;</span><span style="color:#000000">, se.getErrors().get(0));</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Test()</span></span>
+<span class="odt-code-line">  @Test()</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">checkUserAdmin() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    ElectionsException se = </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#ff0000">BlockingObservable</span><span style="color:#000000">.from(electionsMetier.authenticate(admin)).firstOrDefault(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ElectionsException e) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">      se = e;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertNull(se);</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">      se = e;</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">    Assert.assertNull(se);</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f5fbf">/**</span></span>
-<span class="odt-code-line"><span style="color:#000000">   * check 1: seat allocation method—the lists are hard-coded</span></span>
-<span class="odt-code-line"><span style="color:#000000">   */</span></span>
-<span class="odt-code-line"><span style="color:#000000">  @Test</span></span>
+<span class="odt-code-line">   * check 1: seat allocation method—the lists are hard-coded</span>
+<span class="odt-code-line">   */</span>
+<span class="odt-code-line">  @Test</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">calculateSeats1() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Create an array of the 7 candidate lists</span></span>
 <span class="odt-code-line"><span style="color:#000000">    ElectionList[] lists = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ElectionList[7];</span></span>
@@ -1624,60 +1622,60 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// calculate the seats for each list</span></span>
 <span class="odt-code-line"><span style="color:#000000">    lists = </span><span style="color:#ff0000">BlockingObservable</span><span style="color:#000000">.from(electionsMetier.calculateSeats(admin, lists)).first();</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// verify the results</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(2, lists[0].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(lists[0].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(2, lists[1].getSeats());</span></span>
+<span class="odt-code-line">    Assert.assertEquals(2, lists[0].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(lists[0].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(2, lists[1].getSeats());</span>
 <span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(lists[1].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(1, lists[2].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(lists[2].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(1, lists[3].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(lists[3].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(0, lists[4].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(lists[4].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(0, lists[5].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertTrue(lists[5].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(0, lists[6].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertTrue(lists[6].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">    Assert.assertEquals(1, lists[2].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(lists[2].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(1, lists[3].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(lists[3].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(0, lists[4].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(lists[4].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(0, lists[5].getSeats());</span>
+<span class="odt-code-line">    Assert.assertTrue(lists[5].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(0, lists[6].getSeats());</span>
+<span class="odt-code-line">    Assert.assertTrue(lists[6].isEliminated());</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f5fbf">/**</span></span>
-<span class="odt-code-line"><span style="color:#000000">   * Check 2: Seat calculation method—we request the lists from the [business] layer, then hard-code the</span></span>
-<span class="odt-code-line"><span style="color:#000000">   * votes</span></span>
-<span class="odt-code-line"><span style="color:#000000">   */</span></span>
-<span class="odt-code-line"><span style="color:#000000">  @Test</span></span>
+<span class="odt-code-line">   * Check 2: Seat calculation method—we request the lists from the [business] layer, then hard-code the</span>
+<span class="odt-code-line">   * votes</span>
+<span class="odt-code-line">   */</span>
+<span class="odt-code-line">  @Test</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">calculateSeats2() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// create an array of the 7 candidate lists</span></span>
 <span class="odt-code-line"><span style="color:#000000">    VoterLists[] lists = </span><span style="color:#ff0000">BlockingObservable</span><span style="color:#000000">.from(electionsBusiness.getVoterLists(admin)).first();</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// hard-code the votes</span></span>
-<span class="odt-code-line"><span style="color:#000000">    lists[0].setVotes(32000);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    lists[1].setVotes(25000);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    lists[2].setVotes(16000);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    lists[3].setVotes(12000);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    lists[4].setSamplingRate(8000);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    lists[5].setVoice(4500);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    lists[6].setVotes(2500);</span></span>
+<span class="odt-code-line">    lists[0].setVotes(32000);</span>
+<span class="odt-code-line">    lists[1].setVotes(25000);</span>
+<span class="odt-code-line">    lists[2].setVotes(16000);</span>
+<span class="odt-code-line">    lists[3].setVotes(12000);</span>
+<span class="odt-code-line">    lists[4].setSamplingRate(8000);</span>
+<span class="odt-code-line">    lists[5].setVoice(4500);</span>
+<span class="odt-code-line">    lists[6].setVotes(2500);</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Calculate the number of seats won by each list</span></span>
 <span class="odt-code-line"><span style="color:#000000">    lists = </span><span style="color:#ff0000">BlockingObservable</span><span style="color:#000000">.from(electionsMetier.calculateSeats(admin, lists)).first();</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// verify the results</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(2, lists[0].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(lists[0].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(2, lists[1].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(lists[1].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(1, lists[2].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(lists[2].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(1, lists[3].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(lists[3].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(0, lists[4].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(lists[4].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(0, lists[5].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertTrue(lists[5].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(0, lists[6].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertTrue(lists[6].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">    Assert.assertEquals(2, lists[0].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(lists[0].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(2, lists[1].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(lists[1].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(1, lists[2].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(lists[2].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(1, lists[3].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(lists[3].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(0, lists[4].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(lists[4].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(0, lists[5].getSeats());</span>
+<span class="odt-code-line">    Assert.assertTrue(lists[5].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(0, lists[6].getSeats());</span>
+<span class="odt-code-line">    Assert.assertTrue(lists[6].isEliminated());</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f5fbf">/**</span></span>
-<span class="odt-code-line"><span style="color:#000000">   * Verification 3: seat calculation method throws an exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">   */</span></span>
+<span class="odt-code-line">   * Verification 3: seat calculation method throws an exception</span>
+<span class="odt-code-line">   */</span>
 <span class="odt-code-line"><span style="color:#000000">  @Test(expected = ElectionsException.</span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000">)</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">calculateSeats3() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Create an array of 24 candidate lists, each with 1 vote</span></span>
@@ -1685,59 +1683,59 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// all 25 lists will have the same number of votes (4%)</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#000000">i = 0; i &lt; listes.length; i++) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      lists[i] = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ElectoralList(</span><span style="color:#2a00ff">&quot;List&quot; </span><span style="color:#000000">+ (i + 1), 1, 0, </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Calculate seats - normally we should get an ElectionsException</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// with a 5% electoral threshold</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#ff0000">BlockingObservable</span><span style="color:#000000">.from(electionsMetier.calculateSeats(admin, lists)).first();</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f5fbf">/**</span></span>
-<span class="odt-code-line"><span style="color:#000000">   * recording election results</span></span>
-<span class="odt-code-line"><span style="color:#000000">   *</span></span>
+<span class="odt-code-line">   * recording election results</span>
+<span class="odt-code-line">   *</span>
 <span class="odt-code-line"><span style="color:#3f5fbf">   * </span><span style="font-weight:bold;color:#7f9fbf">@throws </span><span style="color:#3f5fbf">JsonProcessingException</span></span>
-<span class="odt-code-line"><span style="color:#000000">   */</span></span>
-<span class="odt-code-line"><span style="color:#000000">  @Test</span></span>
+<span class="odt-code-line">   */</span>
+<span class="odt-code-line">  @Test</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">writeElectionResults() </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">JsonProcessingException {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Create an array of the 7 candidate lists</span></span>
 <span class="odt-code-line"><span style="color:#000000">    ElectionLists[] lists = </span><span style="color:#ff0000">BlockingObservable</span><span style="color:#000000">.from(electionsBusiness.getElectionLists(admin)).first();</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// hard-code the votes</span></span>
-<span class="odt-code-line"><span style="color:#000000">    lists[0].setVotes(32000);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    lists[1].setVotes(25000);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    lists[2].setVotes(16000);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    lists[3].setVotes(12000);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    lists[4].setSamplingRate(8000);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    lists[5].setVoice(4500);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    lists[6].setVotes(2500);</span></span>
+<span class="odt-code-line">    lists[0].setVotes(32000);</span>
+<span class="odt-code-line">    lists[1].setVotes(25000);</span>
+<span class="odt-code-line">    lists[2].setVotes(16000);</span>
+<span class="odt-code-line">    lists[3].setVotes(12000);</span>
+<span class="odt-code-line">    lists[4].setSamplingRate(8000);</span>
+<span class="odt-code-line">    lists[5].setVoice(4500);</span>
+<span class="odt-code-line">    lists[6].setVotes(2500);</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Calculate the number of seats won by each list</span></span>
-<span class="odt-code-line"><span style="color:#000000">    lists = BlockingObservable.from(electionsMetier.calculateSeats(admin, lists)).first();</span></span>
+<span class="odt-code-line">    lists = BlockingObservable.from(electionsMetier.calculateSeats(admin, lists)).first();</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// display the results</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#000000">i = 0; i &lt; lists.length; i++) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">      System.out.println(mapper.writeValueAsString(lists[i]));</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">      System.out.println(mapper.writeValueAsString(lists[i]));</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// save the results to the database</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#ff0000">BlockingObservable</span><span style="color:#000000">.from(electionsMetier.recordResultats(admin, listes)).firstOrDefault(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// check the results</span></span>
 <span class="odt-code-line"><span style="color:#000000">    listes = </span><span style="color:#ff0000">BlockingObservable</span><span style="color:#000000">.from(electionsMetier.getListesElectorales(admin)).first();</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// display the results</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#000000">i = 0; i &lt; lists.length; i++) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">      System.out.println(mapper.writeValueAsString(lists[i]));</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(2, lists[0].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(lists[0].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(2, lists[1].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(lists[1].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(1, lists[2].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(lists[2].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(1, lists[3].getSeats());</span></span>
+<span class="odt-code-line">      System.out.println(mapper.writeValueAsString(lists[i]));</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">    Assert.assertEquals(2, lists[0].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(lists[0].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(2, lists[1].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(lists[1].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(1, lists[2].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(lists[2].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(1, lists[3].getSeats());</span>
 <span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(lists[3].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(0, lists[4].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(lists[4].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(0, lists[5].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertTrue(lists[5].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(0, lists[6].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertTrue(lists[6].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    Assert.assertEquals(0, lists[4].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(lists[4].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(0, lists[5].getSeats());</span>
+<span class="odt-code-line">    Assert.assertTrue(lists[5].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(0, lists[6].getSeats());</span>
+<span class="odt-code-line">    Assert.assertTrue(lists[6].isEliminated());</span>
+<span class="odt-code-line">  }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>Let&#x27;s examine the changes:</p>
@@ -1774,27 +1772,27 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// -----------------------------------</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">ElectionsException checkUserUserException;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Test()</span></span>
+<span class="odt-code-line">  @Test()</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">checkUserUser() </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">InterruptedException {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// semaphore set to 1</span></span>
 <span class="odt-code-line"><span style="color:#000000">    latch = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">CountDownLatch((1));</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// asynchronous operation</span></span>
-<span class="odt-code-line"><span style="color:#000000">    electionsMetier.authenticate(user).subscribeOn(Schedulers.io())</span></span>
-<span class="odt-code-line"><span style="color:#000000">            .subscribe((result) -&gt; {</span></span>
-<span class="odt-code-line"><span style="color:#000000">            },</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    (th) -&gt; {</span></span>
-<span class="odt-code-line"><span style="color:#000000">                      checkUserUserException = (ElectionsException) th;</span></span>
-<span class="odt-code-line"><span style="color:#000000">                      latch.countDown();</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    },</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    () -&gt; {</span></span>
-<span class="odt-code-line"><span style="color:#000000">                      latch.countDown();</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    });</span></span>
+<span class="odt-code-line">    electionsMetier.authenticate(user).subscribeOn(Schedulers.io())</span>
+<span class="odt-code-line">            .subscribe((result) -&gt; {</span>
+<span class="odt-code-line">            },</span>
+<span class="odt-code-line">                    (th) -&gt; {</span>
+<span class="odt-code-line">                      checkUserUserException = (ElectionsException) th;</span>
+<span class="odt-code-line">                      latch.countDown();</span>
+<span class="odt-code-line">                    },</span>
+<span class="odt-code-line">                    () -&gt; {</span>
+<span class="odt-code-line">                      latch.countDown();</span>
+<span class="odt-code-line">                    });</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// wait for semaphore</span></span>
-<span class="odt-code-line"><span style="color:#000000">    latch.await();</span></span>
+<span class="odt-code-line">    latch.await();</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// check results</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertNotNull(checkUserUserException);</span></span>
+<span class="odt-code-line">    Assert.assertNotNull(checkUserUserException);</span>
 <span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(</span><span style="color:#2a00ff">&quot;403 Forbidden&quot;</span><span style="color:#000000">, checkUserUserException.getErrors().get(0));</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1864,11 +1862,11 @@
 
 <p>Let’s examine another test:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
-<span class="odt-code-line"><span style="color:#3f7f5f">// -----------------------------------</span></span>
+<span class="odt-code-line">// -----------------------------------</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">ElectionsException calculSieges1Exception;</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">VoterList[] seatCalculationLists1;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Test</span></span>
+<span class="odt-code-line">  @Test</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">calculateSeats1() </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">InterruptedException {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// create an array of 7 candidate lists</span></span>
 <span class="odt-code-line"><span style="color:#000000">    VoterList[] lists = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">VoterList[7];</span></span>
@@ -1884,35 +1882,35 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// asynchronous operation    </span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// calculate the seats for each list</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#ff0000">electionsMetier.calculateSeats(admin, lists).subscribeOn(Schedulers.io())</span></span>
-<span class="odt-code-line"><span style="color:#000000">            .subscribe((result) -&gt; {</span></span>
-<span class="odt-code-line"><span style="color:#000000">              seatsCalculatedLists1 = result;</span></span>
-<span class="odt-code-line"><span style="color:#000000">            },</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    (th) -&gt; {</span></span>
+<span class="odt-code-line">            .subscribe((result) -&gt; {</span>
+<span class="odt-code-line">              seatsCalculatedLists1 = result;</span>
+<span class="odt-code-line">            },</span>
+<span class="odt-code-line">                    (th) -&gt; {</span>
 <span class="odt-code-line"><span style="color:#000000">                      calculSieges1Exception = (ElectionsException) th;</span></span>
-<span class="odt-code-line"><span style="color:#000000">                      latch.countDown();</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    },</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    () -&gt; {</span></span>
-<span class="odt-code-line"><span style="color:#000000">                      latch.countDown();</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    });</span></span>
+<span class="odt-code-line">                      latch.countDown();</span>
+<span class="odt-code-line">                    },</span>
+<span class="odt-code-line">                    () -&gt; {</span>
+<span class="odt-code-line">                      latch.countDown();</span>
+<span class="odt-code-line">                    });</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// wait for semaphore</span></span>
-<span class="odt-code-line"><span style="color:#000000">    latch.await();</span></span>
+<span class="odt-code-line">    latch.await();</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// check the results</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertNull(calculSieges1Exception);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(2, seatsCalculation1[0].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(seatsCalculationList1[0].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(2, seatsCalculationList1[1].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(seatsCalculation1[1].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(1, seatsCalculationList1[2].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(seatsCalculationLists1[2].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(1, seatsCalculationList1[3].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(seatsCalculationLists1[3].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(0, seatsCalculationList1[4].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(seatsCalculationLists1[4].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(0, seatsCalculationList1[5].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertTrue(seatsCalculationLists1[5].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(0, seatsCalculationList1[6].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertTrue(seatsCalculationLists1[6].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">    Assert.assertNull(calculSieges1Exception);</span>
+<span class="odt-code-line">    Assert.assertEquals(2, seatsCalculation1[0].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(seatsCalculationList1[0].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(2, seatsCalculationList1[1].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(seatsCalculation1[1].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(1, seatsCalculationList1[2].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(seatsCalculationLists1[2].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(1, seatsCalculationList1[3].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(seatsCalculationLists1[3].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(0, seatsCalculationList1[4].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(seatsCalculationLists1[4].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(0, seatsCalculationList1[5].getSeats());</span>
+<span class="odt-code-line">    Assert.assertTrue(seatsCalculationLists1[5].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(0, seatsCalculationList1[6].getSeats());</span>
+<span class="odt-code-line">    Assert.assertTrue(seatsCalculationLists1[6].isEliminated());</span>
+<span class="odt-code-line">  }</span>
 </code></pre></div>
 
 <ul>
@@ -1944,21 +1942,21 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// -----------------------------------</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">ElectionsException checkUserUserException;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Test()</span></span>
+<span class="odt-code-line">  @Test()</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">checkUserUser() </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">InterruptedException {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// synchronous operation</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#ff0000">electionsMetier.authenticate(user)</span></span>
-<span class="odt-code-line"><span style="color:#000000">            .subscribe((result) -&gt; {</span></span>
-<span class="odt-code-line"><span style="color:#000000">            },</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    (th) -&gt; {</span></span>
-<span class="odt-code-line"><span style="color:#000000">                      checkUserUserException = (ElectionsException) th;</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    },</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    () -&gt; {</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    });</span></span>
+<span class="odt-code-line">            .subscribe((result) -&gt; {</span>
+<span class="odt-code-line">            },</span>
+<span class="odt-code-line">                    (th) -&gt; {</span>
+<span class="odt-code-line">                      checkUserUserException = (ElectionsException) th;</span>
+<span class="odt-code-line">                    },</span>
+<span class="odt-code-line">                    () -&gt; {</span>
+<span class="odt-code-line">                    });</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// verify results</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertNotNull(checkUserUserException);</span></span>
+<span class="odt-code-line">    Assert.assertNotNull(checkUserUserException);</span>
 <span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(</span><span style="color:#2a00ff">&quot;403 Forbidden&quot;</span><span style="color:#000000">, checkUserUserException.getErrors().get(0));</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1971,7 +1969,7 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">ElectionsException calculSieges1Exception;</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">VoterList[] voterLists1;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Test</span></span>
+<span class="odt-code-line">  @Test</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">calculateSeats1() </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">InterruptedException {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// create an array of 7 candidate lists</span></span>
 <span class="odt-code-line"><span style="color:#000000">    VoterList[] lists = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">VoterList[7];</span></span>
@@ -1985,31 +1983,31 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// synchronous operation    </span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// calculate the seats for each list</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#ff0000">electionsMetier.calculateSeats(admin, lists)</span></span>
-<span class="odt-code-line"><span style="color:#000000">            .subscribe((result) -&gt; {</span></span>
-<span class="odt-code-line"><span style="color:#000000">              seatsCalculatedLists1 = result;</span></span>
-<span class="odt-code-line"><span style="color:#000000">            },</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    (th) -&gt; {</span></span>
-<span class="odt-code-line"><span style="color:#000000">                      SeatCalculation1Exception = (ElectionsException) th;</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    },</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    () -&gt; {</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    });</span></span>
+<span class="odt-code-line">            .subscribe((result) -&gt; {</span>
+<span class="odt-code-line">              seatsCalculatedLists1 = result;</span>
+<span class="odt-code-line">            },</span>
+<span class="odt-code-line">                    (th) -&gt; {</span>
+<span class="odt-code-line">                      SeatCalculation1Exception = (ElectionsException) th;</span>
+<span class="odt-code-line">                    },</span>
+<span class="odt-code-line">                    () -&gt; {</span>
+<span class="odt-code-line">                    });</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// check the results</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertNull(calculSieges1Exception);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(2, seatsCalculation1[0].getSeats());</span></span>
+<span class="odt-code-line">    Assert.assertNull(calculSieges1Exception);</span>
+<span class="odt-code-line">    Assert.assertEquals(2, seatsCalculation1[0].getSeats());</span>
 <span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(seatsCalculation1[0].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(2, seatsCalculation1[1].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(seatsCalculation1[1].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(1, seatsCalculationList1[2].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(seatsCalculationLists1[2].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(1, seatsCalculationList1[3].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(seatsCalculationLists1[3].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(0, seatsCalculationList1[4].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertFalse(seatsCalculationLists1[4].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(0, seatsCalculationList1[5].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertTrue(seatsCalculationLists1[5].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertEquals(0, seatsCalculationList1[6].getSeats());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Assert.assertTrue(seatsCalculationLists1[6].isEliminated());</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">    Assert.assertEquals(2, seatsCalculation1[1].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(seatsCalculation1[1].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(1, seatsCalculationList1[2].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(seatsCalculationLists1[2].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(1, seatsCalculationList1[3].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(seatsCalculationLists1[3].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(0, seatsCalculationList1[4].getSeats());</span>
+<span class="odt-code-line">    Assert.assertFalse(seatsCalculationLists1[4].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(0, seatsCalculationList1[5].getSeats());</span>
+<span class="odt-code-line">    Assert.assertTrue(seatsCalculationLists1[5].isEliminated());</span>
+<span class="odt-code-line">    Assert.assertEquals(0, seatsCalculationList1[6].getSeats());</span>
+<span class="odt-code-line">    Assert.assertTrue(seatsCalculationLists1[6].isEliminated());</span>
+<span class="odt-code-line">  }</span>
 </code></pre></div>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
@@ -2056,13 +2054,13 @@
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">BootElectionsConsole01 </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">AbstractBootElections {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">main(String[] arguments) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">BootElectionsConsole01().run();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">    @Override</span></span>
+<span class="odt-code-line">    @Override</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected </span><span style="color:#000000">IElectionsUI getUI() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#000000">ctx.getBean(</span><span style="color:#2a00ff">&quot;</span><span style="color:#ff0000">electionsConsole</span><span style="color:#2a00ff">&quot;</span><span style="color:#000000">, IElectionsUI.</span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -2076,38 +2074,38 @@
 
 <p>Let’s go back to the code for the [ElectionsConsole01] class:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
-<span class="odt-code-line"><span style="color:#000000">@Component</span></span>
+<span class="odt-code-line">@Component</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">ElectionsConsole01 </span><span style="font-weight:bold;color:#7f0055">implements </span><span style="color:#000000">IElectionsUI {</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">    @Autowired</span></span>
+<span class="odt-code-line">    @Autowired</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">IElectionsMetier electionsMetier;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Autowired</span></span>
+<span class="odt-code-line">  @Autowired</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">User admin;</span></span>
-<span class="odt-code-line"><span style="color:#000000">  </span></span>
-<span class="odt-code-line"><span style="color:#000000">    @Override</span></span>
+<span class="odt-code-line">  </span>
+<span class="odt-code-line">    @Override</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">run() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// the competing lists</span></span>
-<span class="odt-code-line"><span style="color:#000000">        VoterLists[] lists;</span></span>
+<span class="odt-code-line">        VoterLists[] lists;</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// data entry</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">(Scanner keyboard = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Scanner(System.in)) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">         </span><span style="color:#3f7f5f">// request the competing lists from the [business] layer</span></span>
 <span class="odt-code-line"><span style="color:#000000">         </span><span style="color:#6a3e3e">lists </span><span style="color:#000000">= </span><span style="color:#0000c0">businessElections</span><span style="color:#000000">.getElectionLists(</span><span style="color:#0000c0">admin</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">...</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// calculate the seats</span></span>
-<span class="odt-code-line"><span style="color:#000000">        lists = businessElections.calculateSeats(admin, lists);</span></span>
+<span class="odt-code-line">        lists = businessElections.calculateSeats(admin, lists);</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// save the results</span></span>
-<span class="odt-code-line"><span style="color:#000000">        electionsMetier.recordResults(admin, lists);</span></span>
+<span class="odt-code-line">        electionsMetier.recordResults(admin, lists);</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>If we follow the example of test [Test01] in section<a href="#refheading127476149879088"><u><span style="color: #0563c1"> 20.1.4.1</span></u></a>, lines 5, 17, 20, and 22 will change as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
-<span class="odt-code-line"><span style="color:#000000">@Component</span></span>
+<span class="odt-code-line">@Component</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">ElectionsConsole01 </span><span style="font-weight:bold;color:#7f0055">implements </span><span style="color:#000000">IElectionsUI {</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Autowired</span></span>
+<span class="odt-code-line">  @Autowired</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#ff0000">IRxElectionsMetier </span><span style="color:#000000">electionsMetier;</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  @Autowired</span></span>
@@ -2127,7 +2125,7 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// record the results</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#ff0000">BlockingObservable.</span><span style="font-style:italic;color:#ff0000">from</span><span style="color:#ff0000">(electionsMetier.recordResults(admin, lists))</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 </code></pre></div>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
@@ -2141,7 +2139,7 @@
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
 
 <p><a id="refheading129884735939761"></a></p>
-<h2 id="203-step-3">20.3. <span style="color: #4f81bd"><span style="color: #000000">Step 3</span></span></h2>
+<h2 id="203-step-3">20.3. <span style="color: #000000">Step 3</span></h2>
 <p><span style="color: #000000">We will now proceed to port the Swing application to an asynchronous environment.</span></p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003CA00000133793411BE.png" style="display:inline-block; margin:4px;width:12.832cm;height:4.06cm;" class="odt-zoomable" data-zoom-src="images/10000000000003CA00000133793411BE.png" /></td></tr></table>
 
@@ -2172,7 +2170,7 @@
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000012C000000C88953966C.png" style="display:inline-block; margin:4px;width:5.549cm;height:3.699cm;" class="odt-zoomable" data-zoom-src="images/100000000000012C000000C88953966C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p><a id="refheading129886735939761"></a></p>
-<h3 id="2031-maven-configuration">20.3.1. <span style="color: #4f81bd"><span style="color: #000000">Maven Configuration</span></span></h3>
+<h3 id="2031-maven-configuration">20.3.1. <span style="color: #000000">Maven Configuration</span></h3>
 <p><span style="color: #000000">Here, we will use the [RxSwing] library, which extends the [RxJava] library with features available only in a Swing environment. To do this, we modify the [pom.xml] file as follows:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
 <span class="odt-code-line"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project </span><span style="color:#000000">xmlns=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot; </span><span style="color:#7f007f">xmlns:</span><span style="color:#000000">xsi=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span>
@@ -2211,7 +2209,7 @@
 </code></pre></div>
 
 <p><a id="refheading129888735939761"></a></p>
-<h3 id="2032-the-electionsconnectform-class">20.3.2. <span style="color: #4f81bd"><span style="color: #000000">The [ElectionsConnectForm] class</span></span></h3>
+<h3 id="2032-the-electionsconnectform-class">20.3.2. <span style="color: #000000">The [ElectionsConnectForm] class</span></h3>
 <p><span style="color: #000000">In an asynchronous operation, the [ElectionsConnectForm] class becomes the following:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">elections.security.client.swing;</span></span>
@@ -2229,81 +2227,81 @@
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">rx.schedulers.Schedulers;</span></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">rx.schedulers.SwingScheduler;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">@Component</span></span>
+<span class="odt-code-line">@Component</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">ElectionsConnectForm </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">AbstractElectionsConnectForm </span><span style="font-weight:bold;color:#7f0055">implements </span><span style="color:#000000">IElectionsUI {</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private static final long </span><span style="color:#000000">serialVersionUID = 1L;</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// reference to the asynchronous [business] layer</span></span>
-<span class="odt-code-line"><span style="color:#000000">  @Autowired</span></span>
+<span class="odt-code-line">  @Autowired</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">IRxElectionsMetier business;</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// logged-in user</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">User user;</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// main form</span></span>
-<span class="odt-code-line"><span style="color:#000000">  @Autowired</span></span>
+<span class="odt-code-line">  @Autowired</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">ElectionsMainForm electionsMainForm;</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// UI session</span></span>
-<span class="odt-code-line"><span style="color:#000000">  @Autowired</span></span>
+<span class="odt-code-line">  @Autowired</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">UiSession uiSession;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Override</span></span>
+<span class="odt-code-line">  @Override</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doConnect() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(isPageValid()) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#3f7f5f">// user authentication</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#ff0000">business.authenticate(user).subscribeOn(Schedulers.io()).observeOn(SwingScheduler.getInstance()).subscribe</span><span style="color:#000000">(</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// no response</span></span>
-<span class="odt-code-line"><span style="color:#000000">        (result) -&gt; {</span></span>
-<span class="odt-code-line"><span style="color:#000000">        },</span></span>
+<span class="odt-code-line">        (result) -&gt; {</span>
+<span class="odt-code-line">        },</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// exception handling</span></span>
-<span class="odt-code-line"><span style="color:#000000">        (th) -&gt; {</span></span>
+<span class="odt-code-line">        (th) -&gt; {</span>
 <span class="odt-code-line"><span style="color:#000000">          </span><span style="color:#3f7f5f">// log the error</span></span>
 <span class="odt-code-line"><span style="color:#000000">          String info = getInfoForException(</span><span style="color:#2a00ff">&quot;The following errors occurred:&quot;</span><span style="color:#000000">, th);</span></span>
 <span class="odt-code-line"><span style="color:#000000">          </span><span style="color:#3f7f5f">// display the info</span></span>
-<span class="odt-code-line"><span style="color:#000000">          jTextPaneErrors.setText(info);</span></span>
-<span class="odt-code-line"><span style="color:#000000">          jTextPaneErrors.setCaretPosition(0);</span></span>
+<span class="odt-code-line">          jTextPaneErrors.setText(info);</span>
+<span class="odt-code-line">          jTextPaneErrors.setCaretPosition(0);</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">        },</span></span>
+<span class="odt-code-line">        },</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// authentication is complete</span></span>
-<span class="odt-code-line"><span style="color:#000000">        () -&gt; {</span></span>
+<span class="odt-code-line">        () -&gt; {</span>
 <span class="odt-code-line"><span style="color:#000000">          </span><span style="color:#3f7f5f">// store the user in the session</span></span>
-<span class="odt-code-line"><span style="color:#000000">          uiSession.setUser(user);</span></span>
+<span class="odt-code-line">          uiSession.setUser(user);</span>
 <span class="odt-code-line"><span style="color:#000000">          </span><span style="color:#3f7f5f">// the login view is hidden</span></span>
 <span class="odt-code-line"><span style="color:#000000">          setVisible(</span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">          </span><span style="color:#3f7f5f">// display the main view</span></span>
-<span class="odt-code-line"><span style="color:#000000">          electionsMainForm.run();</span></span>
-<span class="odt-code-line"><span style="color:#000000">        });</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">          electionsMainForm.run();</span>
+<span class="odt-code-line">        });</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// initializations</span></span>
-<span class="odt-code-line"><span style="color:#000000">  @Override</span></span>
+<span class="odt-code-line">  @Override</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">init() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">  @Override</span></span>
+<span class="odt-code-line">  @Override</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">run() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// display the GUI</span></span>
 <span class="odt-code-line"><span style="color:#000000">    SwingUtilities.invokeLater(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Runnable() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">run() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">        init();</span></span>
+<span class="odt-code-line">        init();</span>
 <span class="odt-code-line"><span style="color:#000000">        setVisible(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    });</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    });</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private boolean </span><span style="color:#000000">isPageValid() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">    ...</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">String getInfoForException(String message, Throwable ex) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">    ...</span>
+<span class="odt-code-line">  }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -2336,7 +2334,7 @@
   <li><span style="color: #000000">lines 54-61: executed when the [</span>metier.authenticate(user)<span style="color: #000000">] process signals the end of its emissions;</span>
 <a id="refheading129890735939761"></a>
 
-### 20.3.3. <span style="color: #4f81bd"><span style="color: #000000">The [ElectionsMainForm] class</span></span>
+### 20.3.3. <span style="color: #000000">The [ElectionsMainForm] class</span>
 
   </li>
 </ul>
@@ -2362,17 +2360,17 @@
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.util.ArrayList;</span></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">java.util.List;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">@Component</span></span>
+<span class="odt-code-line">@Component</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">ElectionsMainForm </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">AbstractElectionsMainForm </span><span style="font-weight:bold;color:#7f0055">implements </span><span style="color:#000000">IElectionsUI {</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private static final long </span><span style="color:#000000">serialVersionUID = 1L;</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// reference to the asynchronous [business] layer</span></span>
-<span class="odt-code-line"><span style="color:#000000">  @Autowired</span></span>
+<span class="odt-code-line">  @Autowired</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">IRxElectionsMetier business;</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// UI session</span></span>
-<span class="odt-code-line"><span style="color:#000000">  @Autowired</span></span>
+<span class="odt-code-line">  @Autowired</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">UiSession uiSession;</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// logged-in user</span></span>
@@ -2390,48 +2388,48 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">ElectoralList[] enteredLists;</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// initializations</span></span>
-<span class="odt-code-line"><span style="color:#000000">  @Override</span></span>
+<span class="odt-code-line">  @Override</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">init() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// generate components via the parent class</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">.init();</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// form state</span></span>
 <span class="odt-code-line"><span style="color:#000000">    Utilities.setEnabled(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">JLabel[]{jLabelAdd, jLabelCalculate, jLabelSave, jLabelDelete}, </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Utilities.setEnabled(</span></span>
+<span class="odt-code-line">    Utilities.setEnabled(</span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">JMenuItem[]{jMenuItemAdd, jMenuItemCalculate, jMenuItemSave, jMenuItemDelete}, </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Center the window</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    Dimension frameSize = getSize();</span></span>
+<span class="odt-code-line">    Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();</span>
+<span class="odt-code-line">    Dimension frameSize = getSize();</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(frameSize.height &gt; screenSize.height) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">      frameSize.height = screenSize.height;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">      frameSize.height = screenSize.height;</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(frameSize.width &gt; screenSize.width) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">      frameSize.width = screenSize.width;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    setLocation((screenSize.width - frameSize.width) / 2, (screenSize.height - frameSize.height) / 2);</span></span>
+<span class="odt-code-line">      frameSize.width = screenSize.width;</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">    setLocation((screenSize.width - frameSize.width) / 2, (screenSize.height - frameSize.height) / 2);</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// logged-in user</span></span>
-<span class="odt-code-line"><span style="color:#000000">    user = uiSession.getUser();</span></span>
+<span class="odt-code-line">    user = uiSession.getUser();</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// local initializations</span></span>
 <span class="odt-code-line"><span style="color:#000000">    voiceNamesModel = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">DefaultListModel&lt;&gt;();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    jListVoiceNames.setModel(voiceNamesModel);</span></span>
+<span class="odt-code-line">    jListVoiceNames.setModel(voiceNamesModel);</span>
 <span class="odt-code-line"><span style="color:#000000">    resultsModel = </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">DefaultListModel&lt;&gt;();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    jListResults.setModel(resultsModel);</span></span>
+<span class="odt-code-line">    jListResults.setModel(resultsModel);</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// request the lists from the [business] layer</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#ff0000">business.getVoterLists(user).subscribeOn(Schedulers.io()).observeOn(SwingScheduler.getInstance())</span></span>
-<span class="odt-code-line"><span style="color:#000000">            .subscribe(</span></span>
+<span class="odt-code-line">            .subscribe(</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// response</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    electoralLists -&gt; {</span></span>
+<span class="odt-code-line">                    electoralLists -&gt; {</span>
 <span class="odt-code-line"><span style="color:#000000">                      </span><span style="color:#3f7f5f">// store the lists</span></span>
-<span class="odt-code-line"><span style="color:#000000">                      lists = electoralLists;</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    },</span></span>
+<span class="odt-code-line">                      lists = electoralLists;</span>
+<span class="odt-code-line">                    },</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    (th) -&gt; showException(th),</span></span>
+<span class="odt-code-line">                    (th) -&gt; showException(th),</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// end of observable</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    () -&gt; {</span></span>
+<span class="odt-code-line">                    () -&gt; {</span>
 <span class="odt-code-line"><span style="color:#000000">                      </span><span style="color:#3f7f5f">// next step</span></span>
-<span class="odt-code-line"><span style="color:#000000">                      doInitStep2();</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    });</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">                      doInitStep2();</span>
+<span class="odt-code-line">                    });</span>
+<span class="odt-code-line">  }</span>
+<span class="odt-code-line">...</span>
 </code></pre></div>
 
 <ul>
@@ -2456,8 +2454,8 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">showException(Throwable th) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// display the exception</span></span>
 <span class="odt-code-line"><span style="color:#000000">    jTextPaneMessages.setText(getInfoForException(</span><span style="color:#2a00ff">&quot;The following errors occurred: &quot;</span><span style="color:#000000">, th));</span></span>
-<span class="odt-code-line"><span style="color:#000000">    jTextPaneMessages.setCaretPosition(0);</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    jTextPaneMessages.setCaretPosition(0);</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -2470,23 +2468,23 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// associate the list names with the jComboBoxNomsListes combo box</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#000000">i = 0; i &lt; lists.length; i++) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      jComboBoxNomsListes.addItem(String.format(</span><span style="color:#2a00ff">&quot;%s - %s&quot;</span><span style="color:#000000">, listes[i].getId(), listes[i].getNom()));</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// number of seats to be filled</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#ff0000">job.getNumberOfSeatsToBeFilled(user).subscribeOn(Schedulers.io()).observeOn(SwingScheduler.getInstance())</span></span>
-<span class="odt-code-line"><span style="color:#000000">            .subscribe(</span></span>
+<span class="odt-code-line">            .subscribe(</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// response</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    nbSeatsToFill -&gt; {</span></span>
+<span class="odt-code-line">                    nbSeatsToFill -&gt; {</span>
 <span class="odt-code-line"><span style="color:#000000">                      </span><span style="color:#3f7f5f">// initialize the label associated with this information</span></span>
-<span class="odt-code-line"><span style="color:#000000">                      jLabelSAP.setText(jLabelSAP.getText() + nbSeatsAvailable);</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    },</span></span>
+<span class="odt-code-line">                      jLabelSAP.setText(jLabelSAP.getText() + nbSeatsAvailable);</span>
+<span class="odt-code-line">                    },</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    (th) -&gt; showException(th),</span></span>
+<span class="odt-code-line">                    (th) -&gt; showException(th),</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// end of observable</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    () -&gt; {</span></span>
+<span class="odt-code-line">                    () -&gt; {</span>
 <span class="odt-code-line"><span style="color:#000000">                      </span><span style="color:#3f7f5f">// next step</span></span>
-<span class="odt-code-line"><span style="color:#000000">                      doInitStep3();</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    });</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">                      doInitStep3();</span>
+<span class="odt-code-line">                    });</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -2509,18 +2507,18 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">doInitStep3() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// electoral threshold</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#ff0000">business.getVotingThreshold(user).subscribeOn(Schedulers.io()).observeOn(SwingScheduler.getInstance())</span></span>
-<span class="odt-code-line"><span style="color:#000000">            .subscribe(</span></span>
+<span class="odt-code-line">            .subscribe(</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// response</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    votingThreshold -&gt; {</span></span>
+<span class="odt-code-line">                    votingThreshold -&gt; {</span>
 <span class="odt-code-line"><span style="color:#000000">                      </span><span style="color:#3f7f5f">// initialize the label associated with this information</span></span>
-<span class="odt-code-line"><span style="color:#000000">                      jLabelSE.setText(jLabelSE.getText() + electoralThreshold);</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    },</span></span>
+<span class="odt-code-line">                      jLabelSE.setText(jLabelSE.getText() + electoralThreshold);</span>
+<span class="odt-code-line">                    },</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    (th) -&gt; showException(th),</span></span>
+<span class="odt-code-line">                    (th) -&gt; showException(th),</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// end of observable</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    () -&gt; {</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    });</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">                    () -&gt; {</span>
+<span class="odt-code-line">                    });</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -2540,22 +2538,22 @@
 <h4 id="20332-calculating-the-seats-won-by-the-various-lists">20.3.3.2. <span style="color: #4f81bd">Calculating the seats won by the various lists</span></h4>
 <p><span style="color: #000000">The [doCalculer] method is responsible for calculating the number of seats won by the various lists:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">  @Override</span></span>
+<span class="odt-code-line">  @Override</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doCalculate() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    tListesSaisies = listesSaisies.toArray(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ListeElectorale[0]);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// calculate seats</span></span>
 <span class="odt-code-line"><span style="color:#000000">    String info = </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#ff0000">business.calculateSeats(user, tEnteredLists).subscribeOn(Schedulers.io()).observeOn(SwingScheduler.getInstance())</span></span>
-<span class="odt-code-line"><span style="color:#000000">            .subscribe(</span></span>
+<span class="odt-code-line">            .subscribe(</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// process result</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    result -&gt; consumeResultSeats(result),</span></span>
+<span class="odt-code-line">                    result -&gt; consumeResultSeats(result),</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// exception handling</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    th -&gt; showException(th),</span></span>
+<span class="odt-code-line">                    th -&gt; showException(th),</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// end of observable</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    () -&gt; {</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">            );</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">                    () -&gt; {</span>
+<span class="odt-code-line">                    }</span>
+<span class="odt-code-line">            );</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -2577,17 +2575,17 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Store the result</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.tListesSaisies = tListesSaisies;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// display results</span></span>
-<span class="odt-code-line"><span style="color:#000000">    resultsTemplate.clear();</span></span>
+<span class="odt-code-line">    resultsTemplate.clear();</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#000000">i = 0; i &lt; tListesSaisies.length; i++) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">      resultsModel.addElement(tListsEntered[i].toString());</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">      resultsModel.addElement(tListsEntered[i].toString());</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Update form state</span></span>
 <span class="odt-code-line"><span style="color:#000000">    Utilities.setEnabled(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">JLabel[]{jLabelSave}, </span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    Utilities.setEnabled(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">JLabel[]{jLabelCalculate}, </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    Utilities.setEnabled(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">JMenuItem[]{jMenuItemSave}, </span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    Utilities.setEnabled(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">JMenuItem[]{jMenuItemCalculate}, </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    jTextPaneMessages.setText(</span><span style="color:#2a00ff">&quot;Calculation complete&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -2601,25 +2599,25 @@
 
 <p><span style="color: #000000">The election results are saved using the following [doEnregistrer] method:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
-<span class="odt-code-line"><span style="color:#000000">  @Override</span></span>
+<span class="odt-code-line">  @Override</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doEnregistrer() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// we request the recording from the [business] layer</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#ff0000">business.recordResults(user, tEnteredLists).subscribeOn(Schedulers.io()).observeOn(SwingScheduler.getInstance())</span></span>
-<span class="odt-code-line"><span style="color:#000000">            .subscribe(</span></span>
+<span class="odt-code-line">            .subscribe(</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// process the result - there isn&#x27;t one here</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    (param) -&gt; {</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    },</span></span>
+<span class="odt-code-line">                    (param) -&gt; {</span>
+<span class="odt-code-line">                    },</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// exception handling</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    (th) -&gt; showException(th),</span></span>
+<span class="odt-code-line">                    (th) -&gt; showException(th),</span>
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="color:#3f7f5f">// observable end</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    () -&gt; {</span></span>
+<span class="odt-code-line">                    () -&gt; {</span>
 <span class="odt-code-line"><span style="color:#000000">                      </span><span style="color:#3f7f5f">// update the form</span></span>
 <span class="odt-code-line"><span style="color:#000000">                      Utilities.setEnabled(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">JLabel[]{jLabelSave}, </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">                      Utilities.setEnabled(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">JMenuItem[]{jMenuItemSave}, </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">                      jTextPaneMessages.setText(</span><span style="color:#2a00ff">&quot;Results saved&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">                    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">            );</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">                    }</span>
+<span class="odt-code-line">            );</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>

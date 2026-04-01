@@ -1444,13 +1444,13 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#0000c0">jLabelCalculate</span><span style="color:#000000">.addMouseListener(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">java.awt.event.MouseAdapter() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">mouseClicked(java.awt.event.MouseEvent </span><span style="color:#6a3e3e">evt</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        jLabelCalculerMouseClicked(</span><span style="color:#6a3e3e">evt</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    });</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    });</span>
+<span class="odt-code-line">...</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">jLabelCalculateMouseClicked(java.awt.event.MouseEvent </span><span style="color:#6a3e3e">evt</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// </span><span style="font-weight:bold;color:#7f9fbf">TODO </span><span style="color:#3f7f5f">add your handling code here:</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1465,8 +1465,8 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#0000c0">jLabelCalculer</span><span style="color:#000000">.addMouseListener(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">java.awt.event.MouseAdapter() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">mouseClicked(java.awt.event.MouseEvent </span><span style="color:#6a3e3e">evt</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        jLabelCalculerMouseClicked(</span><span style="color:#6a3e3e">evt</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">});</span></span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">});</span>
 </code></pre></div>
 
 <p>The code above uses the anonymous class technique described in Section 2.5 of the course [<a href="http://tahe.developpez.com/java/cours"><u><span style="color: #0563c1">ref1</span></u></a>].</p>
@@ -1475,7 +1475,7 @@
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">jLabelCalculateMouseClicked(java.awt.event.MouseEvent </span><span style="color:#6a3e3e">evt</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// </span><span style="font-weight:bold;color:#7f9fbf">TODO </span><span style="color:#3f7f5f">Add your handling code here:</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>The developer handles the &quot;<em>MouseClicked</em>&quot; event by placing code in this method.</p>
@@ -1483,7 +1483,7 @@
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">jLabelCalculateMouseClicked(java.awt.event.MouseEvent </span><span style="color:#6a3e3e">evt</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;Mouse Clicked&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>If you run the GUI and click the [Calculate] button, a message appears on the console:</p>
@@ -1532,20 +1532,20 @@
 <p>The code for the [AbstractElectionsSwing] class evolves as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public abstract class </span><span style="color:#000000">AbstractElectionsSwing {</span></span>
-<span class="odt-code-line"><span style="color:#000000">....</span></span>
+<span class="odt-code-line">....</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">jMenuItemCalculateActionPerformed(java.awt.event.ActionEvent </span><span style="color:#6a3e3e">evt</span><span style="color:#000000">) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">        doCalculer();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">        doCalculer();</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">...</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">jLabelCalculateMouseClicked(java.awt.event.MouseEvent </span><span style="color:#6a3e3e">evt</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#0000c0">jLabelCalculer</span><span style="color:#000000">.isEnabled()) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">            doCalculate();</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">            doCalculate();</span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">....</span></span>
+<span class="odt-code-line">....</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// event handlers</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">abstract protected void </span><span style="color:#000000">doDelete();</span></span>
 <span class="odt-code-line"></span>
@@ -1564,8 +1564,8 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">abstract protected void </span><span style="color:#000000">doAddMajorLabel();</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">abstract protected void </span><span style="color:#000000">doRemoveMajorLabel();</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1582,57 +1582,57 @@
 <p>The [ElectionsSwing] class, derived from [AbstractElectionsSwing], implements all event handlers not implemented by [AbstractElectionsSwing]:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">elections.ui.service;;</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">...</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">ElectionsSwing </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">AbstractElectionsSwing {</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// event handlers</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doInformer() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doAdd() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    ...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doCalculate() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    ...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doDelete() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    ...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doSave() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doExit() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic">exit</span><span style="color:#000000">(0);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doDelete() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doAddMajorLabel() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doMajLabelRemove() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1673,7 +1673,7 @@
 <span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">* initiates the dialog with the user</span></span>
 <span class="odt-code-line"><span style="color:#000000">     </span><span style="color:#3f5fbf">*/</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">run();</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>This interface was defined in the [elections-console-metier-dao-jdbc] project and described in Section<a href="#refheading318391812363491"><u><span style="color: #0563c1"> 9.4</span></u></a>. Since this project is a dependency of the [swing] project, this interface is known.</p>
@@ -1683,8 +1683,8 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// run method of the [ElectionsUI] interface</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">run() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 </code></pre></div>
 
@@ -1701,15 +1701,15 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">/* Set the Nimbus look and feel */</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">//&lt;editor-fold defaultstate=&quot;collapsed&quot; desc=&quot; Look and feel setting code (optional) &quot;&gt;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">/* If Nimbus (introduced in Java SE 6) is not available, use the default look and feel.</span></span>
-<span class="odt-code-line"><span style="color:#000000">         * For details, see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html </span></span>
-<span class="odt-code-line"><span style="color:#000000">     */</span></span>
+<span class="odt-code-line">         * For details, see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html </span>
+<span class="odt-code-line">     */</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(javax.swing.UIManager.LookAndFeelInfo </span><span style="color:#6a3e3e">info </span><span style="color:#000000">: javax.swing.UIManager.</span><span style="font-style:italic;color:#000000">getInstalledLookAndFeels</span><span style="color:#000000">()) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;Nimbus&quot;</span><span style="color:#000000">.equals(</span><span style="color:#6a3e3e">info</span><span style="color:#000000">.getName())) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">          javax.swing.UIManager.</span><span style="font-style:italic;color:#000000">setLookAndFeel</span><span style="color:#000000">(</span><span style="color:#6a3e3e">info</span><span style="color:#000000">.getClassName());</span></span>
 <span class="odt-code-line"><span style="color:#000000">          </span><span style="font-weight:bold;color:#7f0055">break</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">      }</span>
 <span class="odt-code-line"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ClassNotFoundException </span><span style="color:#6a3e3e">ex</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      java.util.logging.Logger.</span><span style="font-style:italic;color:#000000">getLogger</span><span style="color:#000000">(NewJFrame.</span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000">.getName()).log(java.util.logging.Level.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">SEVERE</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">ex</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(InstantiationException </span><span style="color:#6a3e3e">ex</span><span style="color:#000000">) {</span></span>
@@ -1718,23 +1718,23 @@
 <span class="odt-code-line"><span style="color:#000000">      java.util.logging.Logger.</span><span style="font-style:italic;color:#000000">getLogger</span><span style="color:#000000">(NewJFrame.</span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000">.getName()).log(java.util.logging.Level.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">SEVERE</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">ex</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(javax.swing.UnsupportedLookAndFeelException </span><span style="color:#6a3e3e">ex</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      java.util.logging.Logger.</span><span style="font-style:italic;color:#000000">getLogger</span><span style="color:#000000">(NewJFrame.</span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000">.getName()).log(java.util.logging.Level.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">SEVERE</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">ex</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">//&lt;/editor-fold&gt;</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">/* Create and display the form */</span></span>
 <span class="odt-code-line"><span style="color:#000000">    java.awt.EventQueue.</span><span style="font-style:italic;color:#000000">invokeLater</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Runnable() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">run() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">NewJFrame().setVisible(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    });</span></span>
-<span class="odt-code-line"><span style="color:#000000">  }</span></span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    });</span>
+<span class="odt-code-line">  }</span>
 </code></pre></div>
 
 <p>The [<span style="color: #000000">AbstractElectionsSwing</span>] constructor used on line 28 is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">AbstractElectionsSwing() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    initComponents();</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    initComponents();</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1749,11 +1749,11 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// display the GUI</span></span>
 <span class="odt-code-line"><span style="color:#000000">    SwingUtilities.</span><span style="font-style:italic;color:#000000">invokeLater</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Runnable() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">run() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">        init();</span></span>
+<span class="odt-code-line">        init();</span>
 <span class="odt-code-line"><span style="color:#000000">        setVisible(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">      }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    });</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">      }</span>
+<span class="odt-code-line">    });</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1763,8 +1763,8 @@
 
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">init(){</span></span>
-<span class="odt-code-line"><span style="color:#000000">    initComponents();</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    initComponents();</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1791,13 +1791,13 @@
 
 <p>We would like Spring to instantiate the [ui] layer as it was done when it was implemented by a <em>console</em> application. To do this, the implementation class [ElectionsSwing] must have a reference to the [business] layer:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">@Component</span></span>
+<span class="odt-code-line">@Component</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">ElectionsSwing </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">AbstractElectionsSwing </span><span style="font-weight:bold;color:#7f0055">implements </span><span style="color:#000000">IElectionsUI{</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// reference to the [business] layer</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Autowired</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">IElectionsMetier </span><span style="color:#0000c0">business</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">...</span>
 </code></pre></div>
 
 <ul>
@@ -1818,13 +1818,13 @@
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">BootElectionsSwing </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">AbstractBootElections {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">main(String[] </span><span style="color:#6a3e3e">arguments</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">BootElectionsSwing().run();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected </span><span style="color:#000000">IElectionsUI getUI() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#0000c0">ctx</span><span style="color:#000000">.getBean(</span><span style="color:#2a00ff">&quot;electionsSwing&quot;</span><span style="color:#000000">, IElectionsUI.</span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>We explained similar code in Section<a href="#refheading318411812363491"><u><span style="color: #0563c1"> 9.5</span></u></a> when discussing the code for the [AbstractBootElections] and [BootElectionsConsole] classes. On line 12, we retrieve the bean named [<span style="color: #2a00ff">electionsSwing</span>], which corresponds to the standard Spring name for the [ElectionsSwing] class.</p>
@@ -1860,11 +1860,11 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display the GUI</span></span>
 <span class="odt-code-line"><span style="color:#000000">        SwingUtilities.</span><span style="font-style:italic;color:#000000">invokeLater</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">Runnable() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">run() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">                init();</span></span>
+<span class="odt-code-line">                init();</span>
 <span class="odt-code-line"><span style="color:#000000">                setVisible(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">            }</span></span>
-<span class="odt-code-line"><span style="color:#000000">        });</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">            }</span>
+<span class="odt-code-line">        });</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1885,20 +1885,20 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">init() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#3f7f5f">// generate components via the parent class</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">.init();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    </span></span>
+<span class="odt-code-line">    </span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// request lists from the [business] layer</span></span>
-<span class="odt-code-line"><span style="color:#000000">        ...</span></span>
+<span class="odt-code-line">        ...</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// associate the list names with the jComboBoxNomsListes combo box</span></span>
-<span class="odt-code-line"><span style="color:#000000">        ...</span></span>
+<span class="odt-code-line">        ...</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// as well as the election parameters</span></span>
-<span class="odt-code-line"><span style="color:#000000">        ...</span></span>
+<span class="odt-code-line">        ...</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// we initialize the labels associated with these two pieces of information</span></span>
-<span class="odt-code-line"><span style="color:#000000">        ...</span></span>
+<span class="odt-code-line">        ...</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// success message</span></span>
-<span class="odt-code-line"><span style="color:#000000">        ...</span></span>
+<span class="odt-code-line">        ...</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// initialize the state of certain form components</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>Note, on line 11, the call to the [init] method of the parent class.</p>
@@ -1914,21 +1914,21 @@
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">javax.swing.JLabel;</span></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">javax.swing.JMenuItem;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">//utility class</span></span>
+<span class="odt-code-line">//utility class</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">class </span><span style="color:#000000">Utilities {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// manage the state of an array of labels</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">setEnabled(JLabel[] labels, </span><span style="font-weight:bold;color:#7f0055">boolean </span><span style="color:#000000">value) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#000000">i = 0; i &lt; labels.</span><span style="color:#0000c0">length</span><span style="color:#000000">; i++) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">            labels[i].setEnabled(value);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">            labels[i].setEnabled(value);</span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Manage the state of an array of menu options</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">setEnabled(JMenuItem[] menuItems, </span><span style="font-weight:bold;color:#7f0055">boolean </span><span style="color:#000000">value) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">        ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">        ...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1946,7 +1946,7 @@
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.elections.ui;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">...</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">ElectionsSwing </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">AbstractElectionsSwing </span><span style="font-weight:bold;color:#7f0055">implements </span><span style="color:#000000">IElectionsUI {</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// reference to the [business] layer</span></span>
@@ -1957,56 +1957,56 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// initializations</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">init() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// event handlers</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doInformer() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doAdd() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doCalculate() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    ...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doClear() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doSave() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doExit() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        System.</span><span style="font-style:italic">exit</span><span style="color:#000000">(0);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doDelete() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doAddMajorLabel() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    ...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doMajLabelDelete() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>We will examine the methods of the class one by one.</p>
@@ -2029,7 +2029,7 @@
 
 <p>The skeleton of the [init] method could be as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
-<span class="odt-code-line"><span style="color:#646464">@Override</span></span>
+<span class="odt-code-line">@Override</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">init() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// generate components via the parent class</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">.init();</span></span>
@@ -2043,12 +2043,12 @@
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// request the lists from the [business] layer</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#0000c0">lists </span><span style="color:#000000">= ...</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// associate the list names with the jComboBoxNomsListes combo box</span></span>
-<span class="odt-code-line"><span style="color:#000000">            ...</span></span>
+<span class="odt-code-line">            ...</span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// as well as the election parameters</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">int </span><span style="color:#6a3e3e">seatsToBeFilled </span><span style="color:#000000">= ...</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">double </span><span style="color:#6a3e3e">electionThreshold </span><span style="color:#000000">= ...</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// We initialize the labels associated with these two pieces of information</span></span>
-<span class="odt-code-line"><span style="color:#000000">            ...</span></span>
+<span class="odt-code-line">            ...</span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// success message</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">info </span><span style="color:#000000">= </span><span style="color:#2a00ff">&quot;Data source successfully read&quot;</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ElectionsException </span><span style="color:#6a3e3e">ex1</span><span style="color:#000000">) {</span></span>
@@ -2057,7 +2057,7 @@
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(RuntimeException </span><span style="color:#6a3e3e">ex2</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// log the error</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">info </span><span style="color:#000000">= getInfoForException(</span><span style="color:#2a00ff">&quot;The following errors occurred:&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">ex2</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display the info</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">jTextPaneMessages</span><span style="color:#000000">.setText(</span><span style="color:#6a3e3e">info</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">jTextPaneMessages</span><span style="color:#000000">.setCaretPosition(0);</span></span>
@@ -2070,12 +2070,12 @@
 <span class="odt-code-line"><span style="color:#000000">        Dimension </span><span style="color:#6a3e3e">frameSize </span><span style="color:#000000">= getSize();</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">frameSize</span><span style="color:#000000">.</span><span style="color:#0000c0">height </span><span style="color:#000000">&gt; </span><span style="color:#6a3e3e">screenSize</span><span style="color:#000000">.</span><span style="color:#0000c0">height</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">frameSize</span><span style="color:#000000">.</span><span style="color:#0000c0">height </span><span style="color:#000000">= </span><span style="color:#6a3e3e">screenSize</span><span style="color:#000000">.</span><span style="color:#0000c0">height</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">frameSize</span><span style="color:#000000">.</span><span style="color:#0000c0">width </span><span style="color:#000000">&gt; </span><span style="color:#6a3e3e">screenSize</span><span style="color:#000000">.</span><span style="color:#0000c0">width</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">frameSize</span><span style="color:#000000">.</span><span style="color:#0000c0">width </span><span style="color:#000000">= </span><span style="color:#6a3e3e">screenSize</span><span style="color:#000000">.</span><span style="color:#0000c0">width</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        setLocation((</span><span style="color:#6a3e3e">screenSize</span><span style="color:#000000">.</span><span style="color:#0000c0">width </span><span style="color:#000000">- </span><span style="color:#6a3e3e">frameSize</span><span style="color:#000000">.</span><span style="color:#0000c0">width</span><span style="color:#000000">) / 2, (</span><span style="color:#6a3e3e">screenSize</span><span style="color:#000000">.</span><span style="color:#0000c0">height </span><span style="color:#000000">- </span><span style="color:#6a3e3e">frameSize</span><span style="color:#000000">.</span><span style="color:#0000c0">height</span><span style="color:#000000">) / 2);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">String getInfoForException(String </span><span style="color:#6a3e3e">message</span><span style="color:#000000">, ElectionsException </span><span style="color:#6a3e3e">ex</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display the message</span></span>
@@ -2084,9 +2084,9 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display the errors</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for </span><span style="color:#000000">(String </span><span style="color:#6a3e3e">error </span><span style="color:#000000">: </span><span style="color:#6a3e3e">ex</span><span style="color:#000000">.getErrors()) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">info</span><span style="color:#000000">.append(String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;-- %s\n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">error</span><span style="color:#000000">));</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#6a3e3e">info</span><span style="color:#000000">.toString();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">String getInfoForException(String </span><span style="color:#6a3e3e">message</span><span style="color:#000000">, RuntimeException </span><span style="color:#6a3e3e">ex</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// display the message</span></span>
@@ -2096,9 +2096,9 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">while </span><span style="color:#000000">(</span><span style="color:#6a3e3e">cause </span><span style="color:#000000">!= </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">info</span><span style="color:#000000">.append(String.</span><span style="font-style:italic;color:#000000">format</span><span style="color:#000000">(</span><span style="color:#2a00ff">&quot;-- %s\n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">cause</span><span style="color:#000000">.getMessage()));</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#6a3e3e">cause </span><span style="color:#000000">= </span><span style="color:#6a3e3e">cause</span><span style="color:#000000">.getCause();</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#6a3e3e">info</span><span style="color:#000000">.toString();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 </code></pre></div>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
@@ -2147,17 +2147,17 @@
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">jTextFieldVoixListeCaretUpdate(javax.swing.event.CaretEvent </span><span style="color:#6a3e3e">evt</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">doMajLabelAdd()</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>Line 2 calls the [doMajLabelAjouter] method of the [ElectionsSwing] class.</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doMajLabelAjouter() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Set the state of the [jLabelAjouter] label</span></span>
-<span class="odt-code-line"><span style="color:#000000">        ...</span></span>
+<span class="odt-code-line">        ...</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Set the state of the [jMenuItemAjouter] menu</span></span>
-<span class="odt-code-line"><span style="color:#000000">        ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">        ...</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
@@ -2185,9 +2185,9 @@
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">jLabelAddMouseClicked(java.awt.event.MouseEvent </span><span style="color:#6a3e3e">evt</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(jLabelAjouter.isEnabled()) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">            doAdd();</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">            doAdd();</span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>Line 3 calls the [doAjouter] method of the [ElectionsSwing] class:</p>
@@ -2202,11 +2202,11 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#3f7f5f">// lists entered by the user</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private final </span><span style="color:#000000">List&lt;ElectionList&gt; </span><span style="color:#0000c0">enteredLists </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ArrayList&lt;&gt;();</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">ElectoralList[] </span><span style="color:#0000c0">enteredLists</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">...</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">addVoterList() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Is the number of votes correct?</span></span>
-<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
+<span class="odt-code-line">    ...</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// if there is an error, then report it</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(</span><span style="color:#6a3e3e">error</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      JOptionPane.</span><span style="font-style:italic;color:#000000">showMessageDialog</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#2a00ff">&quot;Incorrect number of votes&quot;</span><span style="color:#000000">, </span><span style="color:#2a00ff">&quot;Elections: error&quot;</span><span style="color:#000000">,</span></span>
@@ -2214,15 +2214,15 @@
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#0000c0">jTextFieldVoixListe</span><span style="color:#000000">.requestFocus();</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#3f7f5f">// return to the GUI</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// no error - save the list</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#0000c0">enteredLists</span><span style="color:#000000">.add(...);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#0000c0">voiceNamesModel</span><span style="color:#000000">.addElement(...);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// clear the number of voices</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#0000c0">jTextFieldVoteList</span><span style="color:#000000">.setText(</span><span style="color:#2a00ff">&quot;&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// form state (menus, labels)</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -2240,8 +2240,8 @@
 <p>In the [AbstractElectionsSwing] class, the handler that responds to a click on an item in list [8] is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">jListNomsVoixValueChanged(javax.swing.event.ListSelectionEvent </span><span style="color:#6a3e3e">evt</span><span style="color:#000000">) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">    doMajLabelDelete();</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    doMajLabelDelete();</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>Line 2 calls the [doMajLabelSupprimer] method of the [ElectionsSwing] class.</p>
@@ -2249,8 +2249,8 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doMajLabelSupprimer() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// Turn on the [jLabelSupprimer] label and the corresponding menu option</span></span>
-<span class="odt-code-line"><span style="color:#000000">            ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">            ...</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
@@ -2266,21 +2266,21 @@
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">jLabelDeleteMouseClicked(java.awt.event.MouseEvent </span><span style="color:#6a3e3e">evt</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if</span><span style="color:#000000">(jLabelSupprimer.isEnabled()){</span></span>
-<span class="odt-code-line"><span style="color:#000000">      doDelete();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">      doDelete();</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>Line 3 calls the [doSupprimer] method of the [ElectionsSwing] class.</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
-<span class="odt-code-line"><span style="color:#000000">@Override</span></span>
+<span class="odt-code-line">@Override</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doDelete() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Deletes the selected list, the </span><span style="color:#0000c0">modèleNomsVoix</span><span style="color:#3f7f5f"> model, </span><span style="color:#0000c0">and the entered lists</span></span>
 <span class="odt-code-line"><span style="color:#000000">        ...</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Update the state of the form&#x27;s labels and menu options</span></span>
 <span class="odt-code-line"><span style="color:#000000">        Utilities.</span><span style="font-style:italic;color:#000000">setEnabled</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">...</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    ...</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    ...</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
@@ -2301,9 +2301,9 @@
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">jLabelCalculateMouseClicked(java.awt.event.MouseEvent </span><span style="color:#6a3e3e">evt</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if</span><span style="color:#000000">(</span><span style="color:#0000c0">jLabelCalculer</span><span style="color:#000000">.isEnabled()){</span></span>
-<span class="odt-code-line"><span style="color:#000000">      doCalculate();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">      doCalculate();</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>Line 3 calls the [doCalculer] method of the [ElectionsSwing] class.</p>
@@ -2312,23 +2312,23 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private final </span><span style="color:#000000">List&lt;VoterList&gt; </span><span style="color:#0000c0">enteredLists </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">ArrayList&lt;&gt;();</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">VoterList[] </span><span style="color:#0000c0">enteredLists</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">...</span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doCalculate() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#0000c0">tListesSaisies </span><span style="color:#000000">= </span><span style="color:#0000c0">listesSaisies</span><span style="color:#000000">.toArray(</span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">VoterList[0]);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// calculate seats</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
-<span class="odt-code-line"><span style="color:#000000">      ...</span></span>
+<span class="odt-code-line">      ...</span>
 <span class="odt-code-line"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ElectionsException </span><span style="color:#6a3e3e">ex</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="color:#3f7f5f">// display the exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">      ...</span></span>
+<span class="odt-code-line">      ...</span>
 <span class="odt-code-line"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// display results</span></span>
 <span class="odt-code-line"><span style="color:#000000">    ...</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// update form status</span></span>
 <span class="odt-code-line"><span style="color:#000000">    Utilities.</span><span style="font-style:italic;color:#000000">setEnabled</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">...</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
@@ -2342,28 +2342,28 @@
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">jLabelEnregistrerMouseClicked(java.awt.event.MouseEvent </span><span style="color:#6a3e3e">evt</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if</span><span style="color:#000000">(</span><span style="color:#0000c0">jLabelEnregistrer</span><span style="color:#000000">.isEnabled()){</span></span>
-<span class="odt-code-line"><span style="color:#000000">      doEnregistrer();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">      doEnregistrer();</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>Line 3 calls the [doEnregistrer] method of the [ElectionsSwing] class:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
-<span class="odt-code-line"><span style="color:#000000">@Override</span></span>
+<span class="odt-code-line">@Override</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doEnregistrer() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// request registration from the business layer</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try </span><span style="color:#000000">{</span></span>
-<span class="odt-code-line"><span style="color:#000000">            ...</span></span>
+<span class="odt-code-line">            ...</span>
 <span class="odt-code-line"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch </span><span style="color:#000000">(ElectionsException ex) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// display the exception</span></span>
-<span class="odt-code-line"><span style="color:#000000">            ...</span></span>
+<span class="odt-code-line">            ...</span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// return to the GUI</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// update the form</span></span>
 <span class="odt-code-line"><span style="color:#000000">        Utilities.</span><span style="font-style:italic;color:#000000">setEnabled</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">...</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">...</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
@@ -2378,8 +2378,8 @@
 <span class="odt-code-line"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private void </span><span style="color:#000000">jLabelClearMouseClicked(java.awt.event.MouseEvent </span><span style="color:#6a3e3e">evt</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if</span><span style="color:#000000">(</span><span style="color:#0000c0">jLabelClear</span><span style="color:#000000">.isEnabled()){</span></span>
 <span class="odt-code-line"><span style="color:#000000">      doClear();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>Line 3 calls the [doEffacer] method of the [ElectionsSwing] class:</p>
@@ -2387,10 +2387,10 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected void </span><span style="color:#000000">doClear() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// clear the list of results</span></span>
-<span class="odt-code-line"><span style="color:#000000">        ....</span></span>
+<span class="odt-code-line">        ....</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// update the form</span></span>
 <span class="odt-code-line"><span style="color:#000000">        Utilities.</span><span style="font-style:italic;color:#000000">setEnabled</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">...</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />

@@ -1196,7 +1196,7 @@
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;</span></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">@EnableWebMvc</span></span>
+<span class="odt-code-line">@EnableWebMvc</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">WebConfig </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">WebMvcConfigurerAdapter {</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// -------------------------------- [web] layer configuration</span></span>
@@ -1207,24 +1207,24 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">DispatcherServlet dispatcherServlet() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        DispatcherServlet </span><span style="color:#6a3e3e">servlet </span><span style="color:#000000">= </span><span style="font-weight:bold;color:#7f0055">new </span><span style="color:#000000">DispatcherServlet((WebApplicationContext) </span><span style="color:#0000c0">context</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#6a3e3e">servlet</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Bean</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">ServletRegistrationBean servletRegistrationBean(DispatcherServlet </span><span style="color:#6a3e3e">dispatcherServlet</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return new </span><span style="color:#000000">ServletRegistrationBean(</span><span style="color:#6a3e3e">dispatcherServlet</span><span style="color:#000000">, </span><span style="color:#2a00ff">&quot;/*&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Bean</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">EmbeddedServletContainerFactory embeddedServletContainerFactory() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return new </span><span style="color:#000000">TomcatEmbeddedServletContainerFactory(</span><span style="color:#2a00ff">&quot;&quot;</span><span style="color:#000000">, 8081);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">addResourceHandlers(ResourceHandlerRegistry </span><span style="color:#6a3e3e">registry</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">registry</span><span style="color:#000000">.addResourceHandler(</span><span style="color:#2a00ff">&quot;/*.html&quot;</span><span style="color:#000000">).addResourceLocations(</span><span style="color:#2a00ff">&quot;classpath:/static/&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">registry</span><span style="color:#000000">.addResourceHandler(</span><span style="color:#2a00ff">&quot;/*.js&quot;</span><span style="color:#000000">).addResourceLocations(</span><span style="color:#2a00ff">&quot;classpath:/static/js/&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1282,33 +1282,43 @@
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005000000011532206D4D.png" style="display:inline-block; margin:4px;width:16.933cm;height:3.664cm;" class="odt-zoomable" data-zoom-src="images/10000000000005000000011532206D4D.png" /></td></tr></table>
 
 <p><span style="color: #000000">In Google Chrome, press [Ctrl-Shift-I] to open the developer tools [3]. The [Console] tab [4] allows you to run JavaScript code. Below, we provide JavaScript commands to type and explain what they do.</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">JS</span></span>
-</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">result</span></span>
-</code></pre></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">$(&quot;#element1&quot;)</span></span>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>JS
 </code></pre></div>
-<div style="margin:0 0 0.5em 0">: returns the collection of all elements <b>with the ID </b>[element1],</div><div style="margin:0 0 0.5em 0">so normally a collection of 0 or 1 element</div><div style="margin:0 0 0.5em 0">because you cannot have two identical <b>IDs </b>on an HTML page.</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000B60000008356BBD730.png" style="display:inline-block; margin:4px;width:3.371cm;height:2.425cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B60000008356BBD730.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">$(&quot;#element1&quot;).text(&quot;blabla&quot;)</span></span>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>result
 </code></pre></div>
-<div style="margin:0 0 0.5em 0">: sets the text [blabla] for all elements</div><div style="margin:0 0 0.5em 0">in the collection. This changes the</div><div style="margin:0 0 0.5em 0">content displayed by the page</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000101000000253B59BD93.png" style="display:inline-block; margin:4px;width:4.761cm;height:0.684cm;" class="odt-zoomable" data-zoom-src="images/1000000000000101000000253B59BD93.png" /><img src="images/10000000000000EF000000B740C0BE12.png" style="display:inline-block; margin:4px;width:4.431cm;height:3.394cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EF000000B740C0BE12.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">$(&quot;#element1&quot;).hide()</span></span>
+</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$(&quot;#element1&quot;)
 </code></pre></div>
-<div style="margin:0 0 0.5em 0">hides the elements in the collection.</div><div style="margin:0 0 0.5em 0">The text [blabla] is no longer displayed.</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FD0000001F991499F4.png" style="display:inline-block; margin:4px;width:4.68cm;height:0.573cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FD0000001F991499F4.png" /><img src="images/10000000000000DE000000987D612336.png" style="display:inline-block; margin:4px;width:4.11cm;height:2.813cm;" class="odt-zoomable" data-zoom-src="images/10000000000000DE000000987D612336.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">$(&quot;#element1&quot;)</span></span>
+</div>
+<div style="margin:0 0 0.5em 0">: returns the collection of all elements <b>with the ID </b>[element1],</div><div style="margin:0 0 0.5em 0">so normally a collection of 0 or 1 element</div><div style="margin:0 0 0.5em 0">because you cannot have two identical <b>IDs </b>on an HTML page.</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000B60000008356BBD730.png" style="display:inline-block; margin:4px;width:3.371cm;height:2.425cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B60000008356BBD730.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$(&quot;#element1&quot;).text(&quot;blabla&quot;)
 </code></pre></div>
-<div style="margin:0 0 0.5em 0">: displays the collection again. This</div><div style="margin:0 0 0.5em 0">allows us to see that the element with the ID [element1] has</div><div style="margin:0 0 0.5em 0">the CSS attribute <b>style=&#x27;display: none;&#x27;</b>, which</div><div style="margin:0 0 0.5em 0">the element to be hidden.</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000019B0000002A4792CCDD.png" style="display:inline-block; margin:4px;width:7.609cm;height:0.778cm;" class="odt-zoomable" data-zoom-src="images/100000000000019B0000002A4792CCDD.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">$(&quot;#element1&quot;).show()</span></span>
+</div>
+<div style="margin:0 0 0.5em 0">: sets the text [blabla] for all elements</div><div style="margin:0 0 0.5em 0">in the collection. This changes the</div><div style="margin:0 0 0.5em 0">content displayed by the page</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000101000000253B59BD93.png" style="display:inline-block; margin:4px;width:4.761cm;height:0.684cm;" class="odt-zoomable" data-zoom-src="images/1000000000000101000000253B59BD93.png" /><img src="images/10000000000000EF000000B740C0BE12.png" style="display:inline-block; margin:4px;width:4.431cm;height:3.394cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EF000000B740C0BE12.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$(&quot;#element1&quot;).hide()
 </code></pre></div>
-<div style="margin:0 0 0.5em 0">: displays the elements in the collection. The text</div><div style="margin:0 0 0.5em 0">[blabla] appears again. It is the</div><div style="margin:0 0 0.5em 0"><b>style=&#x27;display: block;&#x27; </b>that ensures this</div><div style="margin:0 0 0.5em 0">display.</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001A500000026083A7878.png" style="display:inline-block; margin:4px;width:7.789cm;height:0.704cm;" class="odt-zoomable" data-zoom-src="images/10000000000001A500000026083A7878.png" /><img src="images/10000000000000F9000000C13449EDE1.png" style="display:inline-block; margin:4px;width:4.611cm;height:3.574cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F9000000C13449EDE1.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">$(&quot;#element1&quot;).attr(&#x27;style&#x27;,&#x27;color: red&#x27;)</span></span>
+</div>
+<div style="margin:0 0 0.5em 0">hides the elements in the collection.</div><div style="margin:0 0 0.5em 0">The text [blabla] is no longer displayed.</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FD0000001F991499F4.png" style="display:inline-block; margin:4px;width:4.68cm;height:0.573cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FD0000001F991499F4.png" /><img src="images/10000000000000DE000000987D612336.png" style="display:inline-block; margin:4px;width:4.11cm;height:2.813cm;" class="odt-zoomable" data-zoom-src="images/10000000000000DE000000987D612336.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>$(&quot;#element1&quot;)
 </code></pre></div>
-<div style="margin:0 0 0.5em 0">: sets an attribute on all elements in the</div><div style="margin:0 0 0.5em 0">collection. The attribute here is [style] and its value</div><div style="margin:0 0 0.5em 0">[color: red]. The text [blabla] turns red.</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000018B000000231B4940BC.png" style="display:inline-block; margin:4px;width:7.31cm;height:0.647cm;" class="odt-zoomable" data-zoom-src="images/100000000000018B000000231B4940BC.png" /><img src="images/10000000000000F7000000BF541DB4ED.png" style="display:inline-block; margin:4px;width:4.57cm;height:3.535cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F7000000BF541DB4ED.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">Array</span></span>
-</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000EE0000011645A3961D.png" style="display:inline-block; margin:4px;width:4.41cm;height:5.151cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE0000011645A3961D.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">Dictionary</span></span>
-</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001A0000000F3CAFDC489.png" style="display:inline-block; margin:4px;width:7.699cm;height:4.496cm;" class="odt-zoomable" data-zoom-src="images/10000000000001A0000000F3CAFDC489.png" /></td></tr></table>
+</div>
+<div style="margin:0 0 0.5em 0">: displays the collection again. This</div><div style="margin:0 0 0.5em 0">allows us to see that the element with the ID [element1] has</div><div style="margin:0 0 0.5em 0">the CSS attribute <b>style=&#x27;display: none;&#x27;</b>, which</div><div style="margin:0 0 0.5em 0">the element to be hidden.</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000019B0000002A4792CCDD.png" style="display:inline-block; margin:4px;width:7.609cm;height:0.778cm;" class="odt-zoomable" data-zoom-src="images/100000000000019B0000002A4792CCDD.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$(&quot;#element1&quot;).show()
+</code></pre></div>
+</div>
+<div style="margin:0 0 0.5em 0">: displays the elements in the collection. The text</div><div style="margin:0 0 0.5em 0">[blabla] appears again. It is the</div><div style="margin:0 0 0.5em 0"><b>style=&#x27;display: block;&#x27; </b>that ensures this</div><div style="margin:0 0 0.5em 0">display.</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001A500000026083A7878.png" style="display:inline-block; margin:4px;width:7.789cm;height:0.704cm;" class="odt-zoomable" data-zoom-src="images/10000000000001A500000026083A7878.png" /><img src="images/10000000000000F9000000C13449EDE1.png" style="display:inline-block; margin:4px;width:4.611cm;height:3.574cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F9000000C13449EDE1.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$(&quot;#element1&quot;).attr(&#39;style&#39;,&#39;color: red&#39;)
+</code></pre></div>
+</div>
+<div style="margin:0 0 0.5em 0">: sets an attribute on all elements in the</div><div style="margin:0 0 0.5em 0">collection. The attribute here is [style] and its value</div><div style="margin:0 0 0.5em 0">[color: red]. The text [blabla] turns red.</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000018B000000231B4940BC.png" style="display:inline-block; margin:4px;width:7.31cm;height:0.647cm;" class="odt-zoomable" data-zoom-src="images/100000000000018B000000231B4940BC.png" /><img src="images/10000000000000F7000000BF541DB4ED.png" style="display:inline-block; margin:4px;width:4.57cm;height:3.535cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F7000000BF541DB4ED.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Array
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000EE0000011645A3961D.png" style="display:inline-block; margin:4px;width:4.41cm;height:5.151cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE0000011645A3961D.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Dictionary
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001A0000000F3CAFDC489.png" style="display:inline-block; margin:4px;width:7.699cm;height:4.496cm;" class="odt-zoomable" data-zoom-src="images/10000000000001A0000000F3CAFDC489.png" /></td></tr></table>
 
 <p><span style="color: #000000">Note that the browser’s URL did not change during all these operations. There was no communication with the web server. Everything happens within the browser. Now, let’s view the page’s source code:</span></p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000018C00000110E221A43B.png" style="display:inline-block; margin:4px;width:7.082cm;height:4.865cm;" class="odt-zoomable" data-zoom-src="images/100000000000018C00000110E221A43B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000021A000000F83354847E.png" style="display:inline-block; margin:4px;width:9.961cm;height:4.591cm;" class="odt-zoomable" data-zoom-src="images/100000000000021A000000F83354847E.png" /></td></tr></table>
@@ -1335,7 +1345,7 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">h2</span><span style="color:#008080">&gt;</span><span style="color:#000000">Web service client / JSON</span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">/h2</span><span style="color:#008080">&gt;</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">form </span><span style="color:#000000">id=</span><span style="font-style:italic;color:#2a00ff">&quot;form&quot;</span><span style="color:#008080">&gt;</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f5fbf">&lt;!--  username --&gt;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        Username:</span></span>
+<span class="odt-code-line">        Username:</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f5fbf">&lt;!--  --&gt;</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">input </span><span style="color:#000000">type=</span><span style="font-style:italic;color:#2a00ff">&quot;text&quot; </span><span style="color:#000000">id=</span><span style="font-style:italic;color:#2a00ff">&quot;username&quot; </span><span style="color:#000000">name=</span><span style="font-style:italic;color:#2a00ff">&quot;username&quot; </span><span style="color:#000000">value=</span><span style="font-style:italic;color:#2a00ff">&quot;&quot; </span><span style="color:#008080">/&gt;</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f5fbf">&lt;!--  password --&gt;</span></span>
@@ -1377,7 +1387,7 @@
 
 <p><span style="color: #000000">The [client.js] code is as follows:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
-<span class="odt-code-line"><span style="color:#000000">// global variables</span></span>
+<span class="odt-code-line">// global variables</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">var </span><span style="color:#000000">url;</span></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">var </span><span style="color:#000000">posted;</span></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">var </span><span style="color:#000000">response;</span></span>
@@ -1399,63 +1409,63 @@
 <span class="odt-code-line"><span style="color:#000000">    response.text(</span><span style="color:#2a00ff">&quot;&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// make an Ajax call manually</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(method === </span><span style="color:#2a00ff">&quot;get&quot;</span><span style="color:#000000">) {</span></span>
-<span class="odt-code-line"><span style="color:#000000">        doGet(urlValue);</span></span>
+<span class="odt-code-line">        doGet(urlValue);</span>
 <span class="odt-code-line"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">else </span><span style="color:#000000">{</span></span>
-<span class="odt-code-line"><span style="color:#000000">        doPost(urlValue, postedValue);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">        doPost(urlValue, postedValue);</span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">function </span><span style="color:#000000">doGet(url) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Make an Ajax call manually</span></span>
 <span class="odt-code-line"><span style="color:#000000">    $.ajax({</span></span>
-<span class="odt-code-line"><span style="color:#000000">        headers: {</span></span>
+<span class="odt-code-line">        headers: {</span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#2a00ff">&#x27;Authorization</span><span style="color:#000000">&#x27;:</span><span style="color:#2a00ff">&#x27;Basic </span><span style="color:#000000">&#x27;+authorizationCode</span></span>
-<span class="odt-code-line"><span style="color:#000000">        },</span></span>
-<span class="odt-code-line"><span style="color:#000000">        url: baseUrl + url,</span></span>
+<span class="odt-code-line">        },</span>
+<span class="odt-code-line">        url: baseUrl + url,</span>
 <span class="odt-code-line"><span style="color:#000000">        type: </span><span style="color:#2a00ff">&#x27;GET&#x27;</span><span style="color:#000000">,</span></span>
 <span class="odt-code-line"><span style="color:#000000">        dataType: </span><span style="color:#2a00ff">&#x27;text&#x27;</span><span style="color:#000000">,</span></span>
 <span class="odt-code-line"><span style="color:#000000">        beforeSend: </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000">() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">        },</span></span>
+<span class="odt-code-line">        },</span>
 <span class="odt-code-line"><span style="color:#000000">        success: </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000">(data) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// text result</span></span>
-<span class="odt-code-line"><span style="color:#000000">            response.text(data);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        },</span></span>
+<span class="odt-code-line">            response.text(data);</span>
+<span class="odt-code-line">        },</span>
 <span class="odt-code-line"><span style="color:#000000">        complete: </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000">() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">        },</span></span>
+<span class="odt-code-line">        },</span>
 <span class="odt-code-line"><span style="color:#000000">        error: </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000">(jqXHR) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// system error</span></span>
-<span class="odt-code-line"><span style="color:#000000">            response.text(JSON.stringify(jqXHR.statusCode()));</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    })</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">            response.text(JSON.stringify(jqXHR.statusCode()));</span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    })</span>
+<span class="odt-code-line">}</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">function </span><span style="color:#000000">doPost(url, posted) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// make an Ajax call manually</span></span>
-<span class="odt-code-line"><span style="color:#000000">    $.ajax({</span></span>
-<span class="odt-code-line"><span style="color:#000000">        headers: {</span></span>
+<span class="odt-code-line">    $.ajax({</span>
+<span class="odt-code-line">        headers: {</span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#2a00ff">&#x27;Authorization</span><span style="color:#000000">&#x27;:</span><span style="color:#2a00ff">&#x27;Basic </span><span style="color:#000000">&#x27;+authorizationCode</span></span>
-<span class="odt-code-line"><span style="color:#000000">        },</span></span>
-<span class="odt-code-line"><span style="color:#000000">        url: baseUrl + url,</span></span>
+<span class="odt-code-line">        },</span>
+<span class="odt-code-line">        url: baseUrl + url,</span>
 <span class="odt-code-line"><span style="color:#000000">        type: </span><span style="color:#2a00ff">&#x27;POST&#x27;</span><span style="color:#000000">,</span></span>
 <span class="odt-code-line"><span style="color:#000000">        contentType: </span><span style="color:#2a00ff">&#x27;application/json; charset=UTF-8&#x27;</span><span style="color:#000000">,</span></span>
-<span class="odt-code-line"><span style="color:#000000">        data: posted,</span></span>
+<span class="odt-code-line">        data: posted,</span>
 <span class="odt-code-line"><span style="color:#000000">        dataType: </span><span style="color:#2a00ff">&#x27;text&#x27;</span><span style="color:#000000">,</span></span>
 <span class="odt-code-line"><span style="color:#000000">        beforeSend: </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000">() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">        },</span></span>
+<span class="odt-code-line">        },</span>
 <span class="odt-code-line"><span style="color:#000000">        success: </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000">(data) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// text result</span></span>
-<span class="odt-code-line"><span style="color:#000000">            response.text(data);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        },</span></span>
+<span class="odt-code-line">            response.text(data);</span>
+<span class="odt-code-line">        },</span>
 <span class="odt-code-line"><span style="color:#000000">        complete: </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000">() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">        },</span></span>
+<span class="odt-code-line">        },</span>
 <span class="odt-code-line"><span style="color:#000000">        error: </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000">(jqXHR) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// system error</span></span>
-<span class="odt-code-line"><span style="color:#000000">            response.text(JSON.stringify(jqXHR.statusCode()));</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    })</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">            response.text(JSON.stringify(jqXHR.statusCode()));</span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    })</span>
+<span class="odt-code-line">}</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">// on document load</span></span>
+<span class="odt-code-line">// on document load</span>
 <span class="odt-code-line"><span style="color:#000000">$(document).ready(</span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000">() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// retrieve the references of the page components</span></span>
 <span class="odt-code-line"><span style="color:#000000">    username = $(</span><span style="color:#2a00ff">&quot;#username&quot;</span><span style="color:#000000">);</span></span>
@@ -1463,7 +1473,7 @@
 <span class="odt-code-line"><span style="color:#000000">    url = $(</span><span style="color:#2a00ff">&quot;#url&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    posted = $(</span><span style="color:#2a00ff">&quot;#posted&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">    response = $(</span><span style="color:#2a00ff">&quot;#response&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">});</span></span>
+<span class="odt-code-line">});</span>
 </code></pre></div>
 
 <ul>
@@ -1547,8 +1557,8 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">main(String[] </span><span style="color:#6a3e3e">args</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        SpringApplication.</span><span style="font-style:italic;color:#000000">run</span><span style="color:#000000">(WebConfig.</span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000">, </span><span style="color:#6a3e3e">args</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1677,7 +1687,7 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">spring.security.config.SecurityConfig;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">@Configuration</span></span>
+<span class="odt-code-line">@Configuration</span>
 <span class="odt-code-line"><span style="color:#646464">@ComponentScan</span><span style="color:#000000">(basePackages = { </span><span style="color:#2a00ff">&quot;spring.cors.server.service&quot; </span><span style="color:#000000">})</span></span>
 <span class="odt-code-line"><span style="color:#646464">@Import</span><span style="color:#000000">({ SecurityConfig.</span><span style="font-weight:bold;color:#7f0055">class </span><span style="color:#000000">})</span></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">AppConfig {</span></span>
@@ -1686,8 +1696,8 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Bean</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public boolean </span><span style="color:#000000">isCorsEnabled() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return true</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1724,15 +1734,15 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Is CORS allowed?</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(!</span><span style="color:#0000c0">isCorsEnabled </span><span style="color:#000000">|| </span><span style="color:#6a3e3e">origin </span><span style="color:#000000">== </span><span style="font-weight:bold;color:#7f0055">null </span><span style="color:#000000">|| !</span><span style="color:#6a3e3e">origin</span><span style="color:#000000">.startsWith(</span><span style="color:#2a00ff">&quot;http://localhost&quot;</span><span style="color:#000000">)) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Set the CORS header</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">response</span><span style="color:#000000">.addHeader(</span><span style="color:#2a00ff">&quot;Access-Control-Allow-Origin&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">origin</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// allow certain headers</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">response</span><span style="color:#000000">.addHeader(</span><span style="color:#2a00ff">&quot;Access-Control-Allow-Headers&quot;</span><span style="color:#000000">, </span><span style="color:#2a00ff">&quot;accept, authorization&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Allow GET</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">response</span><span style="color:#000000">.addHeader(</span><span style="color:#2a00ff">&quot;Access-Control-Allow-Methods&quot;</span><span style="color:#000000">, </span><span style="color:#2a00ff">&quot;GET&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1748,10 +1758,8 @@
   </li>
 </ul>
 
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">Origin:http://localhost:8081</span></span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Origin:http://localhost:8081
 </code></pre></div>
-
 <p>Here, the [origin] parameter on line 13 would have the value [http://localhost:8081]. If the request does not contain the [Origin] HTTP header, we will ensure that [origin==null];</p>
 <ul>
   <li>(continued)
@@ -1780,11 +1788,9 @@
   </li>
 </ul>
 
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span style="color:#000000">Access-Control-Request-Method: GET</span></span>
-<span class="odt-code-line"><span style="color:#000000">Access-Control-Request-Headers: accept, authorization</span></span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Access-Control-Request-Method: GET
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>Access-Control-Request-Headers: accept, authorization
 </code></pre></div>
-
 <p>In response to the [Access-Control-Request-X] HTTP header, the server responds with an [Access-Control-Allow-X] HTTP header specifying what is allowed. Lines 20–23 simply repeat the client’s request to indicate that it is accepted;</p>
 <p><a id="refheading1184751799226695"></a></p>
 <h3 id="1894-the-controller-mycontrollerwithhttpoptions">18.9.4. <span style="color: #4f81bd">The controller [MyControllerWithHttpOptions]</span></h3>
@@ -1806,7 +1812,7 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">com.fasterxml.jackson.core.JsonProcessingException;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">@Controller</span></span>
+<span class="odt-code-line">@Controller</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">MyControllerWithHttpOptions </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">AbstractCorsController {</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@RequestMapping</span><span style="color:#000000">(value = </span><span style="color:#2a00ff">&quot;/cors-getAllCategories&quot;</span><span style="color:#000000">, method = RequestMethod.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">OPTIONS</span><span style="color:#000000">)</span></span>
@@ -1814,8 +1820,8 @@
 <span class="odt-code-line"><span style="color:#000000">            HttpServletResponse </span><span style="color:#6a3e3e">httpServletResponse</span><span style="color:#000000">){</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// CORS headers</span></span>
 <span class="odt-code-line"><span style="color:#000000">        setHeaders(</span><span style="color:#6a3e3e">origin</span><span style="color:#000000">, </span><span style="color:#6a3e3e">httpServletResponse</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">...</span>
 </code></pre></div>
 
 <ul>
@@ -1860,22 +1866,22 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">spring.webjson.service.MyController;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">@Controller</span></span>
+<span class="odt-code-line">@Controller</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">MyControllerWithCors </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">AbstractCorsController {</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// Spring dependencies</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Autowired</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">MyController </span><span style="color:#0000c0">myController</span><span style="color:#000000">;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">...</span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@RequestMapping</span><span style="color:#000000">(value = </span><span style="color:#2a00ff">&quot;/cors-getAllCategories&quot;</span><span style="color:#000000">, method = RequestMethod.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">GET</span><span style="color:#000000">, produces = </span><span style="color:#2a00ff">&quot;application/json; charset=UTF-8&quot;</span><span style="color:#000000">)</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@ResponseBody</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public </span><span style="color:#000000">String getAllCategories(</span><span style="color:#646464">@RequestHeader</span><span style="color:#000000">(value = </span><span style="color:#2a00ff">&quot;Origin&quot;</span><span style="color:#000000">, required = </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">) String </span><span style="color:#6a3e3e">origin</span><span style="color:#000000">,</span></span>
 <span class="odt-code-line"><span style="color:#000000">            HttpServletResponse </span><span style="color:#6a3e3e">httpServletResponse</span><span style="color:#000000">) </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">JsonProcessingException {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// response</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#0000c0">myController</span><span style="color:#000000">.getAllCategories();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">...</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">...</span>
 </code></pre></div>
 
 <ul>
@@ -1929,8 +1935,8 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public static void </span><span style="color:#000000">main(String[] </span><span style="color:#6a3e3e">args</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        SpringApplication.</span><span style="font-style:italic;color:#000000">run</span><span style="color:#000000">(AppConfig.</span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000">, </span><span style="color:#6a3e3e">args</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -1946,16 +1952,16 @@
 
 <p>We are now ready for further testing. We launch the new version of the web service and find that the problem persists. Nothing has changed. If we add a console output statement on line 7 below, it is never displayed, indicating that the [<span style="color: #000000">getAllCategories</span>] method of the [<span style="color: #000000">MyControllerWithHttpOptions</span>] class is never called;</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
-<span class="odt-code-line"><span style="color:#000000">@Controller</span></span>
+<span class="odt-code-line">@Controller</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">MyControllerWithHttpOptions </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">AbstractCorsController {</span></span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@RequestMapping</span><span style="color:#000000">(value = </span><span style="color:#2a00ff">&quot;/cors-getAllCategories&quot;</span><span style="color:#000000">, method = RequestMethod.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">OPTIONS</span><span style="color:#000000">)</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">getAllCategories(</span><span style="color:#646464">@RequestHeader</span><span style="color:#000000">(value = </span><span style="color:#2a00ff">&quot;Origin&quot;</span><span style="color:#000000">, required = </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">) String </span><span style="color:#6a3e3e">origin</span><span style="color:#000000">,</span></span>
 <span class="odt-code-line"><span style="color:#000000">            HttpServletResponse </span><span style="color:#6a3e3e">httpServletResponse</span><span style="color:#000000">){</span></span>
-<span class="odt-code-line"><span style="color:#000000">        System.out.println(some_text);</span></span>
+<span class="odt-code-line">        System.out.println(some_text);</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// CORS headers</span></span>
 <span class="odt-code-line"><span style="color:#000000">        setHeaders(</span><span style="color:#6a3e3e">origin</span><span style="color:#000000">, </span><span style="color:#6a3e3e">httpServletResponse</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 </code></pre></div>
 
@@ -1976,7 +1982,7 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">spring.security.config.SecurityConfig;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">@Configuration</span></span>
+<span class="odt-code-line">@Configuration</span>
 <span class="odt-code-line"><span style="color:#646464">@ComponentScan</span><span style="color:#000000">(basePackages = { </span><span style="color:#2a00ff">&quot;spring.cors.server.service&quot; </span><span style="color:#000000">})</span></span>
 <span class="odt-code-line"><span style="color:#646464">@Import</span><span style="color:#000000">({ SecurityConfig.</span><span style="font-weight:bold;color:#7f0055">class </span><span style="color:#000000">})</span></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">AppConfig {</span></span>
@@ -1985,7 +1991,7 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Bean</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public boolean </span><span style="color:#000000">isCorsEnabled() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return true</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Autowired</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">DispatcherServlet </span><span style="color:#0000c0">dispatcherServlet</span><span style="color:#000000">;</span></span>
@@ -1994,8 +2000,8 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">init() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// the application handles HTTP requests itself [OPTIONS]</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">dispatcherServlet</span><span style="color:#000000">.setDispatchOptionsRequest(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -2048,7 +2054,7 @@
 <span class="odt-code-line"><span style="color:#000000">        setHeaders(</span><span style="color:#6a3e3e">origin</span><span style="color:#000000">, </span><span style="color:#6a3e3e">httpServletResponse</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// response</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#0000c0">myController</span><span style="color:#000000">.getAllCategories();</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -2070,7 +2076,7 @@
 <span class="odt-code-line"><span style="color:#000000">            HttpServletResponse </span><span style="color:#6a3e3e">httpServletResponse</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// CORS headers</span></span>
 <span class="odt-code-line"><span style="color:#000000">        setHeaders(</span><span style="color:#6a3e3e">origin</span><span style="color:#000000">, </span><span style="color:#6a3e3e">httpServletResponse</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p><u><strong>in [</strong></u><span style="color: #000000">MyControllerWithCors</span><u><strong>]</strong></u></p>
@@ -2083,7 +2089,7 @@
 <span class="odt-code-line"><span style="color:#000000">        setHeaders(</span><span style="color:#6a3e3e">origin</span><span style="color:#000000">, </span><span style="color:#6a3e3e">httpServletResponse</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// response</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#0000c0">myController</span><span style="color:#000000">.getAllProducts();</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>The result obtained is as follows:</p>
@@ -2135,15 +2141,15 @@
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// CORS allowed?</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if </span><span style="color:#000000">(!</span><span style="color:#0000c0">isCorsEnabled </span><span style="color:#000000">|| </span><span style="color:#6a3e3e">origin </span><span style="color:#000000">== </span><span style="font-weight:bold;color:#7f0055">null </span><span style="color:#000000">|| !</span><span style="color:#6a3e3e">origin</span><span style="color:#000000">.startsWith(</span><span style="color:#2a00ff">&quot;http://localhost&quot;</span><span style="color:#000000">)) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
+<span class="odt-code-line">        }</span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// Set the CORS header</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">response</span><span style="color:#000000">.addHeader(</span><span style="color:#2a00ff">&quot;Access-Control-Allow-Origin&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">origin</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// allow certain headers</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">response</span><span style="color:#000000">.addHeader(</span><span style="color:#2a00ff">&quot;Access-Control-Allow-Headers&quot;</span><span style="color:#000000">, </span><span style="color:#2a00ff">&quot;accept, authorization, content-type&quot;</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// allow GET and POST</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#6a3e3e">response</span><span style="color:#000000">.addHeader(</span><span style="color:#2a00ff">&quot;Access-Control-Allow-Methods&quot;</span><span style="color:#000000">, </span><span style="color:#2a00ff">&quot;GET, POST&quot;</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -2165,7 +2171,7 @@
 <span class="odt-code-line"><span style="color:#000000">        setHeaders(</span><span style="color:#6a3e3e">origin</span><span style="color:#000000">, </span><span style="color:#6a3e3e">httpServletResponse</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// response</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#0000c0">myController</span><span style="color:#000000">.addCategories(</span><span style="color:#6a3e3e">request</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p><u><strong>in [</strong></u><span style="color: #000000">MyControllerWithHttpOptions</span><u><strong>]</strong></u></p>
@@ -2176,7 +2182,7 @@
 <span class="odt-code-line"><span style="color:#000000">                    </span><span style="font-weight:bold;color:#7f0055">throws </span><span style="color:#000000">JsonProcessingException {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// CORS headers</span></span>
 <span class="odt-code-line"><span style="color:#000000">        setHeaders(</span><span style="color:#6a3e3e">origin</span><span style="color:#000000">, </span><span style="color:#6a3e3e">httpServletResponse</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>The result is as follows:</p>
@@ -2204,7 +2210,7 @@
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">import </span><span style="color:#000000">spring.security.service.AuthenticateController;</span></span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">@Controller</span></span>
+<span class="odt-code-line">@Controller</span>
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">public class </span><span style="color:#000000">AuthenticateCorsController </span><span style="font-weight:bold;color:#7f0055">extends </span><span style="color:#000000">AbstractCorsController {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Autowired</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">AuthenticateController </span><span style="color:#0000c0">authenticateController</span><span style="color:#000000">;</span></span>
@@ -2217,16 +2223,16 @@
 <span class="odt-code-line"><span style="color:#000000">        setHeaders(</span><span style="color:#6a3e3e">origin</span><span style="color:#000000">, </span><span style="color:#6a3e3e">response</span><span style="color:#000000">);</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// original method</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return </span><span style="color:#0000c0">authenticateController</span><span style="color:#000000">.authenticate();</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@RequestMapping</span><span style="color:#000000">(value = </span><span style="color:#2a00ff">&quot;/cors-authenticate&quot;</span><span style="color:#000000">, method = RequestMethod.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">OPTIONS</span><span style="color:#000000">)</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">corsAuthenticate(</span><span style="color:#646464">@RequestHeader</span><span style="color:#000000">(value = </span><span style="color:#2a00ff">&quot;Origin&quot;</span><span style="color:#000000">, required = </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">) String </span><span style="color:#6a3e3e">origin</span><span style="color:#000000">,</span></span>
 <span class="odt-code-line"><span style="color:#000000">            HttpServletResponse </span><span style="color:#6a3e3e">response</span><span style="color:#000000">) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// CORS headers</span></span>
 <span class="odt-code-line"><span style="color:#000000">        setHeaders(</span><span style="color:#6a3e3e">origin</span><span style="color:#000000">, </span><span style="color:#6a3e3e">response</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <p>Here are two examples:</p>
@@ -2240,27 +2246,27 @@
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">function </span><span style="color:#000000">doGet(url) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#3f7f5f">// We make an Ajax call manually</span></span>
-<span class="odt-code-line"><span style="color:#000000">    $.ajax({</span></span>
-<span class="odt-code-line"><span style="color:#000000">        headers: {</span></span>
+<span class="odt-code-line">    $.ajax({</span>
+<span class="odt-code-line">        headers: {</span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#2a00ff">&#x27;Authorization</span><span style="color:#000000">&#x27;:</span><span style="color:#2a00ff">&#x27;Basic </span><span style="color:#000000">&#x27;+authorizationCode</span></span>
-<span class="odt-code-line"><span style="color:#000000">        },</span></span>
-<span class="odt-code-line"><span style="color:#000000">        url: baseUrl + url,</span></span>
+<span class="odt-code-line">        },</span>
+<span class="odt-code-line">        url: baseUrl + url,</span>
 <span class="odt-code-line"><span style="color:#000000">        type: </span><span style="color:#2a00ff">&#x27;GET&#x27;</span><span style="color:#000000">,</span></span>
 <span class="odt-code-line"><span style="color:#000000">        dataType: </span><span style="color:#2a00ff">&#x27;text&#x27;</span><span style="color:#000000">,</span></span>
 <span class="odt-code-line"><span style="color:#000000">        beforeSend: </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000">() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">        },</span></span>
+<span class="odt-code-line">        },</span>
 <span class="odt-code-line"><span style="color:#000000">        success: </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000">(data) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// text result</span></span>
-<span class="odt-code-line"><span style="color:#000000">            response.text(data);</span></span>
-<span class="odt-code-line"><span style="color:#000000">        },</span></span>
+<span class="odt-code-line">            response.text(data);</span>
+<span class="odt-code-line">        },</span>
 <span class="odt-code-line"><span style="color:#000000">        complete: </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000">() {</span></span>
-<span class="odt-code-line"><span style="color:#000000">        },</span></span>
+<span class="odt-code-line">        },</span>
 <span class="odt-code-line"><span style="color:#000000">        error: </span><span style="font-weight:bold;color:#7f0055">function</span><span style="color:#000000">(jqXHR) {</span></span>
 <span class="odt-code-line"><span style="color:#000000">            </span><span style="color:#3f7f5f">// system error</span></span>
-<span class="odt-code-line"><span style="color:#000000">            response.text(JSON.stringify(jqXHR.statusCode()));</span></span>
-<span class="odt-code-line"><span style="color:#000000">        }</span></span>
-<span class="odt-code-line"><span style="color:#000000">    })</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">            response.text(JSON.stringify(jqXHR.statusCode()));</span>
+<span class="odt-code-line">        }</span>
+<span class="odt-code-line">    })</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 <ul>
@@ -2284,7 +2290,7 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Bean</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public boolean </span><span style="background-color:#ffd320;color:#000000">isCorsEnabled</span><span style="color:#000000">() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return true</span><span style="color:#000000">;</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
+<span class="odt-code-line">    }</span>
 <span class="odt-code-line"></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="color:#646464">@Autowired</span></span>
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private </span><span style="color:#000000">DispatcherServlet </span><span style="color:#0000c0">dispatcherServlet</span><span style="color:#000000">;</span></span>
@@ -2293,8 +2299,8 @@
 <span class="odt-code-line"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public void </span><span style="color:#000000">init() {</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#3f7f5f">// the application handles HTTP requests itself [OPTIONS]</span></span>
 <span class="odt-code-line"><span style="color:#000000">        </span><span style="color:#0000c0">dispatcherServlet</span><span style="color:#000000">.setDispatchOptionsRequest(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span>
-<span class="odt-code-line"><span style="color:#000000">    }</span></span>
-<span class="odt-code-line"><span style="color:#000000">}</span></span>
+<span class="odt-code-line">    }</span>
+<span class="odt-code-line">}</span>
 </code></pre></div>
 
 
