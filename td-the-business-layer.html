@@ -574,6 +574,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#83-spring-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Spring Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84-the-ielectionsmetier-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. The [ IElectionsMetier] interface
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#85-the-implementation-class-electionsmetier" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1123,13 +1145,10 @@
 
 <ul>
   <li>Lines 26–37: the dependencies required for testing. Although they are present in the [pom.xml] file of the [elections-jdbc-01] project, we must include them here because their [<span style="color: #008080">&lt;</span><span style="color: #3f7f7f">scope</span><span style="color: #008080">&gt;</span><span style="color: #000000">test</span><span style="color: #008080">&lt;</span><span style="color: #3f7f7f">/scope</span><span style="color: #008080">&gt;</span>] attribute means they were not included in the JAR file placed in the local Maven repository;
-<a id="refheading17455269506693"></a>
-
-## 8.3. <span style="color: #4f81bd">Spring Configuration</span>
-
   </li>
 </ul>
-
+<p><a id="refheading17455269506693"></a></p>
+<h2 id="83-spring-configuration">8.3. <span style="color: #4f81bd">Spring Configuration</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001060000007DCFC8459E.png" style="display:inline-block; margin:4px;width:4.851cm;height:2.314cm;" class="odt-zoomable" data-zoom-src="images/10000000000001060000007DCFC8459E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
@@ -1152,14 +1171,11 @@
   <li>line 8: we enable the cache. We do not redefine the [CacheManager] bean, as it is already defined in the [DAO] layer;
   </li>
   <li>line 9: the [business] layer defines new beans in the [elections.business.service] package;
-<a id="refheading318211812363491"></a>
-<a id="ielectionsmetier"></a>
-
-## 8.4. <span style="color: #4f81bd">The [ IElectionsMetier] interface</span>
-
   </li>
 </ul>
-
+<p><a id="refheading318211812363491"></a>
+<a id="ielectionsmetier"></a></p>
+<h2 id="84-the-ielectionsmetier-interface">8.4. <span style="color: #4f81bd">The [ IElectionsMetier] interface</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000108000000948DAB315D.png" style="display:inline-block; margin:4px;width:4.89cm;height:2.741cm;" class="odt-zoomable" data-zoom-src="images/1000000000000108000000948DAB315D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The [business] layer will have the interface presented in section<a href="#interfacemetier"><u><span style="color: #0563c1"> 4.2</span></u></a>. Here is a reminder:</p>

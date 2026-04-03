@@ -641,8 +641,30 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="11.1. Support">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#112-example-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2. Example 1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.2. Example 1">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1121-the-projects-maven-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2.1. The project’s Maven configuration
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#1122-the-jpa-layer" class="md-nav__link">
@@ -671,6 +693,17 @@
     <span class="md-ellipsis">
       
         11.2.4. The [console] layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1125-manual-configuration-of-the-spring-data-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2.5. Manual configuration of the Spring Data project
       
     </span>
   </a>
@@ -747,7 +780,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="11.3.4. Maven Configuration">
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1135-entities-of-the-jpa-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3.5. Entities of the [JPA] layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.3.5. Entities of the [JPA] layer">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -761,8 +805,41 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#11352-the-jpa-entity-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3.5.2. The JPA entity [Product]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11353-the-jpa-entity-category" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3.5.3. The JPA entity [Category]
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1136-the-spring-data-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3.6. The [Spring Data] layer
+      
+    </span>
+  </a>
   
 </li>
         
@@ -793,6 +870,17 @@
     <span class="md-ellipsis">
       
         11.3.9. The [console] layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#11310-the-junit-unit-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3.10. The JUnit unit test
       
     </span>
   </a>
@@ -1163,13 +1251,10 @@
   <li>In [1], the [support / chap-11] folder contains three Eclipse projects;
   </li>
   <li>in [2], the SQL script for creating the sample database for this chapter;
-<a id="refheading2192302014630537"></a>
-
-## 11.2. <span style="color: #4f81bd">Example 1</span>
-
   </li>
 </ul>
-
+<p><a id="refheading2192302014630537"></a></p>
+<h2 id="112-example-1">11.2. <span style="color: #4f81bd">Example 1</span></h2>
 <p>The Spring website offers numerous tutorials to get started with Spring [<a href="http://spring.io/guides"><u><span style="color: #0563c1">http://spring.io/guides</span></u></a>]. We will use one of them to introduce Spring Data. To do this, we will use Spring Tool Suite (STS).</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003D20000015DA19B7E0B.png" style="display:inline-block; margin:4px;width:12.938cm;height:4.618cm;" class="odt-zoomable" data-zoom-src="images/10000000000003D20000015DA19B7E0B.png" /></td></tr></table>
 
@@ -1190,13 +1275,10 @@
   <li>In [5], you can choose to view the tutorial in a browser;
   </li>
   <li>In [6], the final project.
-<a id="refheading2192322014630537"></a>
-
-### 11.2.1. <span style="color: #4f81bd">The project’s Maven configuration</span>
-
   </li>
 </ul>
-
+<p><a id="refheading2192322014630537"></a></p>
+<h3 id="1121-the-projects-maven-configuration">11.2.1. <span style="color: #4f81bd">The project’s Maven configuration</span></h3>
 <p><a id="refheading1622671200878134"></a>The project’s Maven dependencies are configured in the [pom.xml] file:</p>
 <p><a id="refheading569851429907001"></a></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
@@ -1594,13 +1676,10 @@
   <li>lines 38–39: results of the [findByLastName] method;
   </li>
   <li>lines 41 and following: logs from the Spring context closure.
-<a id="refheading5939178138399"></a>
-
-### 11.2.5. <span style="color: #4f81bd">Manual configuration of the Spring Data project</span>
-
   </li>
 </ul>
-
+<p><a id="refheading5939178138399"></a></p>
+<h3 id="1125-manual-configuration-of-the-spring-data-project">11.2.5. <span style="color: #4f81bd">Manual configuration of the Spring Data project</span></h3>
 <p><a id="refheading1622751200878134"></a>We duplicate the previous project into the [gs-accessing-data-jpa-02] project:</p>
 <p><a id="refheading569931429907001"></a></p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000F80000015BACE9B961.png" style="display:inline-block; margin:4px;width:4.59cm;height:6.422cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F80000015BACE9B961.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
@@ -2294,13 +2373,10 @@
   <li>lines 69–72: a logging library;
   </li>
   <li>lines 81–86: the Maven plugins required for the project;
-<a id="refheading2192502014630537"></a>
-
-### 11.3.5. <span style="color: #4f81bd">Entities of the [JPA] layer</span>
-
   </li>
 </ul>
-
+<p><a id="refheading2192502014630537"></a></p>
+<h3 id="1135-entities-of-the-jpa-layer">11.3.5. <span style="color: #4f81bd">Entities of the [JPA] layer</span></h3>
 <p>[<strong>DAO</strong>] layer[<strong>Console</strong>] layer[<strong>JPA</strong>] layer[<strong>JDBC</strong>] driver[<strong>Spring Data</strong>] layerSpring 4DBMS</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000DB000000CFBC5B5629.png" style="display:inline-block; margin:4px;width:4.06cm;height:3.838cm;" class="odt-zoomable" data-zoom-src="images/10000000000000DB000000CFBC5B5629.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
@@ -2397,13 +2473,10 @@
   <li><span style="color: #000000">lines 35–38: The [hashCode] method does indeed return the same value for two identical [AbstractEntity] objects that therefore have the same primary key [id];</span>
   </li>
   <li><span style="color: #000000">lines 55-63: the [toString] method returns the JSON string of the [this] object. If this object refers to a child class, this method will return the JSON string of the child class. This eliminates the need to create a [toString] method in the child classes;</span>
-<a id="refheading1961161114084373"></a>
-
-#### 11.3.5.2. <span style="color: #4f81bd">The JPA entity [Product]</span>
-
   </li>
 </ul>
-
+<p><a id="refheading1961161114084373"></a></p>
+<h4 id="11352-the-jpa-entity-product">11.3.5.2. <span style="color: #4f81bd">The JPA entity [Product]</span></h4>
 <p>The [Product] class is a JPA entity associated with a row in the [PRODUCTS] table:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000024F000000AC2E1845DE.png" style="display:inline-block; margin:4px;width:11.299cm;height:3.288cm;" class="odt-zoomable" data-zoom-src="images/100000000000024F000000AC2E1845DE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
@@ -2472,13 +2545,10 @@
   <li>line 31: the [<span style="color: #646464">@ManyToOne</span>] annotation indicates that the column referenced by the annotation on line 32 [<span style="color: #646464">@JoinColumn</span><span style="color: #000000">(name = </span><span style="color: #2a00ff">&quot;CATEGORIE_ID&quot;</span><span style="color: #000000">)</span>] is a foreign key from the [PRODUCTS] table of the [Product] entity to the [CATEGORIES] table associated with the entity on line 33. This annotation must be applied to a JPA entity. Therefore, the class in line 33 must be a JPA entity;
   </li>
   <li>Line 31: The annotation [<span style="color: #000000">fetch = FetchType.</span><i><b><span style="color: #0000c0">LAZY</span></b></i>] specifies that when a product is retrieved from the [PRODUCTS] table, its category (line 33) is not retrieved immediately (lazy loading). It is then obtained during the first call to the [getCategory] method. This attribute <b>is not mandatory</b>. The JPA implementation used is allowed to ignore it. It is because the [<span style="color: #0000c0">category</span>] property may or may not be present that we introduced the JSON filter on line 14. Existing JPA implementations (Hibernate, Eclipselink, OpenJPA) do not handle this annotation in the same way. Hibernate enhances the initial [getCategory] method (which simply returns the <i>category</i> field) by making a call to the DBMS to retrieve the category. For this to work, the DBMS connection initially used to retrieve the product must still be open; otherwise, an exception occurs.
-<a id="refheading1961181114084373"></a>
-
-#### 11.3.5.3. <span style="color: #4f81bd">The JPA entity [Category]</span>
-
   </li>
 </ul>
-
+<p><a id="refheading1961181114084373"></a></p>
+<h4 id="11353-the-jpa-entity-category">11.3.5.3. <span style="color: #4f81bd">The JPA entity [Category]</span></h4>
 <p>The [Category] class is a JPA entity associated with a row in the [CATEGORIES] table:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000219000000692D8D8733.png" style="display:inline-block; margin:4px;width:9.94cm;height:1.944cm;" class="odt-zoomable" data-zoom-src="images/1000000000000219000000692D8D8733.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
@@ -2545,13 +2615,10 @@
   <li>Line 26: The [Set] type is an interface. The [HashSet] type is a class that implements this interface. It implements a collection of elements called <i>a set</i>. A set cannot contain two identical objects. Here, the objects are of type [Product]. Thus, within the set, we cannot have two identical objects. Since the [equals] method of the parent class [AbstractEntity] has been overridden to state that two products are identical if they have the same primary key, the [products] field cannot contain two products with the same primary key;
   </li>
   <li>lines 38–43: the [addProduct] method allows a product to be added to the category;
-<a id="refheading2192522014630537"></a>
-
-### 11.3.6. <span style="color: #4f81bd">The [Spring Data] layer</span>
-
   </li>
 </ul>
-
+<p><a id="refheading2192522014630537"></a></p>
+<h3 id="1136-the-spring-data-layer">11.3.6. <span style="color: #4f81bd">The [Spring Data] layer</span></h3>
 <p>[<strong>DAO</strong>] Layer[<strong>Console</strong>] Layer[<strong>JPA</strong>] Layer[<strong>JDBC</strong>] Driver[<strong>Spring Data</strong>] LayerSpring 4DBMS</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000010000000139D8D8F9D3.png" style="display:inline-block; margin:4px;width:4.74cm;height:5.794cm;" class="odt-zoomable" data-zoom-src="images/100000000000010000000139D8D8F9D3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
@@ -3422,13 +3489,10 @@
   <li>Lines 27–36: Adding the category [cat1] with two products of the same name. We can see that the table is the same before (lines 28–29) and after the addition (lines 35–36), thereby showing that all insertions in the transaction were indeed rolled back;
   </li>
   <li>lines 31–34: the exception that occurred during the insertion of the second product and caused the entire transaction to fail;
-<a id="refheading251892391218965"></a>
-
-### 11.3.10. <span style="color: #4f81bd">The JUnit unit test</span>
-
   </li>
 </ul>
-
+<p><a id="refheading251892391218965"></a></p>
+<h3 id="11310-the-junit-unit-test">11.3.10. <span style="color: #4f81bd">The JUnit unit test</span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000049300000118B0C0B6D1.png" style="display:inline-block; margin:4px;width:15.492cm;height:3.704cm;" class="odt-zoomable" data-zoom-src="images/100000000000049300000118B0C0B6D1.png" /></td></tr></table>
 
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000C40000008E249C2D8E.png" style="display:inline-block; margin:4px;width:3.63cm;height:2.63cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C40000008E249C2D8E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>

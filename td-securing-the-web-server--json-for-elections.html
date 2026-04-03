@@ -795,6 +795,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#171-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.1. Support
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#172-the-database" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -900,6 +911,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#1752-spring-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.5.2. Spring Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1753-the-console-boot-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.5.3. The console boot application
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -929,10 +962,65 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#1762-spring-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.6.2. Spring Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#1763-the-swing-application-views" class="md-nav__link">
     <span class="md-ellipsis">
       
         17.6.3. The Swing Application Views
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1764-the-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.6.4. The session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1765-the-boot-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.6.5. The boot class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1766-the-electionsmainform-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.6.6. The [ElectionsMainForm] class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1767-the-abstractelectionsconnectform-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.6.7. The [AbstractElectionsConnectForm] view
       
     </span>
   </a>
@@ -1128,13 +1216,10 @@
   <li>writing the client without the [ui] layer but with a JUnit test for the [business] layer;
   </li>
   <li>writing the client with the [UI] layer;
-<a id="refheading1217241037674463"></a>
-
-## 17.1. <span style="color: #4f81bd">Support</span>
-
   </li>
 </ul>
-
+<p><a id="refheading1217241037674463"></a></p>
+<h2 id="171-support">17.1. <span style="color: #4f81bd">Support</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000139000000C90A649EAC.png" style="display:inline-block; margin:4px;width:5.791cm;height:3.718cm;" class="odt-zoomable" data-zoom-src="images/1000000000000139000000C90A649EAC.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000DE0000006B5C473BFD.png" style="display:inline-block; margin:4px;width:4.11cm;height:1.981cm;" class="odt-zoomable" data-zoom-src="images/10000000000000DE0000006B5C473BFD.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The projects for this chapter can be found in the [support / chap-17] folder. The SQL script is used to generate the database required for testing.</p>
@@ -1732,13 +1817,10 @@
   <li>lines 4–8: the Maven ID of the new project;
   </li>
   <li>lines 22–26: the dependency on the [elections-metier-dao-security-webjson] project that we just built in Section<a href="#refheading110174391218965"><u><span style="color: #0563c1"> 17.4</span></u></a>, which provides the [DAO] and [business] layers;
-<a id="refheading111102391218965"></a>
-
-### 17.5.2. <span style="color: #4f81bd">Spring Configuration</span>
-
   </li>
 </ul>
-
+<p><a id="refheading111102391218965"></a></p>
+<h3 id="1752-spring-configuration">17.5.2. <span style="color: #4f81bd">Spring Configuration</span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000F6000000E555E1FEA0.png" style="display:inline-block; margin:4px;width:4.56cm;height:4.246cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F6000000E555E1FEA0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The [UiConfig] class is as follows:</p>
@@ -1771,13 +1853,10 @@
   <li>line 9: we declare the packages where the Spring beans are located;
   </li>
   <li>lines 12–18: the [admin] bean is the [admin, admin] user that will be used by the console application. Recall that this is the only user authorized to query the secure web/JSON server;
-<a id="refheading251918391218965"></a>
-
-### 17.5.3. <span style="color: #4f81bd">The console boot application</span>
-
   </li>
 </ul>
-
+<p><a id="refheading251918391218965"></a></p>
+<h3 id="1753-the-console-boot-application">17.5.3. <span style="color: #4f81bd">The console boot application</span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000105000000A3E63A28B1.png" style="display:inline-block; margin:4px;width:4.83cm;height:3.016cm;" class="odt-zoomable" data-zoom-src="images/1000000000000105000000A3E63A28B1.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The [ElectionsConsole] class evolves as follows:</p>
@@ -1941,13 +2020,10 @@
   <li>lines 4–8: the Maven ID of the new project;
   </li>
   <li>lines 22–26: a dependency on the console project we just examined in Section<a href="#refheading110868391218965"><u><span style="color: #0563c1"> 17.5</span></u></a>;
-<a id="refheading251922391218965"></a>
-
-### 17.6.2. <span style="color: #4f81bd">Spring Configuration</span>
-
   </li>
 </ul>
-
+<p><a id="refheading251922391218965"></a></p>
+<h3 id="1762-spring-configuration">17.6.2. <span style="color: #4f81bd">Spring Configuration</span></h3>
 <p>This project uses the Spring configuration of the console project it imports (see Section<a href="#refheading111102391218965"><u><span style="color: #0563c1"> 17.5.2</span></u></a>).</p>
 <p><a id="refheading251924391218965"></a></p>
 <h3 id="1763-the-swing-application-views">17.6.3. <span style="color: #4f81bd">The Swing Application Views</span></h3>
@@ -1970,15 +2046,12 @@
       <li>[AbstractElectionsMainForm], which implements the view;
       </li>
       <li>[ElectionsMainForm], which handles the view&#x27;s events;
-<a id="refheading251926391218965"></a>
-
-### 17.6.4. <span style="color: #4f81bd">The session</span>
-
       </li>
     </ul>
   </li>
 </ul>
-
+<p><a id="refheading251926391218965"></a></p>
+<h3 id="1764-the-session">17.6.4. <span style="color: #4f81bd">The session</span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000123000000B58BE6BCD8.png" style="display:inline-block; margin:4px;width:5.39cm;height:3.353cm;" class="odt-zoomable" data-zoom-src="images/1000000000000123000000B58BE6BCD8.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>When a Swing application has multiple views, a mechanism is needed to allow one view to pass information to another view. We use a concept from web development: the session, which allows views associated with a specific user to share information. This concept will be implemented here using a Spring singleton that will be injected into the two classes that handle events for both views:</p>
@@ -2003,13 +2076,10 @@
   <li>line 6: the [UiSession] class is a Spring component;
   </li>
   <li>line 10: it serves only one purpose: to store the user who logs in with view [1]. View [2], which needs to know this user, will retrieve it from there;
-<a id="refheading251928391218965"></a>
-
-### 17.6.5. <span style="color: #4f81bd">The boot class</span>
-
   </li>
 </ul>
-
+<p><a id="refheading251928391218965"></a></p>
+<h3 id="1765-the-boot-class">17.6.5. <span style="color: #4f81bd">The boot class</span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001170000006EEE4D1884.png" style="display:inline-block; margin:4px;width:5.159cm;height:2.034cm;" class="odt-zoomable" data-zoom-src="images/10000000000001170000006EEE4D1884.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The boot class for the graphical application is as follows:</p>
@@ -2036,13 +2106,10 @@
   <li>lines 10–13: the [<span style="color: #000000">BootElectionsSwing</span>] class will display the login view [<span style="color: #2a00ff">ElectionsConnectForm</span>];
   </li>
   <li>lines 6–8: the [run] method of this class will be executed;
-<a id="refheading251930391218965"></a>
-
-### 17.6.6. <span style="color: #4f81bd">The [ElectionsMainForm] class</span>
-
   </li>
 </ul>
-
+<p><a id="refheading251930391218965"></a></p>
+<h3 id="1766-the-electionsmainform-class">17.6.6. <span style="color: #4f81bd">The [ElectionsMainForm] class</span></h3>
 <p>The [ElectionsMainForm] class is the one that was previously called [ElectionsSwing]. It handles events for the [AbstractElectionsMainForm] view. Its code evolves as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">elections.security.client.swing;</span></span>
@@ -2173,13 +2240,10 @@
   <li>lines 112–119: the view will be activated as before using its [run] method;
   </li>
   <li>line 115: the user is retrieved from the session. This user was placed there by the code in the login view [ElectionsConnectForm]. The code is then modified so that the first parameter of calls to the [business] layer is this user (lines 63, 69-70, for example);
-<a id="refheading251932391218965"></a>
-
-### 17.6.7. <span style="color: #4f81bd">The [AbstractElectionsConnectForm] view</span>
-
   </li>
 </ul>
-
+<p><a id="refheading251932391218965"></a></p>
+<h3 id="1767-the-abstractelectionsconnectform-view">17.6.7. <span style="color: #4f81bd">The [AbstractElectionsConnectForm] view</span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000123000000B510C58FFE.png" style="display:inline-block; margin:4px;width:5.39cm;height:3.353cm;" class="odt-zoomable" data-zoom-src="images/1000000000000123000000B510C58FFE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>Use NetBeans to build the following form:</p>

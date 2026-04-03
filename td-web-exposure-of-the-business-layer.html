@@ -748,6 +748,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#1422-spring-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2.2. Spring Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1423-implementation-of-the-business-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2.3. Implementation of the [business] layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#1424-testing-the-business-layer" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -801,6 +823,17 @@
     <span class="md-ellipsis">
       
         14.6. The web service launch class
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#147-the-response-from-the-web-service-urls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.7. The response from the web service URLs
       
     </span>
   </a>
@@ -1154,13 +1187,10 @@
   <li>lines 18–22: the dependency on the [DAO] layer built in paragraph<a href="#refheading2192602014630537"><u><span style="color: #0563c1"> 12</span></u></a>;
   </li>
   <li>lines 23–34: the dependencies required for testing;
-<a id="refheading251902391218965"></a>
-
-### 14.2.2. <span style="color: #4f81bd">Spring Configuration</span>
-
   </li>
 </ul>
-
+<p><a id="refheading251902391218965"></a></p>
+<h3 id="1422-spring-configuration">14.2.2. <span style="color: #4f81bd">Spring Configuration</span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000011700000083837432B9.png" style="display:inline-block; margin:4px;width:5.181cm;height:2.432cm;" class="odt-zoomable" data-zoom-src="images/100000000000011700000083837432B9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The [business] layer project is a Spring project configured by the following [MetierConfig] file:</p>
@@ -1184,13 +1214,10 @@
   <li>Line 8: We import the configuration file from the [DAO] layer. We then have access to all the beans defined by this file;
   </li>
   <li>Line 9: Other Spring beans are to be found in the [<span style="color: #2a00ff">elections.metier.service</span>] folder;
-<a id="refheading251904391218965"></a>
-
-### 14.2.3. <span style="color: #4f81bd">Implementation of the [business] layer</span>
-
   </li>
 </ul>
-
+<p><a id="refheading251904391218965"></a></p>
+<h3 id="1423-implementation-of-the-business-layer">14.2.3. <span style="color: #4f81bd">Implementation of the [business] layer</span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000010C0000008FFD111688.png" style="display:inline-block; margin:4px;width:4.96cm;height:2.648cm;" class="odt-zoomable" data-zoom-src="images/100000000000010C0000008FFD111688.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The implementation of the [business] layer is the one defined in Section<a href="#refheading318251812363491"><u><span style="color: #0563c1"> 8.5</span></u></a>.</p>
@@ -1373,13 +1400,10 @@
 
 <ul>
   <li>Line 10: The static method [<span style="color: #000000">SpringApplication.</span><i><span style="color: #000000">run</span></i>] will use the configuration file [WebConfig]. Because of the [@EnableAutoConfiguration] annotation, Spring Boot will start the Tomcat server and deploy the web service on it;
-<a id="refheading18038265679331"></a>
-
-## 14.7. <span style="color: #4f81bd">The response from the web service URLs</span>
-
   </li>
 </ul>
-
+<p><a id="refheading18038265679331"></a></p>
+<h2 id="147-the-response-from-the-web-service-urls">14.7. <span style="color: #4f81bd">The response from the web service URLs</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000146000000A451BFCA3B.png" style="display:inline-block; margin:4px;width:6.04cm;height:3.039cm;" class="odt-zoomable" data-zoom-src="images/1000000000000146000000A451BFCA3B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>All URLs of the web service / JSON send the same type of response:</p>

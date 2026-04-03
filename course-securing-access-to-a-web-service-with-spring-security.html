@@ -918,6 +918,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#1643-the-maven-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.4.3. The Maven configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#1644-the-new-jpa-entities" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -933,6 +944,17 @@
     <span class="md-ellipsis">
       
         16.4.5. The [repositories]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1646-user-and-role-management-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.4.6. User and Role Management Classes
       
     </span>
   </a>
@@ -1027,6 +1049,17 @@
     <span class="md-ellipsis">
       
         16.5.2. The [IDao] interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1653-the-dao-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.5.3. The [Dao] class
       
     </span>
   </a>
@@ -1889,15 +1922,12 @@
       <li><span style="color: #000000">[spring.security.config]: contains the project configuration, including that for secure access to the web service;</span>
       </li>
       <li><span style="color: #000000">[spring.security.boot]: contains the launch class for the secure web service;</span>
-<a id="refheading9341894989336"></a>
-
-### 16.4.3. <span style="color: #4f81bd">The Maven configuration</span>
-
       </li>
     </ul>
   </li>
 </ul>
-
+<p><a id="refheading9341894989336"></a></p>
+<h3 id="1643-the-maven-configuration">16.4.3. <span style="color: #4f81bd">The Maven configuration</span></h3>
 <p><span style="color: #000000">The new project is a Maven project configured by the following [pom.xml] file:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
 <span class="odt-code-line"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project </span><span style="color:#000000">xmlns=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot; </span><span style="color:#7f007f">xmlns:</span><span style="color:#000000">xsi=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span>
@@ -2209,13 +2239,10 @@
 
 <ul>
   <li><span style="color: #000000">Line 5: The [UserRoleRepository] interface simply extends the [CrudRepository] interface without adding any new methods;</span>
-<a id="refheading9347894989336"></a>
-
-### 16.4.6. <span style="color: #4f81bd">User and Role Management Classes</span>
-
   </li>
 </ul>
-
+<p><a id="refheading9347894989336"></a></p>
+<h3 id="1646-user-and-role-management-classes">16.4.6. <span style="color: #4f81bd">User and Role Management Classes</span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000644000001940A76A60B.png" style="display:inline-block; margin:4px;width:17.999cm;height:4.533cm;" class="odt-zoomable" data-zoom-src="images/1000000000000644000001940A76A60B.png" /></td></tr></table>
 
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000F8000000B04E5DAD91.png" style="display:inline-block; margin:4px;width:4.59cm;height:3.256cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F8000000B04E5DAD91.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
@@ -3206,13 +3233,10 @@
 
 <ul>
   <li><span style="color: #000000">Line 12: We have added the [authenticate(User user)] method to authenticate a user. It throws an exception if the user does not have permission to access the [/authenticate] URL of the web service;</span>
-<a id="refheading9363894989336"></a>
-
-### 16.5.3. <span style="color: #4f81bd">The [Dao] class</span>
-
   </li>
 </ul>
-
+<p><a id="refheading9363894989336"></a></p>
+<h3 id="1653-the-dao-class">16.5.3. <span style="color: #4f81bd">The [Dao] class</span></h3>
 <p><span style="color: #000000">All methods in the [Dao] class receive an additional parameter [User user] that they pass to the generic method [getResponse] of the [AbstractDao] class. Here are two examples:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line">// authentication</span>

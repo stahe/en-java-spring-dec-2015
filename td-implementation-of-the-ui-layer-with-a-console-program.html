@@ -601,6 +601,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#93-spring-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. Spring Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#94-the-ui-layer-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4. The [UI] layer interface
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#95-the-applications-entry-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5. The application&#x27;s entry point
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#96-the-implementation-class-electionsconsole" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1070,13 +1103,10 @@
 
 <ul>
   <li>lines 22–26: we import the [business] layer archive and, by extension, the [DAO] layer archive;
-<a id="refheading17455869506693"></a>
-
-## 9.3. <span style="color: #4f81bd">Spring Configuration</span>
-
   </li>
 </ul>
-
+<p><a id="refheading17455869506693"></a></p>
+<h2 id="93-spring-configuration">9.3. <span style="color: #4f81bd">Spring Configuration</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000011E000000AC14E8B420.png" style="display:inline-block; margin:4px;width:5.3cm;height:3.187cm;" class="odt-zoomable" data-zoom-src="images/100000000000011E000000AC14E8B420.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The [UiConfig] class configures the Spring application:</p>
@@ -1098,13 +1128,10 @@
   <li>Line 8: We import the beans defined in the [business] layer. This layer already imported the beans defined in the [DAO] layer. We therefore have access here to the beans from all three layers;
   </li>
   <li>line 9: the [elections.ui.service] package contains other beans;
-<a id="refheading318391812363491"></a>
-
-## 9.4. <span style="color: #4f81bd">The [UI] layer interface</span>
-
   </li>
 </ul>
-
+<p><a id="refheading318391812363491"></a></p>
+<h2 id="94-the-ui-layer-interface">9.4. <span style="color: #4f81bd">The [UI] layer interface</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000110000000BB2C62B0D2.png" style="display:inline-block; margin:4px;width:5.039cm;height:3.464cm;" class="odt-zoomable" data-zoom-src="images/1000000000000110000000BB2C62B0D2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>To understand what the Java interface of the [UI] layer might look like, we need to know who will use this interface. It is not the user from the diagram above, but the program that will launch the application as a whole.</p>
@@ -1124,13 +1151,10 @@
 
 <ul>
   <li>Line 7: The interface has only one method: <b>run</b>. By calling this method, we instruct the [ui] layer to begin interacting with the user.
-<a id="refheading318411812363491"></a>
-
-## 9.5. <span style="color: #4f81bd">The application&#x27;s entry point</span>
-
   </li>
 </ul>
-
+<p><a id="refheading318411812363491"></a></p>
+<h2 id="95-the-applications-entry-point">9.5. <span style="color: #4f81bd">The application&#x27;s entry point</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000116000000AE6E041AA8.png" style="display:inline-block; margin:4px;width:5.151cm;height:3.224cm;" class="odt-zoomable" data-zoom-src="images/1000000000000116000000AE6E041AA8.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The application&#x27;s startup class is a Java class with a static [main] method. This method must create instances of the [ui, business, demo] layers and instruct the [ui] layer to begin interacting with the user. This class could be the following [<span style="color: #000000">AbstractBootElections</span>] class:</p>

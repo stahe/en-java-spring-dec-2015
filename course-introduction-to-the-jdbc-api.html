@@ -554,10 +554,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#633-step-3-executing-sql-select-statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.3. Step 3 - Executing SQL [SELECT] Statements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#634-step-3-issuing-sql-statements-insert-update-delete" class="md-nav__link">
     <span class="md-ellipsis">
       
         6.3.4. Step 3 - Issuing SQL statements [INSERT, UPDATE, DELETE]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#635-step-4-closing-the-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.5. Step 4 - Closing the connection
       
     </span>
   </a>
@@ -608,6 +630,17 @@
     <span class="md-ellipsis">
       
         6.4.3. The Eclipse Project
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#644-the-product-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.4. The Product Class
       
     </span>
   </a>
@@ -730,8 +763,30 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#652-the-main-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5.2. The main class
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6. Conclusion
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1290,13 +1345,10 @@
     </ul>
   </li>
   <li>lines 24–30: the connection must be closed in the [finally] clause so that it is closed regardless of whether an exception occurs or not.
-<a id="refheading251884391218965"></a>
-
-### 6.3.3. <span style="color: #4f81bd">Step 3 - Executing SQL [SELECT] Statements</span>
-
   </li>
 </ul>
-
+<p><a id="refheading251884391218965"></a></p>
+<h3 id="633-step-3-executing-sql-select-statements">6.3.3. <span style="color: #4f81bd">Step 3 - Executing SQL [SELECT] Statements</span></h3>
 <p><a id="refheading593118201560381"></a>Once a connection is established, SQL commands can be executed. The way read commands [SELECT] are handled differs from that used for update operations [UPDATE, INSERT, DELETE]. We’ll start with [SELECT] SQL commands:</p>
 <p><u><strong>The code</strong></u></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
@@ -1485,13 +1537,10 @@
   <li>line 15: the [executeUpdate] method is used, not [executeQuery], which is reserved for SELECT statements. The method returns the number of rows affected by the operation. May be 0.
   </li>
   <li>line 17: the transaction is committed;
-<a id="refheading251888391218965"></a>
-
-### 6.3.5. <span style="color: #4f81bd">Step 4 - Closing the connection</span>
-
   </li>
 </ul>
-
+<p><a id="refheading251888391218965"></a></p>
+<h3 id="635-step-4-closing-the-connection">6.3.5. <span style="color: #4f81bd">Step 4 - Closing the connection</span></h3>
 <p><a id="refheading593518201560381"></a>A connection must be closed as quickly as possible in a multi-user environment because a DBMS accepts a limited number of open connections. In the previous examples, it was closed in the [finally] clause of the SQL operations so that it would be closed regardless of whether an exception occurred or not.</p>
 <p><a id="refheading59371820156038"></a></p>
 <h2 id="64-a-sample-project">6.4. <span style="color: #4f81bd">A sample project</span></h2>
@@ -1558,13 +1607,10 @@
   <li>lines 8–12: the JDBC driver for the MySQL5 DBMS;
   </li>
   <li>lines 13–17: a library capable of handling JSON (JavaScript Object Notation) (see Section<a href="#refheading18056265679331"><u><span style="color: #0563c1"> 22.6</span></u></a>). We will use it to display the products from the database in JSON format;
-<a id="refheading59431820156038"></a>
-
-### 6.4.4. <span style="color: #4f81bd">The Product Class</span>
-
   </li>
 </ul>
-
+<p><a id="refheading59431820156038"></a></p>
+<h3 id="644-the-product-class">6.4.4. <span style="color: #4f81bd">The Product Class</span></h3>
 <p>The [Product] class is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.jdbc;</span></span>
@@ -2176,13 +2222,10 @@
   <li>lines 26–29: the information that allows the data source to connect to the database;
   </li>
   <li>line 31: creates a pool of 1 connection. We don’t need more than that here. There are never multiple simultaneous connections;
-<a id="refheading59651820156038"></a>
-
-### 6.5.2. <span style="color: #4f81bd">The main class</span>
-
   </li>
 </ul>
-
+<p><a id="refheading59651820156038"></a></p>
+<h3 id="652-the-main-class">6.5.2. <span style="color: #4f81bd">The main class</span></h3>
 <p>The main class [IntroJdbc02] is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
 <span class="odt-code-line"><span style="font-weight:bold;color:#7f0055">package </span><span style="color:#000000">istia.st.jdbc;</span></span>
@@ -2246,13 +2289,10 @@
   <li>line 36: obtaining an open connection;
   </li>
   <li>the rest of the code is identical to that of the [IntroJdbc01] class;
-<a id="refheading440394216381043"></a>
-
-## 6.6. <span style="color: #4f81bd">Conclusion</span>
-
   </li>
 </ul>
-
+<p><a id="refheading440394216381043"></a></p>
+<h2 id="66-conclusion">6.6. <span style="color: #4f81bd">Conclusion</span></h2>
 <p>Further information on database management can be found in the document [<a href="http://tahe.developpez.com/tutoriels-cours/spring/spring-data-jpa/serge-tahe-spring-data-jpa-jdbc-mvc-rest-security-cors/"><u><span style="color: #0563c1">Working with a Relational Database Using the Spring Ecosystem</span></u></a>].</p>
 
 

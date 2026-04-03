@@ -536,10 +536,115 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#72-the-dbelections-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. The [ dbelections] database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#73-the-eclipse-project" class="md-nav__link">
     <span class="md-ellipsis">
       
         7.3. The Eclipse Project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#74-maven-project-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Maven Project Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#75-entities-in-the-dao-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5. Entities in the [DAO] layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.5. Entities in the [DAO] layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#751-the-electionsexception-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5.1. The [ElectionsException] class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#752-the-abstractentity-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5.2. The [AbstractEntity] class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#753-the-electionsconfig-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5.3. The [ElectionsConfig] class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#754-the-voterlist-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5.4. The [VoterList] class
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#76-spring-configuration-of-the-dao-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6. Spring configuration of the [DAO] layer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#77-log-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7. Log configuration
       
     </span>
   </a>
@@ -1047,14 +1152,11 @@
   <li>the Eclipse projects for this chapter [2];
   </li>
   <li>the SQL script for creating the MySQL database [dbelections] [3];
-<a id="refheading318011812363491"></a>
-<a id="dbelections"></a>
-
-## 7.2. <span style="color: #4f81bd">The [ dbelections] database</span>
-
   </li>
 </ul>
-
+<p><a id="refheading318011812363491"></a>
+<a id="dbelections"></a></p>
+<h2 id="72-the-dbelections-database">7.2. <span style="color: #4f81bd">The [ dbelections] database</span></h2>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
 <p><strong>Task</strong>: Create the MySQL database [dblelections] by following the procedure described in section<a href="#refheading59391820156038"><u><span style="color: #0563c1"> 6.4.2</span></u></a>.</p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
@@ -1198,13 +1300,10 @@
   <li>the [elections.dao.junit] package contains a JUnit test class for the project;
   </li>
   <li>the [elections.dao.console] package contains an executable test class;
-<a id="refheading22679565848973"></a>
-
-## 7.4. <span style="color: #4f81bd">Maven Project Configuration</span>
-
   </li>
 </ul>
-
+<p><a id="refheading22679565848973"></a></p>
+<h2 id="74-maven-project-configuration">7.4. <span style="color: #4f81bd">Maven Project Configuration</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000142000000E016C40EC7.png" style="display:inline-block; margin:4px;width:5.96cm;height:4.145cm;" class="odt-zoomable" data-zoom-src="images/1000000000000142000000E016C40EC7.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The [pom.xml] file that configures the Maven project is as follows:</p>
@@ -1307,15 +1406,12 @@
       <li>line 15: specifies that the source files are encoded in UTF-8;
       </li>
       <li>line 16: specifies that the compiler version must be 1.8;
-<a id="refheading22681565848973"></a>
-
-## 7.5. <span style="color: #4f81bd">Entities in the [DAO] layer</span>
-
       </li>
     </ul>
   </li>
 </ul>
-
+<p><a id="refheading22681565848973"></a></p>
+<h2 id="75-entities-in-the-dao-layer">7.5. <span style="color: #4f81bd">Entities in the [DAO] layer</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000128000000CBA7F86E43.png" style="display:inline-block; margin:4px;width:5.48cm;height:3.759cm;" class="odt-zoomable" data-zoom-src="images/1000000000000128000000CBA7F86E43.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <ul>
@@ -1326,13 +1422,10 @@
   <li>[AbstactEntity] is the parent class of the two preceding classes. It encapsulates the [id, version] fields common to both classes;
   </li>
   <li>[ElectionsException] is an exception class;
-<a id="refheading22683565848973"></a>
-
-### 7.5.1. <span style="color: #4f81bd">The [ElectionsException] class</span>
-
   </li>
 </ul>
-
+<p><a id="refheading22683565848973"></a></p>
+<h3 id="751-the-electionsexception-class">7.5.1. <span style="color: #4f81bd">The [ElectionsException] class</span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000128000000CB4ED74EBE.png" style="display:inline-block; margin:4px;width:5.48cm;height:3.759cm;" class="odt-zoomable" data-zoom-src="images/1000000000000128000000CB4ED74EBE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The [ElectionsException] class was described in Section<a href="#refheading1626141501930048"><u><span style="color: #0563c1"> 4.3</span></u></a>. Here is its code again:</p>
@@ -1428,13 +1521,10 @@
   <li>the class has 5 constructors (lines 20, 24, 32, 40, 50);
   </li>
   <li>lines 59–76: the [getErrorsForException] method retrieves the error messages from the exception stack;
-<a id="refheading22685565848973"></a>
-
-### 7.5.2. <span style="color: #4f81bd">The [AbstractEntity] class</span>
-
   </li>
 </ul>
-
+<p><a id="refheading22685565848973"></a></p>
+<h3 id="752-the-abstractentity-class">7.5.2. <span style="color: #4f81bd">The [AbstractEntity] class</span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000128000000CBC48C394C.png" style="display:inline-block; margin:4px;width:5.48cm;height:3.759cm;" class="odt-zoomable" data-zoom-src="images/1000000000000128000000CBC48C394C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The [AbstractEntity] class is as follows:</p>
@@ -1485,13 +1575,10 @@
   <li>lines 26–33: JSON signature of the object;
   </li>
   <li>line 28: the JSON string of [this] is returned. If, at runtime, [this] represents an object derived from [AbstractEntity], the JSON string of the derived object is obtained. Derived classes will thus not need to define a [toString] method. The one from the parent class is sufficient;
-<a id="refheading22687565848973"></a>
-
-### 7.5.3. <span style="color: #4f81bd">The [ElectionsConfig] class</span>
-
   </li>
 </ul>
-
+<p><a id="refheading22687565848973"></a></p>
+<h3 id="753-the-electionsconfig-class">7.5.3. <span style="color: #4f81bd">The [ElectionsConfig] class</span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000128000000CBD98166F6.png" style="display:inline-block; margin:4px;width:5.48cm;height:3.759cm;" class="odt-zoomable" data-zoom-src="images/1000000000000128000000CBD98166F6.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The [ElectionsConfig] class is as follows:</p>
@@ -1527,13 +1614,10 @@
   <li>line 4: the class extends the [AbstractEntity] class;
   </li>
   <li>lines 8-9: store the information from the [SAP, SEUILELECTORAL] columns of the [CONF] table;
-<a id="refheading22689565848973"></a>
-
-### 7.5.4. <span style="color: #4f81bd">The [VoterList] class</span>
-
   </li>
 </ul>
-
+<p><a id="refheading22689565848973"></a></p>
+<h3 id="754-the-voterlist-class">7.5.4. <span style="color: #4f81bd">The [VoterList] class</span></h3>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000128000000CBABF9AE30.png" style="display:inline-block; margin:4px;width:5.48cm;height:3.759cm;" class="odt-zoomable" data-zoom-src="images/1000000000000128000000CBABF9AE30.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
 
 <p>The [VoterList] class is as follows:</p>
@@ -1635,13 +1719,10 @@
   <li>line 3: the class extends the [AbstractEntity] class;
   </li>
   <li>lines 6–9: the class stores the columns [NAME, VOTES, SEATS, ELIMINATED] from the [LISTS] table;
-<a id="refheading22691565848973"></a>
-
-## 7.6. <span style="color: #4f81bd">Spring configuration of the [DAO] layer</span>
-
   </li>
 </ul>
-
+<p><a id="refheading22691565848973"></a></p>
+<h2 id="76-spring-configuration-of-the-dao-layer">7.6. <span style="color: #4f81bd">Spring configuration of the [DAO] layer</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005170000010DBE71959B.png" style="display:inline-block; margin:4px;width:17.238cm;height:3.56cm;" class="odt-zoomable" data-zoom-src="images/10000000000005170000010DBE71959B.png" /></td></tr></table>
 
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000013B000000C19F3287BB.png" style="display:inline-block; margin:4px;width:5.83cm;height:3.572cm;" class="odt-zoomable" data-zoom-src="images/100000000000013B000000C19F3287BB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
@@ -1709,15 +1790,12 @@
       <li>when method M is called for the first time, its results are returned and also stored in the cache named by the annotation;
       </li>
       <li>when method M is called subsequently with the same parameters as the first time, it is not executed, and Spring simply returns the cached values;
-<a id="refheading106239108242770"></a>
-
-## 7.7. <span style="color: #4f81bd">Log configuration</span>
-
       </li>
     </ul>
   </li>
 </ul>
-
+<p><a id="refheading106239108242770"></a></p>
+<h2 id="77-log-configuration">7.7. <span style="color: #4f81bd">Log configuration</span></h2>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001AD000001B9F417F917.png" style="display:inline-block; margin:4px;width:5.676cm;height:5.835cm;" class="odt-zoomable" data-zoom-src="images/10000000000001AD000001B9F417F917.png" /></td></tr></table>
 
 <p>The logging libraries are defined by the following dependency in [pom.xml]:</p>
