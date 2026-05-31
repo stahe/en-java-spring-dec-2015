@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://stahe.github.io/en-java-spring-dec-2015/asynchronous-programming-with-rxjava.html">
       
       
-        <link rel="prev" href="td-cross-origin-resource-sharing-cors.html">
+        <link rel="prev" href="td-elections-with-cross-domain-requests.html">
       
       
         <link rel="next" href="conclusion.html">
@@ -29,7 +29,7 @@
     
     
       
-        <title>20. Asynchronous Programming with RxJava - Introduction to the Java Language and the Spring Ecosystem</title>
+        <title>20. Asynchronous programming with RxJava - Introduction to the Java Language and the Spring Ecosystem</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              20. Asynchronous Programming with RxJava
+              20. Asynchronous programming with RxJava
             
           </span>
         </div>
@@ -330,14 +332,14 @@
   
   
     <li class="md-nav__item">
-      <a href="assignment-the-problem.html" class="md-nav__link">
+      <a href="td-the-problem.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. [Assignment]: The Problem
+    2. [TD]: The Problem
   
 
     
@@ -391,7 +393,7 @@
   <span class="md-ellipsis">
     
   
-    4. [TD]: Layered architectures
+    4. [TD]: Layered Architectures
   
 
     
@@ -411,14 +413,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-introduction-to-the-spring-framework.html" class="md-nav__link">
+      <a href="cours-introduction-to-the-spring-framework.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    5. [Course]: Introduction to the Spring Framework
+    5. [Cours]: Introduction to the Spring Framework
   
 
     
@@ -438,14 +440,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-introduction-to-the-jdbc-api.html" class="md-nav__link">
+      <a href="cours-introduction-to-api-jdbc.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. [Course]: Introduction to the JDBC API
+    6. [Cours]: Introduction to API JDBC
   
 
     
@@ -465,14 +467,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-implementation-of-the-dao-layer-of-the-td-using-the-jdbc-api.html" class="md-nav__link">
+      <a href="td-implementation-of-the-dao-layer-of-td-with-api-and-jdbc.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    7. [TD]: Implementation of the [DAO] layer of the TD using the JDBC API
+    7. [TD]: Implementation of the [DAO] layer of TD with API and JDBC
   
 
     
@@ -492,14 +494,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-the-business-layer.html" class="md-nav__link">
+      <a href="td-the-metier-layer.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8. [TD]: The [business] layer
+    8. [TD]: The [metier] layer
   
 
     
@@ -519,14 +521,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-implementation-of-the-ui-layer-with-a-console-program.html" class="md-nav__link">
+      <a href="td-implementation-of-the-ui-layer-using-a-console-program.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    9. [TD]: Implementation of the [ui] layer with a console program
+    9. [TD]: Implementation of the [ui] layer using a console program
   
 
     
@@ -546,14 +548,14 @@
   
   
     <li class="md-nav__item">
-      <a href="assignment-implementation-of-the-ui-layer-using-a-swing-interface--.html" class="md-nav__link">
+      <a href="td-implementation-of-the-ui-layer-with-a-swing-interface--.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    10. [Assignment]: Implementation of the [ui] layer using a Swing interface- 
+    10. [TD]: Implementation of the [ui] layer with a Swing interface- 
   
 
     
@@ -573,14 +575,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-managing-relational-databases-with-spring-data.html" class="md-nav__link">
+      <a href="cours-managing-relational-databases-with-spring-data.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    11. [Course]: Managing Relational Databases with Spring Data
+    11. [Cours]: Managing Relational Databases with Spring Data
   
 
     
@@ -600,14 +602,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-implementation-of-the-dao-layer-of-the-td-using-spring-data.html" class="md-nav__link">
+      <a href="td-implementation-of-the-dao-layer-of-td-with-spring-data.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    12. [TD]: Implementation of the [DAO] layer of the TD using [Spring Data]
+    12. [TD]: Implementation of the [DAO] layer of TD with [Spring Data]
   
 
     
@@ -627,14 +629,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-exposing-a-database-on-the-web-with-spring-mvc.html" class="md-nav__link">
+      <a href="cours-exposing-a-database-on-the-web-with-spring-mvc.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    13. [Course]: Exposing a Database on the Web with Spring MVC
+    13. [Cours]: Exposing a database on the web with Spring MVC
   
 
     
@@ -654,14 +656,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-web-exposure-of-the-business-layer.html" class="md-nav__link">
+      <a href="td-web-exposure-of-the-metier-layer.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    14. [TD]: Web exposure of the [business] layer
+    14. [TD]: Web exposure of the [metier] layer
   
 
     
@@ -688,7 +690,7 @@
   <span class="md-ellipsis">
     
   
-    15. [TD]: Creating a client for the web service
+    15. [TD]: creating a client for the web service
   
 
     
@@ -708,14 +710,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-securing-access-to-a-web-service-with-spring-security.html" class="md-nav__link">
+      <a href="cours-securing-access-to-a-web-service-with-spring-security.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    16. [Course]: Securing access to a web service with Spring Security
+    16. [Cours]: Securing access to a web service with Spring Security
   
 
     
@@ -742,7 +744,7 @@
   <span class="md-ellipsis">
     
   
-    17. [TD]: Securing the web server / JSON for elections
+    17. [TD]: securing the web server / jSON for elections
   
 
     
@@ -762,14 +764,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-cross-origin-resource-sharing.html" class="md-nav__link">
+      <a href="cours-cross-domain-access-management.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    18. [Course]: Cross-Origin Resource Sharing
+    18. [Cours]: Cross-domain access management
   
 
     
@@ -789,14 +791,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-cross-origin-resource-sharing-cors.html" class="md-nav__link">
+      <a href="td-elections-with-cross-domain-requests.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    19. [TD] Cross-Origin Resource Sharing (CORS)
+    19. [TD] Elections with cross-domain requests
   
 
     
@@ -832,7 +834,7 @@
   <span class="md-ellipsis">
     
   
-    20. Asynchronous Programming with RxJava
+    20. Asynchronous programming with RxJava
   
 
     
@@ -850,7 +852,7 @@
   <span class="md-ellipsis">
     
   
-    20. Asynchronous Programming with RxJava
+    20. Asynchronous programming with RxJava
   
 
     
@@ -910,10 +912,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2013-asynchronous-implementation-of-the-business-layer" class="md-nav__link">
+  <a href="#2013-asynchronous-implementation-of-the-metier-layer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        20.1.3. Asynchronous implementation of the [business] layer
+        20.1.3. Asynchronous implementation of the [métier] layer
       
     </span>
   </a>
@@ -921,15 +923,15 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2014-junit-tests-for-the-business-layer" class="md-nav__link">
+  <a href="#2014-the-junit-tests-of-the-metier-layer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        20.1.4. JUnit tests for the [business] layer
+        20.1.4. The JUnit tests of the [métier] layer
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="20.1.4. JUnit tests for the [business] layer">
+    <nav class="md-nav" aria-label="20.1.4. The JUnit tests of the [métier] layer">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1033,10 +1035,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#20331-initializing-the-graphical-user-interface" class="md-nav__link">
+  <a href="#20331-initialization-of-the-graphical-user-interface" class="md-nav__link">
     <span class="md-ellipsis">
       
-        20.3.3.1. Initializing the graphical user interface
+        20.3.3.1. Initialization of the graphical user interface
       
     </span>
   </a>
@@ -1154,55 +1156,55 @@
 
 
 
-<p><a id="refheading129870735939761"></a></p>
-<h1 id="20-asynchronous-programming-with-rxjava">20. <span style="color: #365f91">Asynchronous Programming with RxJava</span></h1>
-<p><strong>Recommended reading</strong>: [<a href="http://tahe.developpez.com/tutoriels-cours/rxjava-rxswing-rxandroid/documents/rxjava.pdf"><u><span style="color: #0563c1">Introduction to RxJava. Application to Swing and Android environments</span></u></a>.]</p>
-<p>In this chapter, we revisit Chapter<a href="#refheading251527391218965"><u><span style="color: #0563c1"> 17.6,</span></u></a> where we built a client/server application with the following architecture:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004C7000002EECD229798.png" width="612" height="375" style="display:inline-block; margin:4px;width:16.18cm;height:9.922cm;" class="odt-zoomable" data-zoom-src="images/10000000000004C7000002EECD229798.png" /></td></tr></table>
+<p><span id="refheading129870735939761" name="refheading129870735939761" class="odt-bookmark-anchor"></span></p>
+<h1 id="20-asynchronous-programming-with-rxjava">20. <span style="color: #365f91">Asynchronous programming with RxJava</span></h1>
+<p><strong>Document to read</strong>: [Introduction à RxJava. Application aux environnements Swing et Android.]</p>
+<p>In this chapter, we revisit Chapter<a href="td-securing-the-web-server--json-for-elections.html#refheading251527391218965"><u><span style="color: #0563c1"> 17.6,</span></u></a> where we built a client/server application with the following architecture:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004C7000002EECD229798.png" width="612" height="375" style="display:inline-block; margin:4px;width:16.18cm;height:9.922cm;" class="odt-zoomable" data-zoom-src="images/10000000000004C7000002EECD229798.png" /></td></tr></table>
 
-<p>Certain user actions on the Swing interface in [1] trigger actions all the way to the database in [3] via an HTTP network [2]. Because of this, the response to the user’s action may take more or less time to arrive. It would be helpful to include a loading indicator on the user interface with an option to cancel the initiated operation if it takes too long. In Chapter<a href="#refheading251527391218965"><u><span style="color: #0563c1"> 17.6</span></u></a>, every user action requiring data exchange with the server is synchronous. The event handler executed by the code does not complete until the response is received. During this time, the graphical interface is frozen: it does not respond to new user actions. These are simply queued to be processed once the currently running event handler has finished. Thus, if a cancel button were displayed, the user could click it, but nothing would happen until the current operation was finished. The cancel button would then serve no purpose.</p>
-<p>For the click on the cancel button to take effect, the current operation must be completed. To achieve this, it must launch the potentially long-running operation asynchronously: </p>
+<p>Certain user actions on the Swing interface in [1] trigger actions all the way down to the database in [3] via a network HTTP [2]. Because of this, the response to the user’s action may take a varying amount of time. It would be helpful to include a loading indicator on the user interface with an option to cancel the initiated operation if it takes too long. In Chapter<a href="td-securing-the-web-server--json-for-elections.html#refheading251527391218965"><u><span style="color: #0563c1"> 17.6</span></u></a>, every user action requiring an exchange of information with the server is synchronous. The event handler executed by the code is not completed until the response is received. During this time, the graphical interface is frozen: it does not respond to new user actions. These actions are simply queued to be processed once the currently running event handler has finished. Thus, if a cancel button were displayed, the user could click it, but nothing would happen until the current operation was complete. The cancel button would then serve no purpose.</p>
+<p>For clicking the cancel button to have an effect, the current operation must be finished. To achieve this, it must launch the potentially long-running operation asynchronously: </p>
 <ul>
-  <li>the event handler initiates the long-running operation but does not wait for its result and returns control to the UI thread that handles the graphical interface events. The long-running operation is launched on a thread different from the UI thread, which prevents the latter from being blocked;
+  <li>The event handler initiates the long-running operation but does not wait for its result and returns control to the UI thread, which handles GUI events. The long-running operation is launched on a thread different from that of UI, which means the latter is not blocked;
   </li>
-  <li>If the user clicks the cancel button before the long-running operation completes, the idle UI thread can handle this event. The long-running operation can then be abandoned by ignoring its result;
+  <li>if the user clicks the cancel button before the long-running operation finishes, the idle UI thread can handle this event. The long-running operation can then be abandoned by ignoring its result;
   </li>
-  <li>If the long-running operation has not been canceled, the arrival of the response will trigger an event in the UI thread. If the UI thread is idle, it will then execute the code associated with this event, which will process the response;
+  <li>if the long-running operation has not been canceled, the arrival of the response will trigger an event in the UI thread. If this thread is idle, it will then execute the code associated with this event, which will process the response;
   </li>
 </ul>
 
-<p>The user interface will function as before. If the server’s response times are fast, the user will not notice a difference. If they are noticeable, the user will see a cancel button appear and will have the option to interrupt the current operation.</p>
-<p>The [<a href="http://reactivex.io/"><u><span style="color: #0563c1">Rx</span></u></a>] library enables asynchronous programming. Its major advantage lies in the fact that it has been ported to numerous environments (Java, .NET, JS, etc.) and that proficiency in one environment can be easily transferred to another. Here, we will refer to Chapter 2 of the document [<a href="http://tahe.developpez.com/tutoriels-cours/rxjava-rxswing-rxandroid/documents/rxjava.pdf"><u><span style="color: #000080">Introduction to RxJava. Application to Swing and Android Environments</span></u></a>]. The reader is encouraged to read it. In the following sections, we will use code from the examples in this chapter.</p>
-<p>We will evolve the application’s architecture as follows:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003BD000001460AF459F1.png" width="479" height="163" style="display:inline-block; margin:4px;width:12.661cm;height:4.313cm;" class="odt-zoomable" data-zoom-src="images/10000000000003BD000001460AF459F1.png" /></td></tr></table>
+<p>The user interface will function as before. If the server response times are fast, the user will not notice any difference. If they are noticeable, the user will see a cancel button appear and will have the option to interrupt the current operation.</p>
+<p>The [Rx] library enables asynchronous programming. Its main advantage lies in the fact that it has been ported to numerous environments (Java, .NET, JS, ...) and that expertise gained in one environment can be easily transferred to another. We will refer here to Chapter 2 of document [Introduction à RxJava. Application aux environnements Swing et Android]. The reader is encouraged to read it. In the following, we will use code from the examples in that chapter.</p>
+<p>We will evolve the application architecture as follows:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003BD000001460AF459F1.png" width="479" height="163" style="display:inline-block; margin:4px;width:12.661cm;height:4.313cm;" class="odt-zoomable" data-zoom-src="images/10000000000003BD000001460AF459F1.png" /></td></tr></table>
 
 <ul>
-  <li>In [1], we insert an [RxJava] layer between the [Swing] layer and the [business logic] layer. The methods in the latter will now be called asynchronously;
+  <li>in [1], we insert a [RxJava] layer between the [swing] layer and the [métier] layer. The methods of this layer will now be called asynchronously;
   </li>
 </ul>
 
 <p>We will proceed in several steps:</p>
 <ul>
-  <li><b>Step 1</b>: The [business logic, DAO] layer currently presents a synchronous interface to the [UI] layer. We will transform it into an asynchronous [RxJava, business logic, DAO] layer;
+  <li><b>Step 1</b>: The [metier, DAO] layer currently has a synchronous interface with the [ui] layer. We will convert it into an asynchronous layer, [RxJava, metier, DAO];
   </li>
-  <li><b>Step 2</b>: We will convert the synchronous console application into an application that remains synchronous but uses the asynchronous interface [RxJava, business, DAO];
+  <li><b>Step 2</b>: We will port the synchronous console application to a still-synchronous application but one that uses the asynchronous interface [RxJava, metier, DAO];
   </li>
-  <li><b>Step 3</b>: We will convert the synchronous Swing application into an asynchronous Swing application;
+  <li><b>Step 3</b>: We will port the synchronous Swing application to an asynchronous Swing application;
   </li>
 </ul>
 
-<p><a id="refheading129872735939761"></a></p>
+<p><span id="refheading129872735939761" name="refheading129872735939761" class="odt-bookmark-anchor"></span></p>
 <h2 id="201-step-1">20.1. <span style="color: #4f81bd">Step 1</span></h2>
-<p>We are converting the current synchronous layer [business logic, DAO] into an asynchronous layer [RxJava, business logic, DAO].</p>
-<p><a id="refheading129874735939761"></a></p>
+<p>We are converting the current synchronous layer [metier, DAO] into an asynchronous layer [RxJava, metier, DAO].</p>
+<p><span id="refheading129874735939761" name="refheading129874735939761" class="odt-bookmark-anchor"></span></p>
 <h3 id="2011-creation">20.1.1. <span style="color: #4f81bd">Creation</span></h3>
-<p>We start with the Maven project from Chapter<a href="#refheading110174391218965"><u><span style="color: #0563c1"> 17.4</span></u></a>, which we open in <strong>NetBeans</strong>:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000F0000000C583EDA9B3.png" width="168" height="138" style="display:inline-block; margin:4px;width:4.45cm;height:3.653cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F0000000C583EDA9B3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001310000010375A45E24.png" width="214" height="181" style="display:inline-block; margin:4px;width:5.65cm;height:4.798cm;" class="odt-zoomable" data-zoom-src="images/10000000000001310000010375A45E24.png" /></td></tr></table>
+<p>We start with the Maven project from Chapter<a href="td-securing-the-web-server--json-for-elections.html#refheading110174391218965"><u><span style="color: #0563c1"> 17.4</span></u></a>, which we open with <strong>Netbeans</strong>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000F0000000C583EDA9B3.png" width="168" height="138" style="display:inline-block; margin:4px;width:4.45cm;height:3.653cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F0000000C583EDA9B3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001310000010375A45E24.png" width="214" height="181" style="display:inline-block; margin:4px;width:5.65cm;height:4.798cm;" class="odt-zoomable" data-zoom-src="images/10000000000001310000010375A45E24.png" /></td></tr></table>
 
-<p>We duplicate this project [1] (copy/paste) into a new project [elections-rxjava-business-dao-security-webjson] [2].</p>
-<p><a id="refheading129876735939761"></a></p>
+<p>We duplicate this project [1] (copy/paste) into a new project [elections-rxjava-metier-dao-security-webjson] [2].</p>
+<p><span id="refheading129876735939761" name="refheading129876735939761" class="odt-bookmark-anchor"></span></p>
 <h3 id="2012-maven-configuration">20.1.2. <span style="color: #4f81bd">Maven Configuration</span></h3>
-<p>We update the [pom.xml] file of the new project to add the dependency on the [RxJava] library:</p>
+<p>We update the [pom.xml] file in the new project to add the dependency on the [RxJava] library:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project</span> <span style="color:#7f007f">xmlns</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot;</span> <span style="color:#7f007f">xmlns:xsi</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">         <span style="color:#7f007f">xsi:schemaLocation</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span><span style="color:#008080">&gt;</span></span></span>
@@ -1290,17 +1292,17 @@
 </code></pre></div>
 
 <ul>
-  <li>lines 65–70: we added the dependency on the RxJava library;
+  <li>lines 65-70: we added the dependency on the RxJava library;
   </li>
 </ul>
-<p><a id="refheading129878735939761"></a></p>
-<h3 id="2013-asynchronous-implementation-of-the-business-layer">20.1.3. <span style="color: #4f81bd">Asynchronous implementation of the [business] layer</span></h3>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003CD00000135B33CC21A.png" width="487" height="155" style="display:inline-block; margin:4px;width:12.873cm;height:4.089cm;" class="odt-zoomable" data-zoom-src="images/10000000000003CD00000135B33CC21A.png" /></td></tr></table>
+<p><span id="refheading129878735939761" name="refheading129878735939761" class="odt-bookmark-anchor"></span></p>
+<h3 id="2013-asynchronous-implementation-of-the-metier-layer">20.1.3. <span style="color: #4f81bd">Asynchronous implementation of the [métier] layer</span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003CD00000135B33CC21A.png" width="487" height="155" style="display:inline-block; margin:4px;width:12.873cm;height:4.089cm;" class="odt-zoomable" data-zoom-src="images/10000000000003CD00000135B33CC21A.png" /></td></tr></table>
 
-<p>To implement the [RxJava, business] layer, we add an asynchronous interface [IRxElectionsMetier] [1] and its implementation [RxElectionsMetier] [2] to the project:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001240000011A86638049.png" width="204" height="197" style="display:inline-block; margin:4px;width:5.41cm;height:5.225cm;" class="odt-zoomable" data-zoom-src="images/10000000000001240000011A86638049.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>To implement the [RxJava, métier] layer, we add an asynchronous interface [IRxElectionsMetier] [1] and its implementation [RxElectionsMetier] [2] to the project:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001240000011A86638049.png" width="204" height="197" style="display:inline-block; margin:4px;width:5.41cm;height:5.225cm;" class="odt-zoomable" data-zoom-src="images/10000000000001240000011A86638049.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [IRxElectionsMetier] interface is the asynchronous interface for the [RxJava, business] layer. Its code is as follows:</p>
+<p>The [IRxElectionsMetier] interface is the asynchronous interface for the [RxJava, métier] layer. Its code is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> elections.security.client.metier;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1331,18 +1333,18 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>The [IRxElectionsMetier] interface inherits the methods from the [IElectionsMetier] interface, but where a method M in the [IElectionsMetier] interface returned a result of type <strong>T</strong>, the method M in the [IRxElectionsMetier] interface returns a result of type <strong>Observable</strong>&lt;<strong>T</strong>&gt;. The [Observable] type is provided by the RxJava library. An Observable&lt;T&gt; type provides the [subscribe] method, which retrieves the type T asynchronously. Three events are associated with this method:</p>
+<p>The [IRxElectionsMetier] interface includes the methods of the [IElectionsMetier] interface, but whereas a method M of the [IElectionsMetier] interface returned a result of type <strong>T</strong>, the method M of the [IRxElectionsMetier] interface returns a result of type <strong>Observable</strong>&lt;<strong>T</strong>&gt;. The type [Observable] is provided by the RxJava library. An Observable&lt;T&gt; type provides the [subscribe] method, which retrieves the type T asynchronously. Three events are associated with this method:</p>
 <ul>
   <li><b>onSuccess</b>(T result), which notifies that a result of type T is available. The asynchronous operation may return multiple results;
   </li>
   <li><b>onError</b>(Throwable th), which notifies that the asynchronous operation encountered an error;
   </li>
-  <li><b>onCompleted</b>(), which notifies that the asynchronous operation has completed;
+  <li><b>onCompleted</b>(), which notifies that the asynchronous operation is complete;
   </li>
 </ul>
 
-<p>Until the [Observable.subscribe] method is called, the asynchronous operation associated with the observable is not initiated. The code that calls a method M of the [IRxElectionsMetier] interface does not obtain the expected result T, but an Observable&lt;T&gt; type that will later allow it to obtain the result T by calling the [Observable.subscribe] method.</p>
-<p>The [RxElectionsMetier] implementation of the [IRxElectionsMetier] interface is as follows:</p>
+<p>As long as the [Observable.subscribe] method is not called, the asynchronous operation associated with the observable is not initiated. The code that calls a method M of the [IRxElectionsMetier] interface does not obtain the expected result T, but rather an Observable&lt;T&gt; type that will later allow it to obtain the result T by calling the [Observable.subscribe] method.</p>
+<p>The implementation [RxElectionsMetier] of the interface [IRxElectionsMetier] is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> elections.security.client.metier;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1403,19 +1405,19 @@
 <ul>
   <li>lines 12-13: Spring injection of the <b>synchronous</b> business layer;
   </li>
-  <li>lines 20-34: we will comment on the [getVoterLists] method, which instead of returning a [VoterList[]] type returns an [Observable&lt;VoterList[]&gt;] type;
+  <li>lines 20-34: we will comment out the method [getListesElectorales], which instead of returning a type [ListeElectorale[]] returns a type [Observable&lt;ListeElectorale[]&gt;];
   </li>
-  <li>lines 22-32: the static method [Observable.create] allows you to create an Observable from a [<b>Subscriber</b>] type. The [Subscriber] type represents a subscriber to the streams of results produced by the observed process (the Observable). It provides three methods:
+  <li>lines 22–32: the static method [Observable.create] allows creating an Observable from a type [Subscriber]. The type [Subscriber] represents a subscriber to the streams of results produced by the observed process (the Observable). It provides three methods:
     <ul>
-      <li>[Subscriber.<b>onNext</b>] (line 25) to receive a result from the observed process;
+      <li>[Subscriber.onNext] (line 25) to receive a result from the observed process;
       </li>
-      <li>[Subscriber.<b>onError</b>] (line 30) to receive an exception from the observed process. After an exception, the [Observable] type no longer emits results;
+      <li>[Subscriber.onError] (line 30) to receive an exception from the observed process. After an exception, the type [Observable] no longer emits results;
       </li>
-      <li>[Subscriber.<b>onCompleted</b>] (line 27) to receive the end-of-emission signal from the observed process. Here, the observed process emits only one element. Note that this signal is not emitted if an exception occurs. This is the default behavior of Observables: the emission of an exception also signals the end of emissions. Subscribers are aware of this;
+      <li>[Subscriber.onCompleted] (line 27) to receive the end-of-emission signal from the observed process. Here, the observed process emits only one element. Note that this signal is not emitted if an exception occurs. This is the default behavior of Observables: the emission of an exception also signals the end of emissions. Subscribers are aware of this;
       </li>
     </ul>
   </li>
-  <li>lines 22–34: the [Observable.create] method takes an [Observable.OnSubscribe] type as a parameter. This type is a <b>functional interface</b>. This concept was introduced with Java 8 and refers to an interface with a single method. Here, the single method of the [Observable.OnSubscribe] interface is as follows:
+  <li>lines 22–34: the method [Observable.create] takes a type [Observable.OnSubscribe] as a parameter. This type is a <b>functional interface</b>. This concept was introduced with Java 8 and refers to an interface with a single method. Here, the single method of the [Observable.OnSubscribe] interface is as follows:
   </li>
 </ul>
 
@@ -1426,22 +1428,22 @@
 </code></pre></div>
 <p>This is what is done in lines 22–34:</p>
 <ul>
-  <li>[subscriber] is the parameter of the [Observable.OnSubscribe.<b>call</b>] method;
+  <li>[subscriber] is the parameter of the method [Observable.OnSubscribe.call];
   </li>
-  <li>lines 23–32: the code we want to provide to the [call] method;
+  <li>lines 23–32: the code we want to assign to the method [call];
   </li>
 </ul>
 
 <ul>
-  <li>line 25: we request the voter lists synchronously from the [business] layer injected on line 13. We will therefore have to wait for the result. When it is received, it is passed to the subscriber’s [onNext] method;
+  <li>line 25: the voter lists are requested synchronously from the [métier] layer injected on line 13. There will therefore be a wait for the result. When it is received, it is passed to the [onNext] method of the subscriber;
   </li>
   <li>line 28: in case of an error, the exception is passed to the subscriber’s [onError] method;
   </li>
-  <li>line 31: We wait for a single result. Once it is obtained (either the voter lists or an exception), we notify the subscriber that the observed process has finished emitting results;
+  <li>line 31: we wait for a result. Once it has been obtained (the voter rolls or an exception), the subscriber is notified that the observed process has finished producing results;
   </li>
 </ul>
 
-<p>It is important to remember that the [RxElectionsMetier] method returns a type Observable&lt;VoterList[]&gt; and not the type VoterList[] itself. The calling code must call the method Observable&lt;VoterList[]&gt;.<strong>subscribe</strong> for the code in lines 23–33 to be executed and return the voter lists via line 25.</p>
+<p>Note that the method [RxElectionsMetier] returns a type Observable&lt;ListeElectorale[]&gt; and not the type ListeElectorale[] itself. The calling code must call the method Observable&lt;ListeElectorale[]&gt;.<strong>subscribe</strong> for the code in lines 23–33 to be executed and return the electoral rolls via line 25.</p>
 <p>The code for the other methods is similar:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> elections.security.client.metier;</span></span></span>
@@ -1555,13 +1557,13 @@
   <li>lines 20 and 81: the subscriber&#x27;s [onNext] method is not called because the subscriber does not expect any results;
   </li>
 </ul>
-<p><a id="refheading129880735939761"></a></p>
-<h3 id="2014-junit-tests-for-the-business-layer">20.1.4. <span style="color: #4f81bd">JUnit tests for the [business] layer</span></h3>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000012000000113B05A3BCF.png" width="201" height="192" style="display:inline-block; margin:4px;width:5.33cm;height:5.089cm;" class="odt-zoomable" data-zoom-src="images/100000000000012000000113B05A3BCF.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p><span id="refheading129880735939761" name="refheading129880735939761" class="odt-bookmark-anchor"></span></p>
+<h3 id="2014-the-junit-tests-of-the-metier-layer">20.1.4. <span style="color: #4f81bd"><strong>The JUnit tests of the [métier] layer</strong></span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000012000000113B05A3BCF.png" width="201" height="192" style="display:inline-block; margin:4px;width:5.33cm;height:5.089cm;" class="odt-zoomable" data-zoom-src="images/100000000000012000000113B05A3BCF.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p><a id="refheading127476149879088"></a></p>
+<p><span id="refheading127476149879088" name="refheading127476149879088" class="odt-bookmark-anchor"></span></p>
 <h4 id="20141-test01">20.1.4.1. <span style="color: #4f81bd">Test01</span></h4>
-<p>We revisit the unit test [Test01] discussed in Section<a href="#refheading251914391218965"><u><span style="color: #0563c1"> 17.4.4</span></u></a>. It was designed to make synchronous calls to the [IElectionsMetier] interface. We modify it so that it makes synchronous calls to the new [IRxElectionsMetier] interface. It is indeed possible to make synchronous calls to an asynchronous RxJava interface. The code becomes as follows:</p>
+<p>We return to the unit test [Test01] discussed in Section<a href="td-securing-the-web-server--json-for-elections.html#refheading251914391218965"><u><span style="color: #0563c1"> 17.4.4</span></u></a>. It was designed to make synchronous calls to the [IElectionsMetier] interface. We modify it so that it makes synchronous calls to the new interface [IRxElectionsMetier]. It is indeed possible to make synchronous calls to an asynchronous interface RxJava. The code becomes as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> elections.security.client.metier.junit;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1778,7 +1780,7 @@
 <ul>
   <li>line 48: the static method [BlockingObservable.from(Observable).first]:
     <ul>
-      <li>subscribes to the observable passed as a parameter to [from];
+      <li>subscribes to the observable parameter of [from];
       </li>
       <li>triggers the execution of the code associated with the observable;
       </li>
@@ -1788,20 +1790,20 @@
   </li>
 </ul>
 
-<p>We use the [firstOrDefault(null)] method here because the observable [metier.authenticate] does not return a result when executed. The result of the [firstOrDefault(null)] method will therefore be <em>null</em>, a value that is not used here;</p>
-<p>We repeat this pattern throughout the rest of the code whenever we want to call the [business] layer.</p>
+<p>We use the [firstOrDefault(null)] method here because the [metier.authenticate] observable does not return a result when executed. The result of the [firstOrDefault(null)] method will therefore be <em>null</em>, a value that is not used here;</p>
+<p>We repeat this pattern throughout the rest of the code whenever we want to call the [métier] layer.</p>
 <p>The unit test [Test01] must pass:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001D2000000F6CBC27211.png" width="322" height="170" style="display:inline-block; margin:4px;width:8.513cm;height:4.494cm;" class="odt-zoomable" data-zoom-src="images/10000000000001D2000000F6CBC27211.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001D2000000F6CBC27211.png" width="322" height="170" style="display:inline-block; margin:4px;width:8.513cm;height:4.494cm;" class="odt-zoomable" data-zoom-src="images/10000000000001D2000000F6CBC27211.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
-<p><strong>Task</strong>: Verify that the [Test01] test passes.</p>
+<p><strong>Work to be done</strong>: verify that the [Test01] test passes.</p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
 
-<p><a id="refheading128124149879088"></a></p>
+<p><span id="refheading128124149879088" name="refheading128124149879088" class="odt-bookmark-anchor"></span></p>
 <h4 id="20142-test02">20.1.4.2. <span style="color: #4f81bd">Test02</span></h4>
-<p>We modify the [Test01] test to now test the asynchronous interface [IRxElectionsMetier] by making asynchronous calls to its methods.</p>
+<p>We modify the [Test01] test so that it now tests the asynchronous interface [IRxElectionsMetier] by making asynchronous calls to its methods.</p>
 <p>Let’s examine an initial test:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
 <span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// thread synchronization semaphore</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> CountDownLatch latch;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1832,11 +1834,11 @@
 </code></pre></div>
 
 <ul>
-  <li>Line 2: A semaphore is a tool used to synchronize threads with each other. Threads are execution flows running in parallel. To execute task T1, thread [Thread1] may need task T2, executed by thread [Thread2], to be completed. It then waits for thread [Thread2] to send it a signal indicating that task T2 is complete. There are various ways to manage this synchronization between two threads. The method used here is as follows:
+  <li>Line 2: A semaphore is a tool used to synchronize threads with each other. Threads are execution flows running in parallel. To execute task T1, thread [Thread1] may need task T2, executed by thread [Thread2], to be completed. It then waits for thread [Thread2] to send it a signal indicating that task T2 is complete. There are various ways to manage this synchronization between two threads. The method used here is as follows;
     <ul>
-      <li>line 10: thread [Thread1] creates a semaphore with the value 1;
+      <li>line 10: the thread [Thread1] creates a semaphore with the value 1;
       </li>
-      <li>line 12: thread [Thread1] creates and launches a thread [Thread2]. This is achieved using the syntax:
+      <li>line 12: the [Thread1] thread creates and launches a [Thread2] thread. This is achieved using the syntax:
       </li>
     </ul>
   </li>
@@ -1850,7 +1852,7 @@
 <ul>
   <li>(continued)
     <ul>
-      <li>lines 12-13: the operation 
+      <li>lines 12–13: the operation 
       </li>
     </ul>
   </li>
@@ -1860,7 +1862,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content">electionsMetier.authenticate(user).<span style="color:#ff0000">subscribeOn</span>(Schedulers.io()).subscribe(...)</span></span>
 </code></pre></div>
 
-<p>executes the synchronous operation encapsulated in the observable [authenticate(user)]. But because this synchronous operation is launched on a thread other than [Thread1], the latter does not wait for the response from the [subscribe] method and moves on to the next statement;</p>
+<p>executes the synchronous operation encapsulated in the observable [authenticate(user)]. But because this synchronous operation is launched on a different thread than the [Thread1] thread, the latter does not wait for the response from the [subscribe] method and moves on to the next instruction;</p>
 <ul>
   <li>(continued)
     <ul>
@@ -1868,11 +1870,11 @@
       </li>
     </ul>
   </li>
-  <li>lines 13–21: the [subscribe] method takes three lambda functions as parameters:
+  <li>lines 13–21: the method [subscribe] takes three lambda functions as parameters:
     <ul>
-      <li>the first [<b>(result)-&gt;{...}</b>] is called every time the observable [authenticate(user)] emits a result [result]. Here we have an observable [authenticate(user)] that does something but emits no result. The lambda [<b>(result)-&gt;{}</b>] will therefore never be called. That is why its code is empty here [<b>{}</b>];
+      <li>the first, [(result)-&gt;{...}], is called every time the observable [authenticate(user)] emits a result [result]. Here we have an observable [authenticate(user)] that does something but emits no result. The lambda [(result)-&gt;{}] will therefore never be called. That is why its code is empty here: [{}];
       </li>
-      <li>the second [<b>(th)-&gt;{...}</b>] takes a [Throwable] type as a parameter. It is called when the observable’s execution encounters an exception. Here, we handle the [Throwable th] parameter as follows:
+      <li>the second one, [(th)-&gt;{...}], receives a [Throwable] type as a parameter. It is called when the observable’s execution encounters an exception. Here, we handle the [Throwable th] parameter as follows:
         <ul>
           <li>line 16: we store it in a field of the test class of type [ElectionsException] because the executed observable only throws this type of exception;
           </li>
@@ -1880,9 +1882,9 @@
           </li>
         </ul>
       </li>
-      <li>the third [<b>()-&gt;{...}</b>] is called when the observable has no more elements to emit. We handle this event as follows:
+      <li>The third [()-&gt;{...}] is called when the observable has no more items to emit. We handle this event as follows:
         <ul>
-          <li>line 20: we set the semaphore to 0 to indicate that thread [Thread2] has finished its work;
+          <li>line 20: we set the semaphore to 0 to indicate that the thread [Thread2] has finished its work;
           </li>
         </ul>
       </li>
@@ -1892,12 +1894,12 @@
 
 <p>Note that the third lambda is not called if an exception occurs. This is why we had to set the semaphore to 0 in line 17 as well;</p>
 <ul>
-  <li>line 25: when we reach this line, the observable has finished its work. We can then perform the same checks as in test [Test01];
+  <li>line 25: when we reach this line, the observable has finished its work. We can then perform the same checks as in the [Test01] test;
   </li>
 </ul>
 
 <p>Let’s examine another test:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
 <span class="odt-code-line"><span class="odt-code-line-content">// -----------------------------------</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> ElectionsException calculSieges1Exception;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> ListeElectorale[] listesCalculSieges1;</span></span></span>
@@ -1950,11 +1952,11 @@
 </code></pre></div>
 
 <ul>
-  <li>lines 20–30: asynchronous execution of the observable [electionsMetier.calculateSeats(admin, lists)];
+  <li>lines 20–30: asynchronous execution of the observable [electionsMetier.calculerSieges(admin, listes)];
   </li>
-  <li>lines 21–23: the execution of the observable returns a [VoterList[]] type, which is stored in a field of the test class, line 3;
+  <li>lines 21-23: the execution of the observable returns a type [ListeElectorale[]] which is stored in a field of the test class, line 3;
   </li>
-  <li>lines 34–48: these checks are those from the [Test01] test, to which we have added the check on line 34 that ensures no exception occurred;
+  <li>lines 34–48: these checks are those from the [Test01] test, to which the check on line 34 has been added to ensure that no exception occurred;
   </li>
 </ul>
 
@@ -1963,18 +1965,18 @@
 <p><strong>Assignment</strong>: Run the [Test02] test and verify that it passes.</p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
 
-<p><a id="refheading128128149879088"></a></p>
+<p><span id="refheading128128149879088" name="refheading128128149879088" class="odt-bookmark-anchor"></span></p>
 <h4 id="20143-test03">20.1.4.3. <span style="color: #4f81bd">Test03</span></h4>
-<p>Test [Test03] does the same thing as test [Test01]: it tests the [IRxElectionsMetier] interface using synchronous calls to that interface. It is a copy of test [Test02] with two differences:</p>
+<p>The [Test03] test does the same thing as the [Test01] test: it tests the [IRxElectionsMetier] interface using synchronous calls to that interface. This is a copy of the [Test02] test with two differences:</p>
 <ul>
-  <li>the observables are no longer executed in a thread different from the one running the tests. When thread [Thread1] executes the [subscribe] method of an observable, it initiates an HTTP operation to the server also on thread [Thread1]. The entire [subscribe] method then becomes synchronous;
+  <li>the observables are no longer executed in a thread different from the one running the tests. When the [Thread1] thread executes an observable’s [subscribe] method, it initiates a HTTP operation to the server, also on the [Thread1] thread. The entire [subscribe] method then becomes synchronous;
   </li>
   <li>since there is now only one thread, thread synchronization becomes unnecessary and the semaphore disappears;
   </li>
 </ul>
 
-<p>Here are two examples of tests:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<p>Here are two test examples:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// -----------------------------------</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> ElectionsException checkUserUserException;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1996,11 +1998,11 @@
 </code></pre></div>
 
 <ul>
-  <li>line 7: by default, the method [<span style="color: #ff0000">electionsMetier.authenticate(user)</span>.subscribe] runs in the calling code&#x27;s thread. This is therefore a synchronous operation;
+  <li>line 7: by default, the [electionsMetier.authenticate(user).subscribe] method runs in the calling code&#x27;s thread. This is therefore a synchronous operation;
   </li>
 </ul>
 
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// -----------------------------------</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> ElectionsException calculSieges1Exception;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> ListeElectorale[] listesCalculSieges1;</span></span></span>
@@ -2047,38 +2049,38 @@
 </code></pre></div>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
-<p><strong>Task</strong>: Run the test [Test03] and verify that it passes.</p>
+<p><strong>Task</strong>: Run the [Test03] test and verify that it passes.</p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
 
-<p><a id="refheading129882735939761"></a></p>
-<h2 id="202-step-2">20.2. <span style="color: #4f81bd">Step 2</span></h2>
-<p>We will now port the synchronous console application from Chapter<a href="#refheading110868391218965"><u><span style="color: #0563c1"> 17.5</span></u></a> into an application that remains synchronous but uses the asynchronous interface [RxJava, business logic, DAO];</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003F2000001322CEEF8B8.png" width="505" height="153" style="display:inline-block; margin:4px;width:13.361cm;height:4.048cm;" class="odt-zoomable" data-zoom-src="images/10000000000003F2000001322CEEF8B8.png" /></td></tr></table>
+<p><span id="refheading129882735939761" name="refheading129882735939761" class="odt-bookmark-anchor"></span></p>
+<h2 id="202-step-2">20.2. <span style="color: #4f81bd"><strong>Step 2</strong></span></h2>
+<p>We will now port the synchronous console application from Chapter<a href="td-securing-the-web-server--json-for-elections.html#refheading110868391218965"><u><span style="color: #0563c1"> 17.5</span></u></a> into an application that is still synchronous but uses the asynchronous interface [RxJava, metier, DAO];</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003F2000001322CEEF8B8.png" width="505" height="153" style="display:inline-block; margin:4px;width:13.361cm;height:4.048cm;" class="odt-zoomable" data-zoom-src="images/10000000000003F2000001322CEEF8B8.png" /></td></tr></table>
 
-<p>We start with the project [elections-console-business-dao-security-webjson] [1] from Chapter<a href="#refheading110868391218965"><u><span style="color: #0563c1"> 17.5,</span></u></a> which we duplicate into a new project [elections-console-rxjava-business-dao-security-webjson] [2]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001420000010BCAA9096A.png" width="225" height="187" style="display:inline-block; margin:4px;width:5.96cm;height:4.942cm;" class="odt-zoomable" data-zoom-src="images/10000000000001420000010BCAA9096A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000016B00000135D181CE2C.png" width="254" height="216" style="display:inline-block; margin:4px;width:6.72cm;height:5.72cm;" class="odt-zoomable" data-zoom-src="images/100000000000016B00000135D181CE2C.png" /></td></tr></table>
+<p>We start with the [elections-console-metier-dao-security-webjson] [1] project from Chapter<a href="td-securing-the-web-server--json-for-elections.html#refheading110868391218965"><u><span style="color: #0563c1"> 17.5,</span></u></a> which we duplicate into a new project [elections-console-rxjava- metier-dao-security-webjson] [2]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001420000010BCAA9096A.png" width="225" height="187" style="display:inline-block; margin:4px;width:5.96cm;height:4.942cm;" class="odt-zoomable" data-zoom-src="images/10000000000001420000010BCAA9096A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016B00000135D181CE2C.png" width="254" height="216" style="display:inline-block; margin:4px;width:6.72cm;height:5.72cm;" class="odt-zoomable" data-zoom-src="images/100000000000016B00000135D181CE2C.png" /></td></tr></table>
 
 <ul>
-  <li>In [3-4], in the new project, we remove the dependency on the old synchronous [business] layer;
+  <li>In [3-4], within the new project, we remove the dependency on the old synchronous layer [métier];
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000147000000E6F3A24D18.png" width="229" height="161" style="display:inline-block; margin:4px;width:6.05cm;height:4.255cm;" class="odt-zoomable" data-zoom-src="images/1000000000000147000000E6F3A24D18.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002490000011E3D72526F.png" width="409" height="200" style="display:inline-block; margin:4px;width:10.83cm;height:5.295cm;" class="odt-zoomable" data-zoom-src="images/10000000000002490000011E3D72526F.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000147000000E6F3A24D18.png" width="229" height="161" style="display:inline-block; margin:4px;width:6.05cm;height:4.255cm;" class="odt-zoomable" data-zoom-src="images/1000000000000147000000E6F3A24D18.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002490000011E3D72526F.png" width="409" height="200" style="display:inline-block; margin:4px;width:10.83cm;height:5.295cm;" class="odt-zoomable" data-zoom-src="images/10000000000002490000011E3D72526F.png" /></td></tr></table>
 
 <ul>
-  <li>In [5-9], we add a dependency on the new asynchronous [business] layer;
+  <li>in [5-9], we add a dependency on the new asynchronous layer [métier];
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000021100000244E2DEC2B7.png" width="327" height="358" style="display:inline-block; margin:4px;width:8.641cm;height:9.474cm;" class="odt-zoomable" data-zoom-src="images/100000000000021100000244E2DEC2B7.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000012D00000117BD12F800.png" width="211" height="195" style="display:inline-block; margin:4px;width:5.57cm;height:5.163cm;" class="odt-zoomable" data-zoom-src="images/100000000000012D00000117BD12F800.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000021100000244E2DEC2B7.png" width="327" height="358" style="display:inline-block; margin:4px;width:8.641cm;height:9.474cm;" class="odt-zoomable" data-zoom-src="images/100000000000021100000244E2DEC2B7.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000012D00000117BD12F800.png" width="211" height="195" style="display:inline-block; margin:4px;width:5.57cm;height:5.163cm;" class="odt-zoomable" data-zoom-src="images/100000000000012D00000117BD12F800.png" /></td></tr></table>
 
 <ul>
-  <li>in [10-14], we rename the [ElectionsConsole] class to [ElectionsConsole01];
+  <li>In [10-14], the class [ElectionsConsole] is renamed to [ElectionsConsole01];
   </li>
 </ul>
 
-<p>Similarly, we rename the [BootElectionsConsole] class to [BootElectionsConsole01]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000100000000B8D59AAE49.png" width="179" height="129" style="display:inline-block; margin:4px;width:4.74cm;height:3.408cm;" class="odt-zoomable" data-zoom-src="images/1000000000000100000000B8D59AAE49.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>Similarly, rename the class [BootElectionsConsole] to [BootElectionsConsole01]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000100000000B8D59AAE49.png" width="179" height="129" style="display:inline-block; margin:4px;width:4.74cm;height:3.408cm;" class="odt-zoomable" data-zoom-src="images/1000000000000100000000B8D59AAE49.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The current code for the [BootElectionsConsole01] class is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -2136,7 +2138,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>If we follow the example of test [Test01] in section<a href="#refheading127476149879088"><u><span style="color: #0563c1"> 20.1.4.1</span></u></a>, lines 5, 17, 20, and 22 will change as follows:</p>
+<p>If we follow the example of test [Test01] from section<a href="#refheading127476149879088"><u><span style="color: #0563c1"> 20.1.4.1</span></u></a>, lines 5, 17, 20, and 22 will change as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#646464">@</span><span style="color:#000000">Component</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> ElectionsConsole01 </span><span style="font-weight:bold;color:#7f0055">implements</span><span style="color:#000000"> IElectionsUI {</span></span></span>
@@ -2165,36 +2167,36 @@
 </code></pre></div>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
-<p><strong><span style="color: #000000">Task</span></strong><span style="color: #000000">: Configure the project to run the [BootElectionsConsole01] class with the three parameters [SS, Hours worked, Days worked] and verify that running the project as configured produces the expected results.</span></p>
+<p><strong><span style="color: #000000">Task</span></strong><span style="color: #000000">: Configure the project to run the [BootElectionsConsole01] class with the three [SS, Heures travaillées, Jours travaillés] parameters and verify that running the project as configured produces the expected results.</span></p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
-<p><strong>Task</strong>: Configure the project to run the pair [<span style="color: #000000">BootElectionsConsole02, ElectionsConsole02], where the class [ElectionsConsole02] has been written following the model of the [Test02] test in Section</span><a href="#refheading128124149879088"><u><span style="color: #0563c1"> 20.1.4.2</span></u></a><span style="color: #000000">.</span></p>
+<p><strong>Task</strong>: Configure the project to run the pair [BootElectionsConsole02, ElectionsConsole02], <span style="color: #000000">where the class [ElectionsConsole02] has been written following the model of the [Test02] test in section</span><a href="#refheading128124149879088"><u><span style="color: #0563c1"> 20.1.4.2</span></u></a><span style="color: #000000">.</span></p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
-<p><strong>Task</strong>: Configure the project to run the pair [<span style="color: #000000">BootElectionsConsole03, ElectionsConsole03], where the class [ElectionsConsole03] has been written following the model of the test [Test03] in Section</span><a href="#refheading128128149879088"><u><span style="color: #0563c1"> 20.1.4.3</span></u></a><span style="color: #000000">.</span></p>
+<p><strong>Task</strong>: Configure the project to run the pair [BootElectionsConsole03, ElectionsConsole03], <span style="color: #000000">where the class [ElectionsConsole03] has been written following the model of the test [Test03] in section</span><a href="#refheading128128149879088"><u><span style="color: #0563c1"> 20.1.4.3</span></u></a><span style="color: #000000">.</span></p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
 
-<p><a id="refheading129884735939761"></a></p>
+<p><span id="refheading129884735939761" name="refheading129884735939761" class="odt-bookmark-anchor"></span></p>
 <h2 id="203-step-3">20.3. <span style="color: #000000">Step 3</span></h2>
 <p><span style="color: #000000">We will now proceed to port the Swing application to an asynchronous environment.</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003CA00000133793411BE.png" width="485" height="153" style="display:inline-block; margin:4px;width:12.832cm;height:4.06cm;" class="odt-zoomable" data-zoom-src="images/10000000000003CA00000133793411BE.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003CA00000133793411BE.png" width="485" height="153" style="display:inline-block; margin:4px;width:12.832cm;height:4.06cm;" class="odt-zoomable" data-zoom-src="images/10000000000003CA00000133793411BE.png" /></td></tr></table>
 
-<p><span style="color: #000000">We start by duplicating the [elections-swing-metier-dao-security-webjson] [1] project from Chapter</span><a href="#refheading251527391218965"><u><span style="color: #0563c1"> 17.6</span></u></a><span style="color: #000000"> into a new project [elections-swing-rxjava-metier-dao-security-webjson] [2]:</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000146000000ACC12B8135.png" width="228" height="120" style="display:inline-block; margin:4px;width:6.04cm;height:3.187cm;" class="odt-zoomable" data-zoom-src="images/1000000000000146000000ACC12B8135.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000191000001222CDE9ABE.png" width="280" height="203" style="display:inline-block; margin:4px;width:7.421cm;height:5.368cm;" class="odt-zoomable" data-zoom-src="images/1000000000000191000001222CDE9ABE.png" /></td></tr></table>
+<p><span style="color: #000000">We start by duplicating the [elections-swing-metier-dao-security-webjson] [1] project from Chapter</span><a href="td-securing-the-web-server--json-for-elections.html#refheading251527391218965"><u><span style="color: #0563c1"> 17.6</span></u></a><span style="color: #000000"> into a new project named [elections-swing-rxjava-metier-dao-security-webjson] [2]:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000146000000ACC12B8135.png" width="228" height="120" style="display:inline-block; margin:4px;width:6.04cm;height:3.187cm;" class="odt-zoomable" data-zoom-src="images/1000000000000146000000ACC12B8135.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000191000001222CDE9ABE.png" width="280" height="203" style="display:inline-block; margin:4px;width:7.421cm;height:5.368cm;" class="odt-zoomable" data-zoom-src="images/1000000000000191000001222CDE9ABE.png" /></td></tr></table>
 
 <ul>
-  <li><span style="color: #000000">in [3, 4], we remove the dependency on the synchronous [console] layer;</span>
+  <li><span style="color: #000000">In [3, 4], we remove the dependency on the synchronous layer [console];</span>
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000106000000BDF7A58C21.png" width="183" height="132" style="display:inline-block; margin:4px;width:4.851cm;height:3.5cm;" class="odt-zoomable" data-zoom-src="images/1000000000000106000000BDF7A58C21.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002410000014F8DEACC02.png" width="404" height="234" style="display:inline-block; margin:4px;width:10.68cm;height:6.202cm;" class="odt-zoomable" data-zoom-src="images/10000000000002410000014F8DEACC02.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000106000000BDF7A58C21.png" width="183" height="132" style="display:inline-block; margin:4px;width:4.851cm;height:3.5cm;" class="odt-zoomable" data-zoom-src="images/1000000000000106000000BDF7A58C21.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002410000014F8DEACC02.png" width="404" height="234" style="display:inline-block; margin:4px;width:10.68cm;height:6.202cm;" class="odt-zoomable" data-zoom-src="images/10000000000002410000014F8DEACC02.png" /></td></tr></table>
 
 <ul>
   <li><span style="color: #000000">in [5-9], we add a dependency on the asynchronous console layer;</span>
   </li>
 </ul>
 
-<p><span style="color: #000000">The [swing] layer will make true asynchronous calls to the [business] layer. When calling a method on the latter, there will be two threads:</span></p>
+<p><span style="color: #000000">The [swing] layer will make true asynchronous calls to the [métier] layer. When calling a method on the latter, there will be two threads:</span></p>
 <ul>
   <li><span style="color: #000000">the UI thread, which handles events;</span>
   </li>
@@ -2202,12 +2204,12 @@
   </li>
 </ul>
 
-<p><span style="color: #000000">Throughout the asynchronous call, we should display a loading image and a cancel button. We won’t do that here, and it will be suggested to you as an improvement to the application. The changes are made in the two classes that make calls to the [business] layer:</span></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000012C000000C88953966C.png" width="210" height="140" style="display:inline-block; margin:4px;width:5.549cm;height:3.699cm;" class="odt-zoomable" data-zoom-src="images/100000000000012C000000C88953966C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p><span style="color: #000000">Throughout the duration of the asynchronous call, we should display a loading image and a cancel button. We will not do this here, and it will be suggested to you as an improvement to the application. The changes are made in the two classes that make calls to the [métier] layer:</span></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000012C000000C88953966C.png" width="210" height="140" style="display:inline-block; margin:4px;width:5.549cm;height:3.699cm;" class="odt-zoomable" data-zoom-src="images/100000000000012C000000C88953966C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p><a id="refheading129886735939761"></a></p>
+<p><span id="refheading129886735939761" name="refheading129886735939761" class="odt-bookmark-anchor"></span></p>
 <h3 id="2031-maven-configuration">20.3.1. <span style="color: #000000">Maven Configuration</span></h3>
-<p><span style="color: #000000">Here, we will use the [RxSwing] library, which extends the [RxJava] library with features available only in a Swing environment. To do this, we modify the [pom.xml] file as follows:</span></p>
+<p><span style="color: #000000">Here, we will use the [RxSwing] library, which adds features to the [RxJava] library that are only available in a Swing environment. To do this, we modify the [pom.xml] file as follows:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project</span> <span style="color:#7f007f">xmlns</span>=<span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot;</span> <span style="color:#7f007f">xmlns:xsi</span>=<span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">         <span style="color:#7f007f">xsi:schemaLocation</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span><span style="color:#008080">&gt;</span></span></span>
@@ -2244,9 +2246,9 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project</span><span style="color:#008080">&gt;</span></span></span>
 </code></pre></div>
 
-<p><a id="refheading129888735939761"></a></p>
+<p><span id="refheading129888735939761" name="refheading129888735939761" class="odt-bookmark-anchor"></span></p>
 <h3 id="2032-the-electionsconnectform-class">20.3.2. <span style="color: #000000">The [ElectionsConnectForm] class</span></h3>
-<p><span style="color: #000000">In an asynchronous operation, the [ElectionsConnectForm] class becomes the following:</span></p>
+<p><span style="color: #000000">In asynchronous operation, the [ElectionsConnectForm] class becomes the following:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> elections.security.client.swing;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -2302,7 +2304,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content">        },</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// authentication is complete</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        () -&gt; {</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#000000">// the user is stored in the session</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#000000">// the user is saved in the session</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">          uiSession.setUser(user);</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">          <span style="color:#000000">// connection view is hidden</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">          setVisible(</span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span></span>
@@ -2341,11 +2343,11 @@
 </code></pre></div>
 
 <ul>
-  <li><span style="color: #000000">Lines 36–63: The [doConnect] method is executed when the user taps the [Connect] menu option:</span>
+  <li><span style="color: #000000">lines 36–63: the [doConnect] method is executed when the user presses the option menu item [Connexion]:</span>
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000016A000000EBC99E3A9A.png" width="253" height="164" style="display:inline-block; margin:4px;width:6.699cm;height:4.35cm;" class="odt-zoomable" data-zoom-src="images/100000000000016A000000EBC99E3A9A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016A000000EBC99E3A9A.png" width="253" height="164" style="display:inline-block; margin:4px;width:6.699cm;height:4.35cm;" class="odt-zoomable" data-zoom-src="images/100000000000016A000000EBC99E3A9A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p><span style="color: #000000">It&#x27;s all in line 40:</span></p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
@@ -2353,29 +2355,29 @@
 </code></pre></div>
 
 <ul>
-  <li><span style="color: #000000">The observed process is [</span>metier.authenticate(user)<span style="color: #000000">];</span>
+  <li><span style="color: #000000">The observed process is [metier.authenticate(user)];</span>
   </li>
-  <li><span style="color: #000000">it will be executed on an I/O thread taken from the [</span>Schedulers.io()<span style="color: #000000">] pool;</span>
+  <li><span style="color: #000000">it will be executed on an I/O thread taken from the [Schedulers.io()] pool;</span>
   </li>
-  <li><span style="color: #000000">it will be observed in the UI thread, the one that handles Swing interface events [</span><span style="color: #ff0000">observeOn(SwingScheduler.getInstance())</span><span style="color: #000000">]. This thread is obtained via the method [</span><span style="color: #ff0000">SwingScheduler.getInstance()</span><span style="color: #000000">], where [</span><span style="color: #ff0000">SwingScheduler</span><span style="color: #000000">] is a class provided by the [RxSwing] library. This is mandatory. When the result of the asynchronous operation is obtained, it is often used to modify elements of the Swing interface. However, the Swing interface can only be modified in the UI thread; otherwise, an exception is thrown. Lines 41–61 must therefore execute in the UI thread. This is ensured here by the [</span><span style="color: #ff0000">observeOn(SwingScheduler.getInstance())</span><span style="color: #000000">] method;</span>
+  <li><span style="color: #000000">it will be observed in the UI thread, which handles events from the Swing interface [observeOn(SwingScheduler.getInstance())]. This thread is obtained via the [SwingScheduler.getInstance()] method, where [SwingScheduler] is a class provided by the [RxSwing] library. This is mandatory. When the result of the asynchronous operation is obtained, it is often used to modify elements of the Swing interface. However, the interface can only be modified in the UI thread; otherwise, an exception occurs. Lines 41–61 must therefore be executed in the UI thread. This is ensured here by the [observeOn(SwingScheduler.getInstance())] method;</span>
   </li>
 </ul>
 
 <p><span style="color: #000000">Let’s comment on the rest of the code:</span></p>
 <ul>
-  <li><span style="color: #000000">lines 42–43: these lines are there to comply with the syntax of the [subscribe] method. They will never be executed because the [</span>metier.authenticate(user)<span style="color: #000000">] process returns no result;</span>
+  <li><span style="color: #000000">lines 42–43: these lines are there to comply with the syntax of the [subscribe] method. They will never be executed because the [metier.authenticate(user)] process returns no result;</span>
   </li>
-  <li><span style="color: #000000">lines 35–52: when an exception is received, it is displayed;</span>
+  <li><span style="color: #000000">lines 35–52: upon receiving an exception, it is displayed;</span>
   </li>
-  <li><span style="color: #000000">lines 54-61: executed when the [</span>metier.authenticate(user)<span style="color: #000000">] process signals the end of its emissions;</span>
+  <li><span style="color: #000000">lines 54–61: executed when the [metier.authenticate(user)] process signals the end of its output;</span>
   </li>
 </ul>
-<p><a id="refheading129890735939761"></a></p>
+<p><span id="refheading129890735939761" name="refheading129890735939761" class="odt-bookmark-anchor"></span></p>
 <h3 id="2033-the-electionsmainform-class">20.3.3. <span style="color: #000000">The [ElectionsMainForm] class</span></h3>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000012C000000C88953966C.png" width="210" height="140" style="display:inline-block; margin:4px;width:5.549cm;height:3.699cm;" class="odt-zoomable" data-zoom-src="images/100000000000012C000000C88953966C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000012C000000C88953966C.png" width="210" height="140" style="display:inline-block; margin:4px;width:5.549cm;height:3.699cm;" class="odt-zoomable" data-zoom-src="images/100000000000012C000000C88953966C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p><a id="refheading129892735939761"></a></p>
-<h4 id="20331-initializing-the-graphical-user-interface">20.3.3.1. <span style="color: #4f81bd">Initializing the graphical user interface</span></h4>
+<p><span id="refheading129892735939761" name="refheading129892735939761" class="odt-bookmark-anchor"></span></p>
+<h4 id="20331-initialization-of-the-graphical-user-interface">20.3.3.1. <span style="color: #4f81bd">Initialization of the graphical user interface</span></h4>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span> elections.security.client.swing;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -2466,16 +2468,16 @@
 </code></pre></div>
 
 <ul>
-  <li><span style="color: #000000">line 46: the [init] method is executed when the associated window is about to be displayed. Its purpose is to initialize components [1-3] below:</span>
+  <li><span style="color: #000000">line 46: the [init] method is executed when the associated window is about to be displayed. Its purpose is to initialize the [1-3] components below:</span>
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000211000001CC6930C088.png" width="327" height="284" style="display:inline-block; margin:4px;width:8.641cm;height:7.514cm;" class="odt-zoomable" data-zoom-src="images/1000000000000211000001CC6930C088.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000211000001CC6930C088.png" width="327" height="284" style="display:inline-block; margin:4px;width:8.641cm;height:7.514cm;" class="odt-zoomable" data-zoom-src="images/1000000000000211000001CC6930C088.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <ul>
   <li><span style="color: #000000">lines 71–85: the candidate lists are requested asynchronously (component [1]);</span>
   </li>
-  <li><span style="color: #000000">line 71: the observed process is [</span>metier.getListesElectorales(user)<span style="color: #000000">]. It is executed on an I/O thread [</span>subscribeOn(Schedulers.io())<span style="color: #000000">] and observed on the UI thread [</span>observeOn(SwingScheduler.getInstance()<span style="color: #000000">)];</span>
+  <li><span style="color: #000000">Line 71: The observed process is [metier.getListesElectorales(user)]. It is running on an I/O thread ([subscribeOn(Schedulers.io())]) and is being observed on the UI and [observeOn(SwingScheduler.getInstance()] threads;</span>
   </li>
   <li><span style="color: #000000">lines 74–77: the result returned by the observed process is stored in the [listes] field on line 38;</span>
   </li>
@@ -2492,7 +2494,7 @@
 </code></pre></div>
 
 <ul>
-  <li><span style="color: #000000">Lines 81–84: At the end of the observed process, lines 81–84 are executed. These lines are not executed if an exception occurred. The [doInitStep2] method performs step 2 of the initialization as follows:</span>
+  <li><span style="color: #000000">lines 81-84: at the end of the observed process, lines 81-84 are executed. These lines are not executed if an exception occurred. The method [doInitStep2] handles step 2 of the initialization as follows:</span>
   </li>
 </ul>
 
@@ -2507,7 +2509,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content">            .subscribe(</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// answer</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    nbSiegesAPourvoir -&gt; {</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                      <span style="color:#000000">// initialize the label linked to this information</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                      <span style="color:#000000">// on initialise le label lié à cette information</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                      jLabelSAP.setText(jLabelSAP.getText() + nbSiegesAPourvoir);</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    },</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// exception</span></span></span>
@@ -2525,7 +2527,7 @@
   </li>
   <li><span style="color: #000000">lines 7–20: we request the number of seats to be filled asynchronously;</span>
   </li>
-  <li><span style="color: #000000">line 7: the observed process is [</span>metier.getNbSiegesAPourvoir(user)<span style="color: #000000">]. It is executed on an I/O thread [</span>subscribeOn(Schedulers.io())<span style="color: #000000">] and observed on the UI thread [</span>observeOn(SwingScheduler.getInstance()<span style="color: #000000">)];</span>
+  <li><span style="color: #000000">line 7: the observed process is [metier.getNbSiegesAPourvoir(user)]. It is executed on an I/O thread [subscribeOn(Schedulers.io())] and observed on the thread UI [observeOn(SwingScheduler.getInstance()];</span>
   </li>
   <li><span style="color: #000000">lines 10–13: the result returned by the process is used to update the graphical user interface;</span>
   </li>
@@ -2543,7 +2545,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content">            .subscribe(</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// answer</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    seuilElectoral -&gt; {</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                      <span style="color:#000000">// initialize the label linked to this information</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                      <span style="color:#000000">// on initialise le label lié à cette information</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                      jLabelSE.setText(jLabelSE.getText() + seuilElectoral);</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    },</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// exception</span></span></span>
@@ -2557,32 +2559,32 @@
 <ul>
   <li><span style="color: #000000">lines 3-4: the electoral threshold is requested asynchronously;</span>
   </li>
-  <li><span style="color: #000000">line 3: the observed process is [</span>business.getVotingThreshold(user)<span style="color: #000000">]. It is executed on an I/O thread [</span>subscribeOn(Schedulers.io())<span style="color: #000000">] and observed on the UI thread [</span>observeOn(SwingScheduler.getInstance()<span style="color: #000000">)];</span>
+  <li><span style="color: #000000">line 3: the observed process is [metier.getSeuilElectoral(user)]. It is executed on an I/O thread [subscribeOn(Schedulers.io())] and observed on the thread UI [observeOn(SwingScheduler.getInstance()];</span>
   </li>
-  <li><span style="color: #000000">lines 6-9: the result returned by the process is used to update the GUI;</span>
+  <li><span style="color: #000000">lines 6–9: The result returned by the process is used to update the GUI;</span>
   </li>
   <li><span style="color: #000000">line 11: any exceptions are displayed;</span>
   </li>
-  <li><span style="color: #000000">lines 13–14: upon receiving the end signal from the observable, no action is taken: the GUI initialization process is complete;</span>
+  <li><span style="color: #000000">lines 13–14: upon receiving the end-of-observable signal, no action is taken: the GUI initialization process is complete;</span>
   </li>
 </ul>
 
-<p><a id="refheading129894735939761"></a></p>
+<p><span id="refheading129894735939761" name="refheading129894735939761" class="odt-bookmark-anchor"></span></p>
 <h4 id="20332-calculating-the-seats-won-by-the-various-lists">20.3.3.2. <span style="color: #4f81bd">Calculating the seats won by the various lists</span></h4>
-<p><span style="color: #000000">The [doCalculer] method is responsible for calculating the number of seats won by the various lists:</span></p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<p><span style="color: #000000">The [doCalculer] method calculates the number of seats won by the various lists:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#646464">@</span>Override</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">protected</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doCalculer() {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    tListesSaisies = listesSaisies.toArray(</span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> ListeElectorale[0]);</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// calcul des sièges</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// calculation of seats</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    String info = </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#ff0000">metier.calculerSieges(user, tListesSaisies).subscribeOn(Schedulers.io()).observeOn(SwingScheduler.getInstance())</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            .subscribe(</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// traitement résultat</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// processing result</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    result -&gt; consumeResultSieges(result),</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// traitement exception</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// exceptional treatment</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    th -&gt; showException(th),</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// fin observable</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// observable purpose</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    () -&gt; {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            );</span></span>
@@ -2590,19 +2592,19 @@
 </code></pre></div>
 
 <ul>
-  <li><span style="color: #000000">lines 6–15: the seats obtained by the various lists are calculated asynchronously;</span>
+  <li><span style="color: #000000">lines 6–15: the seats won by the various lists are calculated asynchronously;</span>
   </li>
-  <li><span style="color: #000000">line 6: the observed process is [</span>metier.calculateSeats(user, tListsEntered)<span style="color: #000000">]. It is executed on an I/O thread [</span>subscribeOn(Schedulers.io())<span style="color: #000000">] and observed on the UI thread [</span>observeOn(SwingScheduler.getInstance()<span style="color: #000000">)];</span>
+  <li><span style="color: #000000">line 6: the observed process is [metier.calculerSieges(user, tListesSaisies)]. It is executed on an I/O thread [subscribeOn(Schedulers.io())] and observed on the thread of UI [observeOn(SwingScheduler.getInstance()];</span>
   </li>
-  <li><span style="color: #000000">line 9: the result returned by the process is used by the method [consumeResultSeats];</span>
+  <li><span style="color: #000000">line 9: the result returned by the process is used by the [consumeResultSieges] method;</span>
   </li>
-  <li><span style="color: #000000">line 11: any exceptions are displayed;</span>
+  <li><span style="color: #000000">line 11: any exception is displayed;</span>
   </li>
   <li><span style="color: #000000">lines 13–14: upon receiving the end signal from the observable, no action is taken;</span>
   </li>
 </ul>
 
-<p><span style="color: #000000">Line 9: the [consumeResultSieges] method processes the result returned by the observed process, updating the candidate lists with their [seats, eliminated] fields:</span></p>
+<p><span style="color: #000000">Line 9: the [consumeResultSieges] method processes the result returned by the observed process, the candidate lists with their [sieges, elimine] fields updated:</span></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content">  <span style="font-weight:bold;color:#7f0055">private</span> <span style="font-weight:bold;color:#7f0055">void</span> consumeResultSieges(ListeElectorale[] tListesSaisies) {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// the result is stored</span></span></span>
@@ -2625,23 +2627,23 @@
   <li><span style="color: #000000">lines 4-14: the result is used to update the GUI;</span>
   </li>
 </ul>
-<p><a id="refheading129896735939761"></a></p>
+<p><span id="refheading129896735939761" name="refheading129896735939761" class="odt-bookmark-anchor"></span></p>
 <h4 id="20333-recording-the-election-results">20.3.3.3. <span style="color: #4f81bd">Recording the election results</span></h4>
-<p><span style="color: #000000">The election results are saved using the following [doEnregistrer] method:</span></p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<p><span style="color: #000000">The election results are recorded using the following [doEnregistrer] method:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#646464">@</span>Override</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">protected</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doEnregistrer() {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// on demande l&#x27;enregistrement à la couche [métier]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// registration is requested from the [business] layer</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#ff0000">metier.recordResultats(user, tListesSaisies).subscribeOn(Schedulers.io()).observeOn(SwingScheduler.getInstance())</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            .subscribe(</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// traitement du résultat - il n&#x27;y en a pas ici</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// result processing - there&#x27;s none here</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    (param) -&gt; {</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    },</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// traitement de l&#x27;exception</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// exception handling</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    (th) -&gt; showException(th),</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// fin observable</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                    <span style="color:#000000">// observable purpose</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">                    () -&gt; {</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">                      <span style="color:#000000">// maj du formulaire</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">                      <span style="color:#000000">// uPGRADE FORM</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                      Utilitaires.setEnabled(</span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> JLabel[]{jLabelEnregistrer}, </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                      Utilitaires.setEnabled(</span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> JMenuItem[]{jMenuItemEnregistrer}, </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                      jTextPaneMessages.setText(</span><span style="color:#2a00ff">&quot;Enregistrement des résultats réalisé&quot;</span><span style="color:#000000">);</span></span></span>
@@ -2653,18 +2655,18 @@
 <ul>
   <li><span style="color: #000000">lines 4–17: the election results are saved asynchronously;</span>
   </li>
-  <li><span style="color: #000000">line 4: the observed process is [</span>business.recordResults(user, tEnteredLists)<span style="color: #000000">]. It is executed on an I/O thread [</span>subscribeOn(Schedulers.io())<span style="color: #000000">] and observed on the UI thread [</span>observeOn(SwingScheduler.getInstance()<span style="color: #000000">)];</span>
+  <li><span style="color: #000000">line 4: the observed process is [metier.recordResultats(user, tListesSaisies)]. It is executed on an I/O thread [subscribeOn(Schedulers.io())] and observed on the UI [observeOn(SwingScheduler.getInstance()] thread;</span>
   </li>
-  <li><span style="color: #000000">lines 7–8: these lines will never be executed because the observed process does not return a result;</span>
+  <li><span style="color: #000000">lines 7-8: these lines will never be executed because the observed process does not return a result;</span>
   </li>
   <li><span style="color: #000000">line 10: any exception is displayed;</span>
   </li>
-  <li><span style="color: #000000">lines 14–16: upon receiving the end signal from the observable, the GUI is updated;</span>
+  <li><span style="color: #000000">lines 14-16: upon receiving the end signal from the observable, the GUI is updated;</span>
   </li>
 </ul>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
-<p><strong>Task</strong><span style="color: #000000">: Verify that the Swing application works. Then modify the GUI and the code so that during an asynchronous operation with the web server/JSON, a loading image appears along with an option to cancel the current operation.</span></p>
+<p><strong>Task</strong><span style="color: #000000">: Verify that the Swing application works. Then modify the GUI and the code so that during an asynchronous operation with the web server / jSON, a loading image appears along with a option to cancel the current operation.</span></p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
 
 

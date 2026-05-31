@@ -12,13 +12,13 @@
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/en-java-spring-dec-2015/course-introduction-to-the-jdbc-api.html">
+        <link rel="canonical" href="https://stahe.github.io/en-java-spring-dec-2015/cours-introduction-to-api-jdbc.html">
       
       
-        <link rel="prev" href="course-introduction-to-the-spring-framework.html">
+        <link rel="prev" href="cours-introduction-to-the-spring-framework.html">
       
       
-        <link rel="next" href="td-implementation-of-the-dao-layer-of-the-td-using-the-jdbc-api.html">
+        <link rel="next" href="td-implementation-of-the-dao-layer-of-td-with-api-and-jdbc.html">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>6. [Course]: Introduction to the JDBC API - Introduction to the Java Language and the Spring Ecosystem</title>
+        <title>6. [Cours]: Introduction to API JDBC - Introduction to the Java Language and the Spring Ecosystem</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#6-course-introduction-to-the-jdbc-api" class="md-skip">
+        <a href="#6-cours-introduction-to-api-jdbc" class="md-skip">
           Skip to content
         </a>
       
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              6. [Course]: Introduction to the JDBC API
+              6. [Cours]: Introduction to API JDBC
             
           </span>
         </div>
@@ -330,14 +332,14 @@
   
   
     <li class="md-nav__item">
-      <a href="assignment-the-problem.html" class="md-nav__link">
+      <a href="td-the-problem.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. [Assignment]: The Problem
+    2. [TD]: The Problem
   
 
     
@@ -391,7 +393,7 @@
   <span class="md-ellipsis">
     
   
-    4. [TD]: Layered architectures
+    4. [TD]: Layered Architectures
   
 
     
@@ -411,14 +413,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-introduction-to-the-spring-framework.html" class="md-nav__link">
+      <a href="cours-introduction-to-the-spring-framework.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    5. [Course]: Introduction to the Spring Framework
+    5. [Cours]: Introduction to the Spring Framework
   
 
     
@@ -454,7 +456,7 @@
   <span class="md-ellipsis">
     
   
-    6. [Course]: Introduction to the JDBC API
+    6. [Cours]: Introduction to API JDBC
   
 
     
@@ -465,14 +467,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="course-introduction-to-the-jdbc-api.html" class="md-nav__link md-nav__link--active">
+      <a href="cours-introduction-to-api-jdbc.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. [Course]: Introduction to the JDBC API
+    6. [Cours]: Introduction to API JDBC
   
 
     
@@ -554,10 +556,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#633-step-3-executing-sql-select-statements" class="md-nav__link">
+  <a href="#633-step-3-issuing-commands-sql-select" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.3.3. Step 3 - Executing SQL [SELECT] Statements
+        6.3.3. Step 3 - Issuing commands SQL [SELECT]
       
     </span>
   </a>
@@ -565,10 +567,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#634-step-3-issuing-sql-statements-insert-update-delete" class="md-nav__link">
+  <a href="#634-step-3-issuing-commands-sql-insert-update-delete" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.3.4. Step 3 - Issuing SQL statements [INSERT, UPDATE, DELETE]
+        6.3.4. Step 3 - Issuing commands SQL [INSERT, UPDATE, DELETE]
       
     </span>
   </a>
@@ -640,7 +642,7 @@
   <a href="#644-the-product-class" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.4.4. The Product Class
+        6.4.4. The product class
       
     </span>
   </a>
@@ -670,10 +672,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#647-deleting-the-contents-of-the-products-table" class="md-nav__link">
+  <a href="#647-deleting-the-contents-of-the-product-table" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.4.7. Deleting the contents of the products table
+        6.4.7. Deleting the contents of the product table
       
     </span>
   </a>
@@ -681,10 +683,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#648-creating-the-contents-of-the-products-table" class="md-nav__link">
+  <a href="#648-creating-the-product-table-content" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.4.8. Creating the contents of the products table
+        6.4.8. Creating the product table content
       
     </span>
   </a>
@@ -717,7 +719,7 @@
   <a href="#6411-role-of-the-transaction" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.4.11. Role of the transaction
+        6.4.11. Role of the Transaction
       
     </span>
   </a>
@@ -805,14 +807,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-implementation-of-the-dao-layer-of-the-td-using-the-jdbc-api.html" class="md-nav__link">
+      <a href="td-implementation-of-the-dao-layer-of-td-with-api-and-jdbc.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    7. [TD]: Implementation of the [DAO] layer of the TD using the JDBC API
+    7. [TD]: Implementation of the [DAO] layer of TD with API and JDBC
   
 
     
@@ -832,14 +834,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-the-business-layer.html" class="md-nav__link">
+      <a href="td-the-metier-layer.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8. [TD]: The [business] layer
+    8. [TD]: The [metier] layer
   
 
     
@@ -859,14 +861,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-implementation-of-the-ui-layer-with-a-console-program.html" class="md-nav__link">
+      <a href="td-implementation-of-the-ui-layer-using-a-console-program.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    9. [TD]: Implementation of the [ui] layer with a console program
+    9. [TD]: Implementation of the [ui] layer using a console program
   
 
     
@@ -886,14 +888,14 @@
   
   
     <li class="md-nav__item">
-      <a href="assignment-implementation-of-the-ui-layer-using-a-swing-interface--.html" class="md-nav__link">
+      <a href="td-implementation-of-the-ui-layer-with-a-swing-interface--.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    10. [Assignment]: Implementation of the [ui] layer using a Swing interface- 
+    10. [TD]: Implementation of the [ui] layer with a Swing interface- 
   
 
     
@@ -913,14 +915,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-managing-relational-databases-with-spring-data.html" class="md-nav__link">
+      <a href="cours-managing-relational-databases-with-spring-data.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    11. [Course]: Managing Relational Databases with Spring Data
+    11. [Cours]: Managing Relational Databases with Spring Data
   
 
     
@@ -940,14 +942,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-implementation-of-the-dao-layer-of-the-td-using-spring-data.html" class="md-nav__link">
+      <a href="td-implementation-of-the-dao-layer-of-td-with-spring-data.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    12. [TD]: Implementation of the [DAO] layer of the TD using [Spring Data]
+    12. [TD]: Implementation of the [DAO] layer of TD with [Spring Data]
   
 
     
@@ -967,14 +969,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-exposing-a-database-on-the-web-with-spring-mvc.html" class="md-nav__link">
+      <a href="cours-exposing-a-database-on-the-web-with-spring-mvc.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    13. [Course]: Exposing a Database on the Web with Spring MVC
+    13. [Cours]: Exposing a database on the web with Spring MVC
   
 
     
@@ -994,14 +996,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-web-exposure-of-the-business-layer.html" class="md-nav__link">
+      <a href="td-web-exposure-of-the-metier-layer.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    14. [TD]: Web exposure of the [business] layer
+    14. [TD]: Web exposure of the [metier] layer
   
 
     
@@ -1028,7 +1030,7 @@
   <span class="md-ellipsis">
     
   
-    15. [TD]: Creating a client for the web service
+    15. [TD]: creating a client for the web service
   
 
     
@@ -1048,14 +1050,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-securing-access-to-a-web-service-with-spring-security.html" class="md-nav__link">
+      <a href="cours-securing-access-to-a-web-service-with-spring-security.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    16. [Course]: Securing access to a web service with Spring Security
+    16. [Cours]: Securing access to a web service with Spring Security
   
 
     
@@ -1082,7 +1084,7 @@
   <span class="md-ellipsis">
     
   
-    17. [TD]: Securing the web server / JSON for elections
+    17. [TD]: securing the web server / jSON for elections
   
 
     
@@ -1102,14 +1104,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-cross-origin-resource-sharing.html" class="md-nav__link">
+      <a href="cours-cross-domain-access-management.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    18. [Course]: Cross-Origin Resource Sharing
+    18. [Cours]: Cross-domain access management
   
 
     
@@ -1129,14 +1131,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-cross-origin-resource-sharing-cors.html" class="md-nav__link">
+      <a href="td-elections-with-cross-domain-requests.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    19. [TD] Cross-Origin Resource Sharing (CORS)
+    19. [TD] Elections with cross-domain requests
   
 
     
@@ -1163,7 +1165,7 @@
   <span class="md-ellipsis">
     
   
-    20. Asynchronous Programming with RxJava
+    20. Asynchronous programming with RxJava
   
 
     
@@ -1247,41 +1249,41 @@
 
 
 
-<p><a id="refheading22673565848973"></a></p>
-<h1 id="6-course-introduction-to-the-jdbc-api">6. <span style="color: #365f91">[Course]: Introduction to the JDBC API</span></h1>
-<p><strong>Keywords</strong>: relational databases, JDBC API, SQLException.</p>
-<p><a id="refheading1217121037674463"></a></p>
-<h2 id="61-support">6.1. <span style="color: #4f81bd">Support</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000BD00000096518BC439.png" width="132" height="105" style="display:inline-block; margin:4px;width:3.5cm;height:2.778cm;" class="odt-zoomable" data-zoom-src="images/10000000000000BD00000096518BC439.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000E3000001337D6BE978.png" width="159" height="215" style="display:inline-block; margin:4px;width:4.2cm;height:5.68cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E3000001337D6BE978.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000F60000015AF428CA9B.png" width="172" height="242" style="display:inline-block; margin:4px;width:4.56cm;height:6.414cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F60000015AF428CA9B.png" /></td></tr></table>
+<p><span id="refheading22673565848973" name="refheading22673565848973" class="odt-bookmark-anchor"></span></p>
+<h1 id="6-cours-introduction-to-api-jdbc">6. <span style="color: #365f91">[Cours]: Introduction to API JDBC</span></h1>
+<p><strong>Keywords</strong>: relational databases, API JDBC, SQLException.</p>
+<p><span id="refheading1217121037674463" name="refheading1217121037674463" class="odt-bookmark-anchor"></span></p>
+<h2 id="61-support">6.1. <span style="color: #4f81bd"><strong>Support</strong></span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000BD00000096518BC439.png" width="132" height="105" style="display:inline-block; margin:4px;width:3.5cm;height:2.778cm;" class="odt-zoomable" data-zoom-src="images/10000000000000BD00000096518BC439.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E3000001337D6BE978.png" width="159" height="215" style="display:inline-block; margin:4px;width:4.2cm;height:5.68cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E3000001337D6BE978.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000F60000015AF428CA9B.png" width="172" height="242" style="display:inline-block; margin:4px;width:4.56cm;height:6.414cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F60000015AF428CA9B.png" /></td></tr></table>
 
-<p><a id="refheading174544695066931"></a></p>
-<p>The folder [support / chap-06] contains the Eclipse projects for this chapter.</p>
-<p><a id="refheading59231820156038"></a></p>
+<p><span id="refheading174544695066931" name="refheading174544695066931" class="odt-bookmark-anchor"></span></p>
+<p>The [support / chap-06] folder contains the Eclipse projects for this chapter.</p>
+<p><span id="refheading59231820156038" name="refheading59231820156038" class="odt-bookmark-anchor"></span></p>
 <h2 id="62-architecture">6.2. <span style="color: #4f81bd">Architecture</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000051B00000107553F3249.png" width="654" height="131" style="display:inline-block; margin:4px;width:17.291cm;height:3.478cm;" class="odt-zoomable" data-zoom-src="images/100000000000051B00000107553F3249.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000051B00000107553F3249.png" width="654" height="131" style="display:inline-block; margin:4px;width:17.291cm;height:3.478cm;" class="odt-zoomable" data-zoom-src="images/100000000000051B00000107553F3249.png" /></td></tr></table>
 
-<p>The JDBC (Java Database Connectivity) layer is a universal database access interface. It always presents the same interface to the [DAO] layer. If you change the DBMS, you simply need to change the JDBC driver. The [DAO] layer remains unchanged.</p>
-<p><a id="refheading440392216381043"></a></p>
+<p>The JDBC layer (Java DataBase Connectivity) is a universal database access interface. It always presents the same interface to the [DAO] layer. If you change the SGBD, you only need to change the JDBC driver. The [DAO] layer does not change.</p>
+<p><span id="refheading440392216381043" name="refheading440392216381043" class="odt-bookmark-anchor"></span></p>
 <h2 id="63-steps-for-operating-a-database">6.3. <span style="color: #4f81bd">Steps for operating a database</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000051A000000FFD776E479.png" width="653" height="127" style="display:inline-block; margin:4px;width:17.277cm;height:3.373cm;" class="odt-zoomable" data-zoom-src="images/100000000000051A000000FFD776E479.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000051A000000FFD776E479.png" width="653" height="127" style="display:inline-block; margin:4px;width:17.277cm;height:3.373cm;" class="odt-zoomable" data-zoom-src="images/100000000000051A000000FFD776E479.png" /></td></tr></table>
 
-<p><a id="refheading592518201560381"></a></p>
-<p>In the architecture above, operating a database via the console program involves the following steps:</p>
+<p><span id="refheading592518201560381" name="refheading592518201560381" class="odt-bookmark-anchor"></span></p>
+<p>In the architecture above, operating a database using the console program involves the following steps:</p>
 <ol>
-  <li>loading the database’s JDBC driver;
+  <li>loading the database driver JDBC;
   </li>
   <li>opening a connection to the database;
   </li>
-  <li>executing an SQL statement on the database and processing the results of the SQL statement;
+  <li>issuing a SQL command to the database and processing the results of the SQL command;
   </li>
   <li>closing the connection;
   </li>
 </ol>
 
-<p>Step 1 is performed only once. Steps 2–4 are performed repeatedly. Note that connections are not left open; they are closed as soon as they are no longer needed.</p>
-<p><a id="refheading251880391218965"></a></p>
+<p>Step 1 is performed only once. Steps 2–4 are performed repeatedly. Note that we do not leave a connection open. We close it as soon as it is no longer needed.</p>
+<p><span id="refheading251880391218965" name="refheading251880391218965" class="odt-bookmark-anchor"></span></p>
 <h3 id="631-step-1-loading-the-jdbc-driver-into-memory">6.3.1. <span style="color: #4f81bd">Step 1 - Loading the JDBC driver into memory</span></h3>
-<p><u><a id="refheading592718201560381"></a>The code</u></p>
+<p><u><span id="refheading592718201560381" name="refheading592718201560381" class="odt-bookmark-anchor"></span>The code</u></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// driver loading JDBC</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try</span><span style="color:#000000"> {</span></span></span>
@@ -1291,10 +1293,10 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>The purpose of the operation on line 3 is to load the database’s JDBC driver into memory. This operation only needs to be performed once. However, repeating it does not cause an error. The JDBC driver class is searched for in the project’s classpath. Therefore, in the Eclipse project, the [jar] file containing the JDBC driver class must have been included in the project’s classpath.</p>
-<p><a id="refheading251882391218965"></a></p>
+<p>The operation on line 3 is intended to load the JDBC database driver into memory. This operation only needs to be performed once. However, repeating it does not cause an error. The JDBC driver class is searched for in the project’s classpath. Therefore, in the Eclipse project, the [jar] file containing the JDBC driver class must have been included in the project&#x27;s Classpath.</p>
+<p><span id="refheading251882391218965" name="refheading251882391218965" class="odt-bookmark-anchor"></span></p>
 <h3 id="632-step-2-opening-a-connection">6.3.2. <span style="color: #4f81bd">Step 2 - Opening a connection</span></h3>
-<p><a id="refheading592918201560381"></a>Once the JDBC driver is in place, we instruct it to open a connection to the database:</p>
+<p><span id="refheading592918201560381" name="refheading592918201560381" class="odt-bookmark-anchor"></span>Once the JDBC driver is in place, it is instructed to open a connection with the BD:</p>
 <p><u>The code</u></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> spring.jdbc;</span></span></span>
@@ -1332,24 +1334,24 @@
 </code></pre></div>
 
 <ul>
-  <li>Lines 3–7: The classes that implement the JDBC interface are all in the [java.sql] package. Furthermore, in the event of an error, they all throw a [SQLException] (lines 19, 27). This exception derives from the [Exception] class and is a so-called checked exception: you must use a try/catch block to handle it, or alternatively, choose not to handle it and indicate that the method allows the exception to propagate by adding [throws SQLException] to the method signature;
+  <li>lines 3–7: The classes that implement the JDBC interface are all in the [java.sql] package. Furthermore, in the event of an error, they all throw a [SQLException] exception (lines 19, 27). This exception derives from the [Exception] class and is a so-called checked exception: you must use a try/catch block to handle it, or alternatively, choose not to handle it and indicate that the method allows the exception to propagate by extending the method signature with [throws SQLException];
   </li>
-  <li>Line 17: [DriverManager.getConnection] is a static method that takes three parameters:
+  <li>Line 17, [DriverManager.getConnection] is a static method that expects three parameters:
     <ul>
-      <li>[url]: the database URL. This is a string that depends on the database being used. For MySQL, it is in the form [<i><span style="color: #2a00ff">jdbc:mysql://localhost:3306/db_name</span></i>];
+      <li>[url]: the URL from the database. This is a string that depends on the BD used. For MySQL, it is in the form [jdbc:mysql://localhost:3306/nom_de_la_bd];
       </li>
       <li>[user]: the connection owner;
       </li>
-      <li>[passwd]: the user&#x27;s password;
+      <li>[passwd]: its password;
       </li>
     </ul>
   </li>
-  <li>lines 24–30: the connection must be closed in the [finally] clause so that it is closed regardless of whether an exception occurs or not.
+  <li>lines 24-30: the connection must be closed in the [finally] clause so that it is closed regardless of whether an exception occurs.
   </li>
 </ul>
-<p><a id="refheading251884391218965"></a></p>
-<h3 id="633-step-3-executing-sql-select-statements">6.3.3. <span style="color: #4f81bd">Step 3 - Executing SQL [SELECT] Statements</span></h3>
-<p><a id="refheading593118201560381"></a>Once a connection is established, SQL commands can be executed. The way read commands [SELECT] are handled differs from that used for update operations [UPDATE, INSERT, DELETE]. We’ll start with [SELECT] SQL commands:</p>
+<p><span id="refheading251884391218965" name="refheading251884391218965" class="odt-bookmark-anchor"></span></p>
+<h3 id="633-step-3-issuing-commands-sql-select">6.3.3. <span style="color: #4f81bd">Step 3 - Issuing commands SQL [SELECT]</span></h3>
+<p><span id="refheading593118201560381" name="refheading593118201560381" class="odt-bookmark-anchor"></span>Once a connection has been established, SQL commands can be issued. The method for handling [SELECT] read commands differs from that used for [UPDATE, INSERT, DELETE] update operations. We start with the SQL and [SELECT] commands:</p>
 <p><u><strong>The code</strong></u></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">Connection </span><span style="color:#6a3e3e">connexion</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span></span>
@@ -1385,15 +1387,15 @@
 </code></pre></div>
 
 <ul>
-  <li>Lines 8, 10: opening a transaction (line 8) in read-only mode (line 10). A transaction is a sequence of SQL statements that either all succeed or all fail. Thus, in a transaction containing N SQL statements, if the (I+1)th statement fails, then the preceding I statements will be rolled back. For a read operation, a transaction is not necessary. However, creating a read-only transaction can allow certain DBMSs to perform certain optimizations;
+  <li>Lines 8, 10: opening a transaction (line 8) in read-only mode (line 10). A transaction is a sequence of commands SQL that either all succeed or all fail. Thus, in a transaction containing N SQL commands, if the (I+1)th command fails, then the previous I commands will be rolled back. For a read operation, a transaction is not necessary. However, creating a read-only transaction can allow certain SGBD commands to perform certain optimizations;
   </li>
-  <li>Line 12: use of a [PreparedStatement]. A [PreparedStatement] normally has parameters denoted by the character ?. Here, it does not. A [PreparedStatement] is a statement prepared by the DBMS. This preparation has a cost and is performed only once. This prepared statement is then executed by the DBMS with actual parameters that replace the formal parameters ?. Note that it is preferable to specify the desired columns rather than using the * notation to retrieve all columns. By specifying the column names, their values can then be retrieved based on their position in the SELECT statement;
+  <li>Line 12: use of a [PreparedStatement]. A [PreparedStatement] normally has parameters denoted by the character ?. Here, it does not. A [PreparedStatement] is a prepared statement generated by the SGBD. This preparation incurs a cost and is performed only once. Subsequently, this prepared statement is executed by the SGBD with actual parameters that replace the placeholder parameters ?. Note that it is preferable to name the desired columns rather than using the * notation to retrieve all columns. By specifying the column names, we can then retrieve their values based on their position in the SELECT query;
   </li>
-  <li>Line 13: execution of the [PreparedStatement]. A [ResultSet] object is retrieved;
+  <li>line 13: execution of [PreparedStatement]. We retrieve an object of type [ResultSet];
   </li>
 </ul>
 
-<p>A [ResultSet] object represents a table, i.e., a set of rows and columns. At any given time, we have access to only one row of the table, called the current row. When the [ResultSet] is initially created, there is no current row. We must perform a [ResultSet.next()] operation to obtain it. The signature of the <em>next</em> method is as follows:</p>
+<p>An object of type [ResultSet] represents a table, i.e., a set of rows and columns. At any given time, we have access to only one row of the table, called the current row. When [ResultSet] is initially created, there is no current row. You must perform a [ResultSet.next()] operation to obtain it. The signature of the <em>next</em> method is as follows:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>    boolean next()
 </code></pre></div>
 <p>This method attempts to move to the next row of the [ResultSet] and returns <em>true</em> if successful, <em>false</em> otherwise. If successful, the next row becomes the new current row. The previous row is lost and cannot be retrieved.</p>
@@ -1401,35 +1403,35 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">ID</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">myId</span><span class="p">,</span><span class="w"> </span><span class="n">NOM</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">myNom</span><span class="p">,</span><span class="w"> </span><span class="n">CATEGORIE</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">myCategorie</span><span class="p">,</span><span class="w"> </span><span class="n">PRIX</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">myPrix</span><span class="p">,</span><span class="w"> </span><span class="n">DESCRIPTION</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">myDescription</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">PRODUITS</span>
 </code></pre></div>
 <ul>
-  <li>the [ID] column will go into a column in the [ResultSet] named [myId];
+  <li>the column [ID] will go into a column in [ResultSet] named [myId];
   </li>
-  <li>the [NAME] column will go into a column in the [ResultSet] named [myName];
+  <li>the column [NOM] will go into a column in [ResultSet] named [myNom];
   </li>
   <li>...
   </li>
 </ul>
 
-<p>In the example above, the identifiers [myCol] are called <strong>column labels</strong>. Without these labels, the names of the [ResultSet] columns depend on the DBMS. When the [SELECT] operates on a single table, the column labels will by default be the names of the columns requested by the SELECT. The problem arises when the [SELECT] operates on multiple tables and those tables contain identical column names, as in the following example:</p>
+<p>In the example above, the identifiers [myCol] are called <strong>column labels</strong>. In the absence of these labels, the column names in [ResultSet] depend on SGBD. When [SELECT] operates on a single table, the column labels will by default be the column names requested by SELECT. The problem arises when [SELECT] operates on multiple tables and those tables contain identical column names, as in the following example:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">PRODUITS</span><span class="p">.</span><span class="n">NOM</span><span class="p">,</span><span class="w"> </span><span class="n">CATEGORIES</span><span class="p">.</span><span class="n">NOM</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">PRODUITS</span><span class="p">,</span><span class="w"> </span><span class="n">CATEGORIES</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">PRODUITS</span><span class="p">.</span><span class="n">CATEGORIE_ID</span><span class="o">=</span><span class="n">CATEGORIES</span><span class="p">.</span><span class="n">ID</span>
 </code></pre></div>
-<p>Assuming that the [PRODUCTS] table has a foreign key to the [CATEGORIES] table, represented by the relationship [PRODUCTS].CATEGORY_ID --&gt; [CATEGORIES].ID, and that both the [PRODUCTS] and [CATEGORIES] tables have a [NAME] field. In this case, the names given in the [ResultSet] to the columns [<strong><em><span style="color: #2a00ff">PRODUCTS.NAME</span></em></strong>] and [<strong><em><span style="color: #2a00ff">CATEGORIES.NAME</span></em></strong>] depend on the DBMS. For portability between DBMSs, column labels must therefore be used here, and we will write:</p>
+<p>assuming that the table [PRODUITS] has a foreign key to the table [CATEGORIES], represented by the relationship [Produits].CATEGORIE_ID --&gt; [CATEGORIES].ID, and that the tables [PRODUITS] and [CATEGORIES] both have a field [NOM]. In this case, the names given in [ResultSet] to the columns [PRODUITS.NOM] and [CATEGORIES.NOM] depend on SGBD. For portability between SGBD, column labels must therefore be used here, and we will write:</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-sql">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;font-style:italic;color:#2a00ff">SELECT PRODUITS.NOM </span><span style="font-weight:bold;font-style:italic;background-color:#ffccff;color:#2a00ff">as p_NOM</span><span style="font-weight:bold;font-style:italic;color:#2a00ff">, CATEGORIES.NOM </span><span style="font-weight:bold;font-style:italic;background-color:#ffccff;color:#2a00ff">as c_NOM</span><span style="font-weight:bold;font-style:italic;color:#2a00ff"> FROM PRODUITS, CATEGORIES WHERE PRODUITS.CATEGORIE_ID=CATEGORIES.ID</span></span></span>
 </code></pre></div>
 
-<p>To access the various fields of the current row in the [ResultSet], the following methods are available:</p>
+<p>To access the various fields of the current row in [ResultSet], the following methods are available:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Type getType(&quot;labelColi&quot;) 
 </code></pre></div>
-<p>to retrieve the column named &quot;labelColi&quot; from the current row, i.e., the column in the [SELECT] statement with that label. <em>Type</em> refers to the data type of the <em>&quot;labelColi&quot;</em> field. The following [getType] methods can be used: getInt, getLong, getString, getDouble, getFloat, getDate, ... Instead of using the column name, you can use its position in the executed [SELECT] query:</p>
+<p>to retrieve the column named “labelColi” from the current row, and thus the column in [SELECT] with that label. <em>Type</em> refers to the type of the <em>package</em> field. The following [getType] methods can be used: getInt, getLong, getString, getDouble, getFloat, getDate, ... Instead of using the column name, you can use its position in the executed [SELECT] query:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Type getType(i) 
 </code></pre></div>
 <p>where i is the index of the desired column (i&gt;=1).</p>
 <ul>
-  <li>lines 15–17: retrieval of values read from the database;
+  <li>lines 15–17: retrieval of values read in BD;
   </li>
-  <li>line 19: the transaction is validated (also known as committed). This terminates it and releases the resources that the DBMS had allocated for it;
+  <li>line 19: the transaction is validated (also known as committed). This terminates it and releases the resources that SGBD had allocated for it;
   </li>
-  <li>line 25: resources are released in the [finally] block. This calls the following [doFinally] method:
+  <li>line 25: resources are released in [finally]. This calls the following [doFinally] method:
   </li>
 </ul>
 
@@ -1463,17 +1465,17 @@
 </code></pre></div>
 
 <ul>
-  <li>lines 3-9: close the [ResultSet];
+  <li>lines 3-9: closing [ResultSet];
   </li>
-  <li>lines 11–17: close the [PreparedStatement];
+  <li>lines 11-17: closing [PreparedStatement];
   </li>
-  <li>lines 18–27: closing the connection;
+  <li>lines 18-27: closing the connection;
   </li>
 </ul>
 
-<p>The closures in lines 3–17 seem redundant since the connection is closed in lines 18–25. In fact, in some cases they are not redundant, and it is recommended to leave them [<a href="http://stackoverflow.com/questions/4507440/must-jdbc-resultsets-and-statements-be-closed-separately-although-the-connection"><u><span style="color: #0563c1">http://stackoverflow.com/questions/4507440/must-jdbc-resultsets-and-statements-be-closed-separately-although-the-connection</span></u></a>].</p>
+<p>The closures in lines 3–17 seem redundant since the connection is closed in lines 18–25. In fact, in some cases they are not redundant, and it is recommended to leave them as [http://stackoverflow.com/questions/4507440/must-jdbc-resultsets-and-statements-be-closed-separately-although-the-connection].</p>
 <ul>
-  <li>Line 22: The exception is handled by the following [doCatchException] method:
+  <li>line 22: the exception is handled by the following method:
   </li>
 </ul>
 
@@ -1491,37 +1493,37 @@
 </code></pre></div>
 
 <ul>
-  <li>lines 4–6: the transaction is rolled back. This terminates it, and the DBMS can release the resources allocated to it;
+  <li>lines 4–6: the transaction is rolled back. This terminates it, and SGBD will be able to release the resources allocated to it;
   </li>
 </ul>
 
-<p><a id="refheading251886391218965"></a></p>
-<h3 id="634-step-3-issuing-sql-statements-insert-update-delete">6.3.4. <span style="color: #4f81bd">Step 3 - Issuing SQL statements [INSERT, UPDATE, DELETE]</span></h3>
-<p><a id="refheading593318201560381"></a>SQL statements [INSERT, UPDATE, DELETE] are update operations: they modify the database but do not return any rows. The only information returned is the number of rows affected by the update operation.</p>
+<p><span id="refheading251886391218965" name="refheading251886391218965" class="odt-bookmark-anchor"></span></p>
+<h3 id="634-step-3-issuing-commands-sql-insert-update-delete">6.3.4. <span style="color: #4f81bd">Step 3 - Issuing commands SQL [INSERT, UPDATE, DELETE]</span></h3>
+<p><span id="refheading593318201560381" name="refheading593318201560381" class="odt-bookmark-anchor"></span>The SQL and [INSERT, UPDATE, DELETE] commands are update operations: they modify the database but do not return any rows. The only information returned is the number of rows affected by the update operation.</p>
 <p><u><strong>The code</strong></u></p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">Connection </span><span style="color:#6a3e3e">connexion</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        PreparedStatement </span><span style="color:#6a3e3e">ps</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">try</span><span style="color:#000000"> {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// ouverture connexion</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// opening connection</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#6a3e3e">connexion</span><span style="color:#000000"> = DriverManager.</span><span style="font-style:italic;color:#000000">getConnection</span><span style="color:#000000">(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">url</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">user</span><span style="color:#000000">, </span><span style="font-weight:bold;font-style:italic;color:#0000c0">passwd</span><span style="color:#000000">);</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// début transaction</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// start of transaction</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#6a3e3e">connexion</span><span style="color:#000000">.setAutoCommit(</span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// en mode lecture / écriture</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// in read/write mode</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#6a3e3e">connexion</span><span style="color:#000000">.setReadOnly(</span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">);</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// on met à jour la table</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// table is updated</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#6a3e3e">ps</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">connexion</span><span style="color:#000000">.prepareStatement(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">&quot;</span><span style="font-weight:bold;font-style:italic;color:#2a00ff">UPDATE PRODUITS SET PRIX=PRIX*1.1 WHERE CATEGORIE=?</span><span style="font-weight:bold;font-style:italic;color:#0000c0">&quot;</span><span style="color:#000000">);</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// catégorie 1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// category 1</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.setInt(1, 10);</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// exécution</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// execution</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            int nbLignes=</span><span style="color:#6a3e3e">ps</span><span style="color:#000000">.executeUpdate();</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// commit transaction</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#6a3e3e">connexion</span><span style="color:#000000">.commit();</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">catch</span><span style="color:#000000"> (SQLException </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">) {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// on traite l&#x27;exception</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// we handle the exception</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doCatchException</span><span style="color:#000000">(</span><span style="color:#6a3e3e">connexion</span><span style="color:#000000">, </span><span style="color:#6a3e3e">e1</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        } </span><span style="font-weight:bold;color:#7f0055">finally</span><span style="color:#000000"> {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// on traite le finally</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// we treat the finally</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-style:italic;color:#000000">doFinally</span><span style="color:#000000">(</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">, </span><span style="color:#6a3e3e">ps</span><span style="color:#000000">, </span><span style="color:#6a3e3e">connexion</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
@@ -1532,53 +1534,53 @@
   </li>
   <li>line 11: a [PreparedStatement] with 1 parameter (represented by ?). There can be multiple parameters. They are numbered starting from 1;
   </li>
-  <li>line 13: its value is assigned to the single parameter. The first parameter of [setType] is the parameter’s position in the [PreparedStatement] (1, 2, ...) and the second is the value assigned to it. You can use the methods [setInt, setLong, setFloat, setDouble, setString, setDate, ...];
+  <li>line 13: its value is assigned to the single parameter. The first parameter of [setType] is the position of the parameter in the [PreparedStatement] (1, 2, ...) and the second is the value assigned to it. You can use the [setInt, setLong, setFloat, setDouble, setString, setDate, ...] methods;
   </li>
-  <li>line 15: the [executeUpdate] method is used, not [executeQuery], which is reserved for SELECT statements. The method returns the number of rows affected by the operation. May be 0.
+  <li>line 15: use the method [executeUpdate], not [executeQuery], which is reserved for SELECT orders. The method returns the number of lines affected by the operation. May be 0.
   </li>
   <li>line 17: the transaction is committed;
   </li>
 </ul>
-<p><a id="refheading251888391218965"></a></p>
+<p><span id="refheading251888391218965" name="refheading251888391218965" class="odt-bookmark-anchor"></span></p>
 <h3 id="635-step-4-closing-the-connection">6.3.5. <span style="color: #4f81bd">Step 4 - Closing the connection</span></h3>
-<p><a id="refheading593518201560381"></a>A connection must be closed as quickly as possible in a multi-user environment because a DBMS accepts a limited number of open connections. In the previous examples, it was closed in the [finally] clause of the SQL operations so that it would be closed regardless of whether an exception occurred or not.</p>
-<p><a id="refheading59371820156038"></a></p>
+<p><span id="refheading593518201560381" name="refheading593518201560381" class="odt-bookmark-anchor"></span>A connection must be closed as quickly as possible in a multi-user environment because a SGBD accepts a limited number of open connections. In the previous examples, it was closed in the [finally] clause of the SQL operations so that it would be closed regardless of whether an exception occurred or not.</p>
+<p><span id="refheading59371820156038" name="refheading59371820156038" class="odt-bookmark-anchor"></span></p>
 <h2 id="64-a-sample-project">6.4. <span style="color: #4f81bd">A sample project</span></h2>
-<p><a id="refheading251890391218965"></a></p>
+<p><span id="refheading251890391218965" name="refheading251890391218965" class="odt-bookmark-anchor"></span></p>
 <h3 id="641-support">6.4.1. <span style="color: #4f81bd">Support</span></h3>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000546000002946CF3B768.png" width="675" height="330" style="display:inline-block; margin:4px;width:17.859cm;height:8.731cm;" class="odt-zoomable" data-zoom-src="images/1000000000000546000002946CF3B768.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000546000002946CF3B768.png" width="675" height="330" style="display:inline-block; margin:4px;width:17.859cm;height:8.731cm;" class="odt-zoomable" data-zoom-src="images/1000000000000546000002946CF3B768.png" /></td></tr></table>
 
-<p>The [support / chap5] folder contains the Eclipse projects for this chapter [1, 2]. The [database] folder contains the SQL script for creating the sample MySQL database for this chapter [1, 3].</p>
-<p><a id="refheading59391820156038"></a></p>
+<p>The [support / chap5] folder contains the Eclipse projects for this chapter, [1, 2]. The [database] folder contains the SQL script used to create the MySQL sample database for this chapter ([1, 3]).</p>
+<p><span id="refheading59391820156038" name="refheading59391820156038" class="odt-bookmark-anchor"></span></p>
 <h3 id="642-the-database-used">6.4.2. <span style="color: #4f81bd">The Database Used</span></h3>
-<p>The following examples use the following MySQL database:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000268000000DD9250EEBF.png" width="431" height="155" style="display:inline-block; margin:4px;width:11.411cm;height:4.094cm;" class="odt-zoomable" data-zoom-src="images/1000000000000268000000DD9250EEBF.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The following examples use the following database: MySQL:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000268000000DD9250EEBF.png" width="431" height="155" style="display:inline-block; margin:4px;width:11.411cm;height:4.094cm;" class="odt-zoomable" data-zoom-src="images/1000000000000268000000DD9250EEBF.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <ul>
-  <li>[ID]: primary key in AUTO_INCREMENT mode (if no primary key is specified, the DBMS generates it);
+  <li>[ID]: primary key in AUTO_INCREMENT mode (if no primary key is specified, SGBD generates it);
   </li>
-  <li>[NAME]: product name—unique;
+  <li>[NOM]: product name—unique;
   </li>
-  <li>[CATEGORY]: category number;
+  <li>[CATEGORIE]: its category number;
   </li>
-  <li>[PRICE]: its price;
+  <li>[PRIX]: its price;
   </li>
   <li>[DESCRIPTION]: a description of the product;
   </li>
 </ul>
 
-<p>We will create it using the [WampServer] tool as follows [1-9]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005CF000001D89A2EDB81.png" width="680" height="216" style="display:inline-block; margin:4px;width:17.999cm;height:5.713cm;" class="odt-zoomable" data-zoom-src="images/10000000000005CF000001D89A2EDB81.png" /></td></tr></table>
+<p>We will create it using the [WampServer] tool as follows: [1-9]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005CF000001D89A2EDB81.png" width="680" height="216" style="display:inline-block; margin:4px;width:17.999cm;height:5.713cm;" class="odt-zoomable" data-zoom-src="images/10000000000005CF000001D89A2EDB81.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000567000003F7018B2BEB.png" width="680" height="499" style="display:inline-block; margin:4px;width:17.999cm;height:13.21cm;" class="odt-zoomable" data-zoom-src="images/1000000000000567000003F7018B2BEB.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000567000003F7018B2BEB.png" width="680" height="499" style="display:inline-block; margin:4px;width:17.999cm;height:13.21cm;" class="odt-zoomable" data-zoom-src="images/1000000000000567000003F7018B2BEB.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003AB0000014F988BC3D8.png" width="470" height="168" style="display:inline-block; margin:4px;width:12.423cm;height:4.433cm;" class="odt-zoomable" data-zoom-src="images/10000000000003AB0000014F988BC3D8.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003AB0000014F988BC3D8.png" width="470" height="168" style="display:inline-block; margin:4px;width:12.423cm;height:4.433cm;" class="odt-zoomable" data-zoom-src="images/10000000000003AB0000014F988BC3D8.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003840000039CD1B2AF97.png" width="450" height="462" style="display:inline-block; margin:4px;width:11.906cm;height:12.224cm;" class="odt-zoomable" data-zoom-src="images/10000000000003840000039CD1B2AF97.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003840000039CD1B2AF97.png" width="450" height="462" style="display:inline-block; margin:4px;width:11.906cm;height:12.224cm;" class="odt-zoomable" data-zoom-src="images/10000000000003840000039CD1B2AF97.png" /></td></tr></table>
 
-<p><a id="refheading59411820156038"></a></p>
+<p><span id="refheading59411820156038" name="refheading59411820156038" class="odt-bookmark-anchor"></span></p>
 <h3 id="643-the-eclipse-project">6.4.3. <span style="color: #4f81bd">The Eclipse Project</span></h3>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000D80000010680364CDD.png" width="151" height="183" style="display:inline-block; margin:4px;width:4.001cm;height:4.852cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D80000010680364CDD.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000D80000010680364CDD.png" width="151" height="183" style="display:inline-block; margin:4px;width:4.001cm;height:4.852cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D80000010680364CDD.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The project is a Maven project defined by the following [pom.xml] file:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
@@ -1604,14 +1606,14 @@
 </code></pre></div>
 
 <ul>
-  <li>lines 8–12: the JDBC driver for the MySQL5 DBMS;
+  <li>lines 8-12: the JDBC driver for SGBD and MySQL5;
   </li>
-  <li>lines 13–17: a library capable of handling JSON (JavaScript Object Notation) (see Section<a href="#refheading18056265679331"><u><span style="color: #0563c1"> 22.6</span></u></a>). We will use it to display the products from the database in JSON format;
+  <li>lines 13-17: a library capable of handling jSON (Javascript Object Notation) (see section<a href="appendices.html#refheading18056265679331"><u><span style="color: #0563c1"> 22.6</span></u></a>). We will use it to display the products in the database in jSON format;
   </li>
 </ul>
-<p><a id="refheading59431820156038"></a></p>
-<h3 id="644-the-product-class">6.4.4. <span style="color: #4f81bd">The Product Class</span></h3>
-<p>The [Product] class is as follows:</p>
+<p><span id="refheading59431820156038" name="refheading59431820156038" class="odt-bookmark-anchor"></span></p>
+<h3 id="644-the-product-class">6.4.4. <span style="color: #4f81bd">The product class</span></h3>
+<p>The [Produit] class is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> istia.st.jdbc;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1656,7 +1658,7 @@
 </code></pre></div>
 
 <ul>
-  <li>Line 34: We use the JSON library to display the product&#x27;s JSON string. This produces an output similar to the following:
+  <li>Line 34: The jSON library is used to display the product string jSON. This results in a display similar to the following:
   </li>
 </ul>
 
@@ -1664,10 +1666,10 @@
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>{&quot;id&quot;:1,&quot;nom&quot;:&quot;NOM1&quot;,&quot;categorie&quot;:1,&quot;prix&quot;:100.0,&quot;description&quot;:&quot;DESC1&quot;}
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>{&quot;id&quot;:2,&quot;nom&quot;:&quot;NOM2&quot;,&quot;categorie&quot;:1,&quot;prix&quot;:101.0,&quot;description&quot;:&quot;DESC2&quot;}
 </code></pre></div>
-<p>The advantage of the [toString] method above is that if fields are added to or removed from the class, its [toString] method remains valid. Furthermore, if the fields themselves are objects (lists, arrays, dictionaries, user objects), JSON libraries can in turn convert them into JSON strings;</p>
-<p><a id="refheading59451820156038"></a></p>
+<p>The advantage of the [toString] method above is that if fields are added to or removed from the class, its [toString] method remains valid. Furthermore, if the fields themselves are objects (lists, arrays, dictionaries, user objects), the jSON libraries can in turn convert them into a jSON string;</p>
+<p><span id="refheading59451820156038" name="refheading59451820156038" class="odt-bookmark-anchor"></span></p>
 <h3 id="645-the-static-class">6.4.5. <span style="color: #4f81bd">The [Static] class</span></h3>
-<p>The [Static] class groups together methods containing code frequently used in the main class:</p>
+<p>The [Static] class groups frequently used code into methods within the main class:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> istia.st.jdbc;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1701,14 +1703,14 @@
 </code></pre></div>
 
 <ul>
-  <li>lines 8–19: returns a list of errors encapsulated in an object of type [Throwable], which is the superclass of the [Exception] class;
+  <li>lines 8–19: retrieves the list of errors encapsulated in an object of type [Throwable], which is the superclass of the [Exception] class;
   </li>
   <li>lines 21-28: displays a list of messages on the screen;
   </li>
 </ul>
 
 <p>This code could be in the main class because it is the only one using it here. However, we are considering a broader scenario where other classes might need this code.</p>
-<p><a id="refheading59471820156038"></a></p>
+<p><span id="refheading59471820156038" name="refheading59471820156038" class="odt-bookmark-anchor"></span></p>
 <h3 id="646-the-skeleton-of-the-main-class">6.4.6. <span style="color: #4f81bd">The skeleton of the main class</span></h3>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> istia.st.jdbc;</span></span></span>
@@ -1828,8 +1830,8 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p><a id="refheading59491820156038"></a></p>
-<h3 id="647-deleting-the-contents-of-the-products-table">6.4.7. <span style="color: #4f81bd">Deleting the contents of the products table</span></h3>
+<p><span id="refheading59491820156038" name="refheading59491820156038" class="odt-bookmark-anchor"></span></p>
+<h3 id="647-deleting-the-contents-of-the-product-table">6.4.7. <span style="color: #4f81bd">Deleting the contents of the product table</span></h3>
 <p>The [delete] method deletes the contents of the table:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content">// product deletion</span></span>
@@ -1858,17 +1860,17 @@
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
 </code></pre></div>
 
-<p>This example uses transactions. A transaction allows you to group SQL statements that must all succeed or all be rolled back. There are four operations to be aware of:</p>
+<p>This example uses transactions. A transaction allows you to group SQL commands that must all succeed or all be rolled back. There are four operations to be aware of:</p>
 <ul>
-  <li>starting a transaction: [<b><span style="color: #6a3e3e">connection</span></b><b><span style="color: #000000">.setAutoCommit(</span></b><b><span style="color: #7f0055">false</span></b><b><span style="color: #000000">)</span></b><span style="color: #000000">];</span>
+  <li>start of a transaction: [connexion.setAutoCommit(false)]<span style="color: #000000">;</span>
   </li>
-  <li><span style="color: #000000">end of a transaction successfully: [</span><b><span style="color: #6a3e3e">connection</span></b><b><span style="color: #000000">.commit()</span></b><span style="color: #000000">]. In this case, all operations performed on the database during the transaction are committed;</span>
+  <li><span style="color: #000000">end of a transaction successfully: [connexion.commit()]. In this case, all operations performed on BD during the transaction are validated;</span>
   </li>
-  <li><span style="color: #000000">end of a transaction with failure: [</span><b><span style="color: #6a3e3e">connection</span></b><b><span style="color: #000000">.rollback()</span></b><span style="color: #000000">]. In this case, all operations performed on the database during the transaction are rolled back;</span>
+  <li><span style="color: #000000">End of a failed transaction: [connexion.rollback()]. In this case, all operations performed on BD during the transaction are canceled;</span>
   </li>
-  <li><span style="color: #000000">Return to [auto-commit] mode, which is the default mode for the JDBC API: [</span><b><span style="color: #6a3e3e">connection</span></b><b><span style="color: #000000">.setAutoCommit(</span></b><b><span style="color: #7f0055">true</span></b><b><span style="color: #000000">)</span></b><span style="color: #000000">]. In this mode, each SQL statement is part of a transaction. Thus, if you perform two inserts and the second one fails:</span>
+  <li><span style="color: #000000">return to [auto-commit] mode, which is the default mode for API JDBC: [connexion.setAutoCommit(true)]. In this mode, each SQL command is subject to a transaction. Thus, if two inserts are made and the second one fails:</span>
     <ul>
-      <li><span style="color: #000000">in [AutoCommit=true] mode, the first insertion remains (it was committed by the first AutoCommit);</span>
+      <li><span style="color: #000000">in [AutoCommit=true] mode, the first insertion remains (it was validated by the first AutoCommit);</span>
       </li>
       <li><span style="color: #000000">in [AutoCommit=false] mode, the first insertion is rolled back;</span>
       </li>
@@ -1876,7 +1878,7 @@
   </li>
 </ul>
 
-<p>In our examples, whenever an exception occurs, we roll back the transaction in the [<em><span style="color: #000000">doCatchException</span></em>] method:</p>
+<p>In our examples, whenever an exception occurs, we roll back the transaction in the [doCatchException] method:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doCatchException(String </span><span style="color:#6a3e3e">title</span><span style="color:#000000">, Connection </span><span style="color:#6a3e3e">connexion</span><span style="color:#000000">, Throwable </span><span style="color:#6a3e3e">th</span><span style="color:#000000">) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// display error msg</span></span></span>
@@ -1893,8 +1895,8 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p><a id="refheading59511820156038"></a></p>
-<h3 id="648-creating-the-contents-of-the-products-table">6.4.8. <span style="color: #4f81bd">Creating the contents of the products table</span></h3>
+<p><span id="refheading59511820156038" name="refheading59511820156038" class="odt-bookmark-anchor"></span></p>
+<h3 id="648-creating-the-product-table-content">6.4.8. <span style="color: #4f81bd">Creating the product table content</span></h3>
 <p>The [insert] method creates the table content:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content">// add products</span></span>
@@ -1933,7 +1935,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
 </code></pre></div>
 
-<p><a id="refheading59531820156038"></a></p>
+<p><span id="refheading59531820156038" name="refheading59531820156038" class="odt-bookmark-anchor"></span></p>
 <h3 id="649-displaying-the-contents-of-the-products-table">6.4.9. <span style="color: #4f81bd">Displaying the contents of the products table</span></h3>
 <p>The [select] method displays the table contents:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -1968,7 +1970,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p><a id="refheading59551820156038"></a></p>
+<p><span id="refheading59551820156038" name="refheading59551820156038" class="odt-bookmark-anchor"></span></p>
 <h3 id="6410-updating-the-table-contents">6.4.10. <span style="color: #4f81bd">Updating the table contents</span></h3>
 <p>The [update] method updates certain products:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -2001,9 +2003,9 @@
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
 </code></pre></div>
 
-<p><a id="refheading59571820156038"></a></p>
-<h3 id="6411-role-of-the-transaction">6.4.11. <span style="color: #4f81bd">Role of the transaction</span></h3>
-<p>The [insert2] method inserts two products with the same primary key into the table, which is not allowed. Since we are in a transaction, the first insertion will be rolled back.</p>
+<p><span id="refheading59571820156038" name="refheading59571820156038" class="odt-bookmark-anchor"></span></p>
+<h3 id="6411-role-of-the-transaction">6.4.11. <span style="color: #4f81bd">Role of the Transaction</span></h3>
+<p>The method [insert2] inserts two products with the same primary key into the table, which is not allowed. Since this is a transaction, the first insertion will be rolled back.</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content">// add 2 pro ducts with the same primary keys</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> insert2() {</span></span></span>
@@ -2035,9 +2037,9 @@
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
 </code></pre></div>
 
-<p><a id="refheading59591820156038"></a></p>
+<p><span id="refheading59591820156038" name="refheading59591820156038" class="odt-bookmark-anchor"></span></p>
 <h3 id="6412-results">6.4.12. <span style="color: #4f81bd">Results</span></h3>
-<p>The results of executing the [main] method are as follows:</p>
+<p>Executing the [main] method yields the following results:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
@@ -2095,7 +2097,7 @@
 <a id="__codelineno-6-20" name="__codelineno-6-20"></a>{&quot;id&quot;:8,&quot;nom&quot;:&quot;NOM8&quot;,&quot;categorie&quot;:2,&quot;prix&quot;:107.0,&quot;description&quot;:&quot;DESC8&quot;}
 <a id="__codelineno-6-21" name="__codelineno-6-21"></a>{&quot;id&quot;:9,&quot;nom&quot;:&quot;NOM9&quot;,&quot;categorie&quot;:2,&quot;prix&quot;:108.0,&quot;description&quot;:&quot;DESC9&quot;}
 <a id="__codelineno-6-22" name="__codelineno-6-22"></a>{&quot;id&quot;:10,&quot;nom&quot;:&quot;NOM10&quot;,&quot;categorie&quot;:3,&quot;prix&quot;:109.0,&quot;description&quot;:&quot;DESC10&quot;}
-<a id="__codelineno-6-23" name="__codelineno-6-23"></a>Les erreurs suivantes se sont produites lors de l&#39;ajout : 
+<a id="__codelineno-6-23" name="__codelineno-6-23"></a>Les erreurs suivantes se sont produites lors de l&#39;addition : 
 <a id="__codelineno-6-24" name="__codelineno-6-24"></a>- Duplicate entry &#39;100&#39; for key &#39;PRIMARY&#39;
 <a id="__codelineno-6-25" name="__codelineno-6-25"></a>Liste des produits : 
 <a id="__codelineno-6-26" name="__codelineno-6-26"></a>{&quot;id&quot;:1,&quot;nom&quot;:&quot;NOM1&quot;,&quot;categorie&quot;:1,&quot;prix&quot;:110.0,&quot;description&quot;:&quot;DESC1&quot;}
@@ -2110,13 +2112,13 @@
 <a id="__codelineno-6-35" name="__codelineno-6-35"></a>{&quot;id&quot;:10,&quot;nom&quot;:&quot;NOM10&quot;,&quot;categorie&quot;:3,&quot;prix&quot;:109.0,&quot;description&quot;:&quot;DESC10&quot;}
 <a id="__codelineno-6-36" name="__codelineno-6-36"></a>Travail terminé
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading59611820156038"></a></p>
+<p><span id="refheading59611820156038" name="refheading59611820156038" class="odt-bookmark-anchor"></span></p>
 <h2 id="65-using-a-datasource-data-source">6.5. <span style="color: #4f81bd">Using a [DataSource] data source</span></h2>
-<p>We will revisit the previous application using a [javax.sql.DataSource] data source:</p>
+<p>We will revisit the previous application using a data source of type [javax.sql.DataSource]:</p>
 <p><img src="images/100000000000036C0000025CA9CF067E.png" width="670" height="462" style="width:17.729cm;height:12.224cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000036C0000025CA9CF067E.png" /></p>
 <p>We will use a data source implemented by the [org.apache.tomcat.jdbc.pool.DataSource] class. This class uses a connection pool, i.e., a set of open connections:</p>
 <ul>
-  <li>when the pool is instantiated, a certain number of connections are opened to the database. This number is configurable;
+  <li>When the pool is instantiated, a certain number of connections are opened to the database. This number is configurable;
   </li>
   <li>when the Java code opens a connection, it is provided by the pool;
   </li>
@@ -2125,9 +2127,9 @@
 </ul>
 
 <p>Ultimately, connections are opened only once, which improves database access performance. The data source will be defined in a Spring configuration class</p>
-<p><a id="refheading59631820156038"></a></p>
+<p><span id="refheading59631820156038" name="refheading59631820156038" class="odt-bookmark-anchor"></span></p>
 <h3 id="651-the-eclipse-project">6.5.1. <span style="color: #4f81bd">The Eclipse Project</span></h3>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000D30000010D4DBC1498.png" width="148" height="188" style="display:inline-block; margin:4px;width:3.911cm;height:4.987cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D30000010D4DBC1498.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000D30000010D4DBC1498.png" width="148" height="188" style="display:inline-block; margin:4px;width:3.911cm;height:4.987cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D30000010D4DBC1498.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The project is a Maven project defined by the following [pom.xml] file:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
@@ -2169,7 +2171,7 @@
 <ul>
   <li>lines 21–25: dependency on Spring;
   </li>
-  <li>lines 27–31: dependency on the library that provides the data source;
+  <li>lines 27-31: dependency on the library that provides the data source;
   </li>
 </ul>
 
@@ -2184,7 +2186,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content">@Configuration</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> AppConfig {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// constantes</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// constants</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">URL</span><span style="color:#000000"> = </span><span style="color:#2a00ff">&quot;jdbc:mysql://localhost:3306/dbIntroJdbc&quot;</span><span style="color:#000000">;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">USER</span><span style="color:#000000"> = </span><span style="color:#2a00ff">&quot;root&quot;</span><span style="color:#000000">;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">final</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> String </span><span style="font-weight:bold;font-style:italic;color:#0000c0">PASSWD</span><span style="color:#000000"> = </span><span style="color:#2a00ff">&quot;&quot;</span><span style="color:#000000">;</span></span></span>
@@ -2197,16 +2199,16 @@
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#646464">@Bean</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> DataSource dataSource() {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// source de données TomcatJdbc</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// data source TomcatJdbc</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        DataSource </span><span style="color:#6a3e3e">dataSource</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> DataSource();</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// configuration accès JDBC</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// configuration access JDBC</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">dataSource</span><span style="color:#000000">.setDriverClassName(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">DRIVER_CLASSNAME</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">dataSource</span><span style="color:#000000">.setUsername(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">USER</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">dataSource</span><span style="color:#000000">.setPassword(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">PASSWD</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">dataSource</span><span style="color:#000000">.setUrl(</span><span style="font-weight:bold;font-style:italic;color:#0000c0">URL</span><span style="color:#000000">);</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// une connexion ouverte initialement</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// an initially open connection</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">dataSource</span><span style="color:#000000">.setInitialSize(1);</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// résultat</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// result</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="color:#6a3e3e">dataSource</span><span style="color:#000000">;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
@@ -2215,16 +2217,16 @@
 <ul>
   <li>lines 11–19: the constants previously defined in [IntroJdbc01] have been moved to [AppConfig];
   </li>
-  <li>lines 31–34: the Spring bean defining the data source;
+  <li>lines 31-34: the Spring bean defining the data source;
   </li>
   <li>line 24: creation of the data source, which is not yet configured;
   </li>
-  <li>lines 26–29: the information that allows the data source to connect to the database;
+  <li>lines 26-29: the information that allows the data source to connect to the database;
   </li>
   <li>line 31: creates a pool of 1 connection. We don’t need more than that here. There are never multiple simultaneous connections;
   </li>
 </ul>
-<p><a id="refheading59651820156038"></a></p>
+<p><span id="refheading59651820156038" name="refheading59651820156038" class="odt-bookmark-anchor"></span></p>
 <h3 id="652-the-main-class">6.5.2. <span style="color: #4f81bd">The main class</span></h3>
 <p>The main class [IntroJdbc02] is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -2284,16 +2286,16 @@
   </li>
   <li>line 18: instantiation of Spring objects;
   </li>
-  <li>line 20: obtaining a reference to the data source. Note that the actual class used is never mentioned. Thus, here, there is nothing to suggest that a [TomcatJdbc] implementation is being used;
+  <li>line 20: obtaining a reference to the data source. Note that the class actually used is never mentioned. Thus, here, there is nothing to suggest that an implementation of [TomcatJdbc] is being used;
   </li>
   <li>line 36: obtaining an open connection;
   </li>
   <li>the rest of the code is identical to that of the [IntroJdbc01] class;
   </li>
 </ul>
-<p><a id="refheading440394216381043"></a></p>
+<p><span id="refheading440394216381043" name="refheading440394216381043" class="odt-bookmark-anchor"></span></p>
 <h2 id="66-conclusion">6.6. <span style="color: #4f81bd">Conclusion</span></h2>
-<p>Further information on database management can be found in the document [<a href="http://tahe.developpez.com/tutoriels-cours/spring/spring-data-jpa/serge-tahe-spring-data-jpa-jdbc-mvc-rest-security-cors/"><u><span style="color: #0563c1">Working with a Relational Database Using the Spring Ecosystem</span></u></a>].</p>
+<p>Further information on database management can be found in document [Exploiter une base relationnelle avec l&#x27;écosystème Spring].</p>
 
 
 

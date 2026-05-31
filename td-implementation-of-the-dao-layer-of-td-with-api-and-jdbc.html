@@ -12,13 +12,13 @@
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/en-java-spring-dec-2015/td-implementation-of-the-dao-layer-of-the-td-using-the-jdbc-api.html">
+        <link rel="canonical" href="https://stahe.github.io/en-java-spring-dec-2015/td-implementation-of-the-dao-layer-of-td-with-api-and-jdbc.html">
       
       
-        <link rel="prev" href="course-introduction-to-the-jdbc-api.html">
+        <link rel="prev" href="cours-introduction-to-api-jdbc.html">
       
       
-        <link rel="next" href="td-the-business-layer.html">
+        <link rel="next" href="td-the-metier-layer.html">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>7. [TD]: Implementation of the [DAO] layer of the TD using the JDBC API - Introduction to the Java Language and the Spring Ecosystem</title>
+        <title>7. [TD]: Implementation of the [DAO] layer of TD with API and JDBC - Introduction to the Java Language and the Spring Ecosystem</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#7-td-implementation-of-the-dao-layer-of-the-td-using-the-jdbc-api" class="md-skip">
+        <a href="#7-td-implementation-of-the-dao-layer-of-td-with-api-and-jdbc" class="md-skip">
           Skip to content
         </a>
       
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              7. [TD]: Implementation of the [DAO] layer of the TD using the JDBC API
+              7. [TD]: Implementation of the [DAO] layer of TD with API and JDBC
             
           </span>
         </div>
@@ -330,14 +332,14 @@
   
   
     <li class="md-nav__item">
-      <a href="assignment-the-problem.html" class="md-nav__link">
+      <a href="td-the-problem.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. [Assignment]: The Problem
+    2. [TD]: The Problem
   
 
     
@@ -391,7 +393,7 @@
   <span class="md-ellipsis">
     
   
-    4. [TD]: Layered architectures
+    4. [TD]: Layered Architectures
   
 
     
@@ -411,14 +413,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-introduction-to-the-spring-framework.html" class="md-nav__link">
+      <a href="cours-introduction-to-the-spring-framework.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    5. [Course]: Introduction to the Spring Framework
+    5. [Cours]: Introduction to the Spring Framework
   
 
     
@@ -438,14 +440,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-introduction-to-the-jdbc-api.html" class="md-nav__link">
+      <a href="cours-introduction-to-api-jdbc.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. [Course]: Introduction to the JDBC API
+    6. [Cours]: Introduction to API JDBC
   
 
     
@@ -481,7 +483,7 @@
   <span class="md-ellipsis">
     
   
-    7. [TD]: Implementation of the [DAO] layer of the TD using the JDBC API
+    7. [TD]: Implementation of the [DAO] layer of TD with API and JDBC
   
 
     
@@ -492,14 +494,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="td-implementation-of-the-dao-layer-of-the-td-using-the-jdbc-api.html" class="md-nav__link md-nav__link--active">
+      <a href="td-implementation-of-the-dao-layer-of-td-with-api-and-jdbc.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    7. [TD]: Implementation of the [DAO] layer of the TD using the JDBC API
+    7. [TD]: Implementation of the [DAO] layer of TD with API and JDBC
   
 
     
@@ -539,7 +541,7 @@
   <a href="#72-the-dbelections-database" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.2. The [ dbelections] database
+        7.2. The [dbelections] database
       
     </span>
   </a>
@@ -581,10 +583,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#751-the-electionsexception-class" class="md-nav__link">
+  <a href="#751-the-class-electionsexception" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.5.1. The [ElectionsException] class
+        7.5.1. The class [ElectionsException]
       
     </span>
   </a>
@@ -614,10 +616,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#754-the-voterlist-class" class="md-nav__link">
+  <a href="#754-the-listeelectorale-class" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.5.4. The [VoterList] class
+        7.5.4. The [ListeElectorale] class
       
     </span>
   </a>
@@ -663,10 +665,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#79-the-main-test-class" class="md-nav__link">
+  <a href="#79-the-test-class-main" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.9. The [Main] test class
+        7.9. The test class [Main]
       
     </span>
   </a>
@@ -674,10 +676,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#710-junit-tests-for-the-electionsdaojdbc-class" class="md-nav__link">
+  <a href="#710-tests-junit-of-class-electionsdaojdbc" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.10. JUnit tests for the [ ElectionsDaoJdbc] class
+        7.10. Tests JUnit of class [ElectionsDaoJdbc]
       
     </span>
   </a>
@@ -685,10 +687,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#711-creation-of-the-with-dependencies-archive-for-the-dao-layer" class="md-nav__link">
+  <a href="#711-creation-of-the-with-dependencies-archive-from-the-dao-layer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7.11. Creation of the [with-dependencies] archive for the [dao] layer
+        7.11. Creation of the [with-dependencies] archive from the [dao] layer
       
     </span>
   </a>
@@ -721,14 +723,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-the-business-layer.html" class="md-nav__link">
+      <a href="td-the-metier-layer.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8. [TD]: The [business] layer
+    8. [TD]: The [metier] layer
   
 
     
@@ -748,14 +750,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-implementation-of-the-ui-layer-with-a-console-program.html" class="md-nav__link">
+      <a href="td-implementation-of-the-ui-layer-using-a-console-program.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    9. [TD]: Implementation of the [ui] layer with a console program
+    9. [TD]: Implementation of the [ui] layer using a console program
   
 
     
@@ -775,14 +777,14 @@
   
   
     <li class="md-nav__item">
-      <a href="assignment-implementation-of-the-ui-layer-using-a-swing-interface--.html" class="md-nav__link">
+      <a href="td-implementation-of-the-ui-layer-with-a-swing-interface--.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    10. [Assignment]: Implementation of the [ui] layer using a Swing interface- 
+    10. [TD]: Implementation of the [ui] layer with a Swing interface- 
   
 
     
@@ -802,14 +804,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-managing-relational-databases-with-spring-data.html" class="md-nav__link">
+      <a href="cours-managing-relational-databases-with-spring-data.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    11. [Course]: Managing Relational Databases with Spring Data
+    11. [Cours]: Managing Relational Databases with Spring Data
   
 
     
@@ -829,14 +831,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-implementation-of-the-dao-layer-of-the-td-using-spring-data.html" class="md-nav__link">
+      <a href="td-implementation-of-the-dao-layer-of-td-with-spring-data.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    12. [TD]: Implementation of the [DAO] layer of the TD using [Spring Data]
+    12. [TD]: Implementation of the [DAO] layer of TD with [Spring Data]
   
 
     
@@ -856,14 +858,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-exposing-a-database-on-the-web-with-spring-mvc.html" class="md-nav__link">
+      <a href="cours-exposing-a-database-on-the-web-with-spring-mvc.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    13. [Course]: Exposing a Database on the Web with Spring MVC
+    13. [Cours]: Exposing a database on the web with Spring MVC
   
 
     
@@ -883,14 +885,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-web-exposure-of-the-business-layer.html" class="md-nav__link">
+      <a href="td-web-exposure-of-the-metier-layer.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    14. [TD]: Web exposure of the [business] layer
+    14. [TD]: Web exposure of the [metier] layer
   
 
     
@@ -917,7 +919,7 @@
   <span class="md-ellipsis">
     
   
-    15. [TD]: Creating a client for the web service
+    15. [TD]: creating a client for the web service
   
 
     
@@ -937,14 +939,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-securing-access-to-a-web-service-with-spring-security.html" class="md-nav__link">
+      <a href="cours-securing-access-to-a-web-service-with-spring-security.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    16. [Course]: Securing access to a web service with Spring Security
+    16. [Cours]: Securing access to a web service with Spring Security
   
 
     
@@ -971,7 +973,7 @@
   <span class="md-ellipsis">
     
   
-    17. [TD]: Securing the web server / JSON for elections
+    17. [TD]: securing the web server / jSON for elections
   
 
     
@@ -991,14 +993,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-cross-origin-resource-sharing.html" class="md-nav__link">
+      <a href="cours-cross-domain-access-management.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    18. [Course]: Cross-Origin Resource Sharing
+    18. [Cours]: Cross-domain access management
   
 
     
@@ -1018,14 +1020,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-cross-origin-resource-sharing-cors.html" class="md-nav__link">
+      <a href="td-elections-with-cross-domain-requests.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    19. [TD] Cross-Origin Resource Sharing (CORS)
+    19. [TD] Elections with cross-domain requests
   
 
     
@@ -1052,7 +1054,7 @@
   <span class="md-ellipsis">
     
   
-    20. Asynchronous Programming with RxJava
+    20. Asynchronous programming with RxJava
   
 
     
@@ -1136,72 +1138,72 @@
 
 
 
-<p><a id="refheading22675565848973"></a></p>
-<h1 id="7-td-implementation-of-the-dao-layer-of-the-td-using-the-jdbc-api">7. <span style="color: #365f91">[TD]: Implementation of the [DAO] layer of the TD using the JDBC API</span></h1>
-<p><strong>Keywords</strong>: relational databases, JDBC API, SQLException.</p>
-<p>Let’s revisit the layered architecture of our application:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005270000010B3CF3EB8F.png" width="660" height="133" style="display:inline-block; margin:4px;width:17.45cm;height:3.531cm;" class="odt-zoomable" data-zoom-src="images/10000000000005270000010B3CF3EB8F.png" /></td></tr></table>
+<p><span id="refheading22675565848973" name="refheading22675565848973" class="odt-bookmark-anchor"></span></p>
+<h1 id="7-td-implementation-of-the-dao-layer-of-td-with-api-and-jdbc">7. <span style="color: #365f91">[TD]: Implementation of the [DAO] layer of TD with API and JDBC</span></h1>
+<p><strong>Keywords</strong>: relational databases, API JDBC, SQLException.</p>
+<p>Let’s take a look at the layered architecture of our application:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005270000010B3CF3EB8F.png" width="660" height="133" style="display:inline-block; margin:4px;width:17.45cm;height:3.531cm;" class="odt-zoomable" data-zoom-src="images/10000000000005270000010B3CF3EB8F.png" /></td></tr></table>
 
-<p>The data required for the election is stored in a MySQL database [dbelections]</p>
-<p><a id="refheading17454669506693"></a></p>
+<p>The data required for the election is stored in a database MySQL [dbelections]</p>
+<p><span id="refheading17454669506693" name="refheading17454669506693" class="odt-bookmark-anchor"></span></p>
 <h2 id="71-support">7.1. <span style="color: #4f81bd">Support</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000543000001F8AA1FCF5F.png" width="674" height="252" style="display:inline-block; margin:4px;width:17.821cm;height:6.668cm;" class="odt-zoomable" data-zoom-src="images/1000000000000543000001F8AA1FCF5F.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000543000001F8AA1FCF5F.png" width="674" height="252" style="display:inline-block; margin:4px;width:17.821cm;height:6.668cm;" class="odt-zoomable" data-zoom-src="images/1000000000000543000001F8AA1FCF5F.png" /></td></tr></table>
 
-<p><a id="dbelections1"></a>The [support / chap-07] folder [1] contains:</p>
+<p><span id="dbelections1" name="dbelections1" class="odt-bookmark-anchor"></span>The folder [support / chap-07] [1] contains:</p>
 <ul>
   <li>the Eclipse projects for this chapter [2];
   </li>
-  <li>the SQL script for creating the MySQL database [dbelections] [3];
+  <li>the script SQL for creating the database MySQL [dbelections] [3];
   </li>
 </ul>
-<p><a id="refheading318011812363491"></a>
-<a id="dbelections"></a></p>
-<h2 id="72-the-dbelections-database">7.2. <span style="color: #4f81bd">The [ dbelections] database</span></h2>
+<p><span id="refheading318011812363491" name="refheading318011812363491" class="odt-bookmark-anchor"></span>
+<span id="dbelections" name="dbelections" class="odt-bookmark-anchor"></span></p>
+<h2 id="72-the-dbelections-database">7.2. <span style="color: #4f81bd">The [dbelections] database</span></h2>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
-<p><strong>Task</strong>: Create the MySQL database [dblelections] by following the procedure described in section<a href="#refheading59391820156038"><u><span style="color: #0563c1"> 6.4.2</span></u></a>.</p>
+<p><strong>Task</strong>: Create the database MySQL [dblelections] by following the procedure described in section<a href="cours-introduction-to-api-jdbc.html#refheading59391820156038"><u><span style="color: #0563c1"> 6.4.2</span></u></a>.</p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
-<p>The [dbelections] database is a MySQL database with two tables:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000A60000004FE55D3DA1.png" width="116" height="55" style="display:inline-block; margin:4px;width:3.069cm;height:1.461cm;" class="odt-zoomable" data-zoom-src="images/10000000000000A60000004FE55D3DA1.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The database [dbelections] is a MySQL database with two tables:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000A60000004FE55D3DA1.png" width="116" height="55" style="display:inline-block; margin:4px;width:3.069cm;height:1.461cm;" class="odt-zoomable" data-zoom-src="images/10000000000000A60000004FE55D3DA1.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The [conf] table contains the election configuration information:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000239000000BFCE24760F.png" width="398" height="134" style="display:inline-block; margin:4px;width:10.539cm;height:3.538cm;" class="odt-zoomable" data-zoom-src="images/1000000000000239000000BFCE24760F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000239000000BFCE24760F.png" width="398" height="134" style="display:inline-block; margin:4px;width:10.539cm;height:3.538cm;" class="odt-zoomable" data-zoom-src="images/1000000000000239000000BFCE24760F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <ul>
-  <li>[id]: auto-incrementing primary key;
+  <li>[id]: auto-increment primary key;
   </li>
-  <li>[version]: record version number—can be ignored here;
+  <li>[version]: record ID of version—can be ignored here;
   </li>
   <li>[sap]: number of seats to be filled;
   </li>
-  <li>[votingThreshold]: the threshold below which a list is eliminated;
+  <li>[seuilelectoral]: the threshold below which a list is eliminated;
   </li>
 </ul>
 
 <p>Its contents are as follows:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001BE000000518D5261E4.png" width="312" height="57" style="display:inline-block; margin:4px;width:8.26cm;height:1.499cm;" class="odt-zoomable" data-zoom-src="images/10000000000001BE000000518D5261E4.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001BE000000518D5261E4.png" width="312" height="57" style="display:inline-block; margin:4px;width:8.26cm;height:1.499cm;" class="odt-zoomable" data-zoom-src="images/10000000000001BE000000518D5261E4.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [listes] table contains the candidate lists for the election:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000224000000EFED15390F.png" width="384" height="167" style="display:inline-block; margin:4px;width:10.149cm;height:4.426cm;" class="odt-zoomable" data-zoom-src="images/1000000000000224000000EFED15390F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The table [listes] contains the candidate lists for the election:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000224000000EFED15390F.png" width="384" height="167" style="display:inline-block; margin:4px;width:10.149cm;height:4.426cm;" class="odt-zoomable" data-zoom-src="images/1000000000000224000000EFED15390F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <ul>
-  <li>[id]: auto-incrementing primary key;
+  <li>[id]: auto-increment primary key;
   </li>
-  <li>[version]: record version number—can be ignored here;
+  <li>[version]: record ID of version—can be ignored here;
   </li>
-  <li>[name]: name of the list;
+  <li>[nom]: list name;
   </li>
-  <li>[votes]: votes for the list—known only after user input in the [presentation] layer;
+  <li>[voix]: list entry – known only after user input in layer [présentation];
   </li>
-  <li>[seats]: number of seats won—known only after calculation by the [business] layer;
+  <li>[sieges]: number of seats obtained—known only after calculating layer [métier];
   </li>
-  <li>[eliminated]: 1 if the list is eliminated, 0 otherwise—known only after the [business] layer is calculated;
+  <li>[elimine]: 1 if the list is eliminated, 0 otherwise – known only after calculation of layer [métier];
   </li>
 </ul>
 
-<p>The contents of the [listes] table are as follows:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000101000000CD7E60F518.png" width="180" height="144" style="display:inline-block; margin:4px;width:4.761cm;height:3.798cm;" class="odt-zoomable" data-zoom-src="images/1000000000000101000000CD7E60F518.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The contents of table [listes] are as follows:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000101000000CD7E60F518.png" width="180" height="144" style="display:inline-block; margin:4px;width:4.761cm;height:3.798cm;" class="odt-zoomable" data-zoom-src="images/1000000000000101000000CD7E60F518.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The SQL script to generate the [dbelections] database is named [dbelections.sql] and is on the server. Its code is as follows:</p>
+<p>The script SQL for generating the database [dbelections] is named [dbelections.sql] and is on the server. Its code is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
 <span class="odt-code-line"><span class="odt-code-line-content">-- phpMyAdmin SQL Dump</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">-- version 4.0.4</span></span>
@@ -1209,8 +1211,8 @@
 <span class="odt-code-line"><span class="odt-code-line-content">--</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">-- Customer: localhost</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">-- Generated on: Wed March 11, 2015 at 12:20 pm</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">-- Server version: 5.6.12-log</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">-- Version of PHP: 5.4.12</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Version of server: 5.6.12-log</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">-- Version from PHP: 5.4.12</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">SET</span><span style="color:#008080"> </span><span style="color:#000000">SQL_MODE</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">&quot;NO_AUTO_VALUE_ON_ZERO&quot;;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">SET</span><span style="color:#008080"> </span><span style="color:#000000">time_zone</span><span style="color:#008080"> </span><span style="color:#000000">=</span><span style="color:#008080"> </span><span style="color:#000000">&quot;+00:00&quot;;</span></span></span>
@@ -1283,30 +1285,30 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008000">/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */</span><span style="color:#000000">;</span></span></span>
 </code></pre></div>
 
-<p><a id="refheading22677565848973"></a></p>
+<p><span id="refheading22677565848973" name="refheading22677565848973" class="odt-bookmark-anchor"></span></p>
 <h2 id="73-the-eclipse-project">7.3. <span style="color: #4f81bd">The Eclipse Project</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005250000011170996311.png" width="659" height="137" style="display:inline-block; margin:4px;width:17.424cm;height:3.612cm;" class="odt-zoomable" data-zoom-src="images/10000000000005250000011170996311.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005250000011170996311.png" width="659" height="137" style="display:inline-block; margin:4px;width:17.424cm;height:3.612cm;" class="odt-zoomable" data-zoom-src="images/10000000000005250000011170996311.png" /></td></tr></table>
 
 <p>The Eclipse project for the [DAO] layer will be as follows:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000013B0000013B850721FB.png" width="220" height="220" style="display:inline-block; margin:4px;width:5.83cm;height:5.83cm;" class="odt-zoomable" data-zoom-src="images/100000000000013B0000013B850721FB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000013B0000013B850721FB.png" width="220" height="220" style="display:inline-block; margin:4px;width:5.83cm;height:5.83cm;" class="odt-zoomable" data-zoom-src="images/100000000000013B0000013B850721FB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <ul>
   <li>the [elections.dao.entities] package contains the objects manipulated by the [DAO] layer;
   </li>
   <li>the [elections.dao.service] package contains the implementation of the [DAO] layer;
   </li>
-  <li>the [elections.dao.config] package contains the configuration for the [DAO] layer
+  <li>the [elections.dao.config] package contains the configuration of the [DAO] layer
   </li>
-  <li>the [elections.dao.junit] package contains a JUnit test class for the project;
+  <li>the package [elections.dao.junit] contains a test class JUnit for the project;
   </li>
-  <li>the [elections.dao.console] package contains an executable test class;
+  <li>The [elections.dao.console] package contains an executable test class;
   </li>
 </ul>
-<p><a id="refheading22679565848973"></a></p>
+<p><span id="refheading22679565848973" name="refheading22679565848973" class="odt-bookmark-anchor"></span></p>
 <h2 id="74-maven-project-configuration">7.4. <span style="color: #4f81bd">Maven Project Configuration</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000142000000E016C40EC7.png" width="225" height="157" style="display:inline-block; margin:4px;width:5.96cm;height:4.145cm;" class="odt-zoomable" data-zoom-src="images/1000000000000142000000E016C40EC7.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000142000000E016C40EC7.png" width="225" height="157" style="display:inline-block; margin:4px;width:5.96cm;height:4.145cm;" class="odt-zoomable" data-zoom-src="images/1000000000000142000000E016C40EC7.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [pom.xml] file that configures the Maven project is as follows:</p>
+<p>The file [pom.xml] that configures the Maven project is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project</span> <span style="color:#7f007f">xmlns</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot;</span> <span style="color:#7f007f">xmlns:xsi</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#7f007f">xsi:schemaLocation</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span><span style="color:#008080">&gt;</span></span></span>
@@ -1393,42 +1395,42 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project</span><span style="color:#008080">&gt;</span></span></span>
 </code></pre></div>
 
-<p>This file is similar to the one described in Section<a href="#refheading59631820156038"><u><span style="color: #0563c1"> 6.5.1</span></u></a>. The following changes have been made:</p>
+<p>This file is similar to the one described in Section<a href="cours-introduction-to-api-jdbc.html#refheading59631820156038"><u><span style="color: #0563c1"> 6.5.1</span></u></a>. The following changes have been made:</p>
 <ul>
-  <li>lines 8–12: a parent Maven project has been defined. The [<span style="color: #000000">spring-boot-starter-parent</span>] project (line 10) defines a large number of dependencies along with their versions. When using one of them (lines 19–57), there is no need to specify the version, as it is defined in the parent Maven project;
+  <li>lines 8–12: a parent Maven project has been defined. The [spring-boot-starter-parent] project (line 10) defines a very large number of dependencies with their versions. When using one of them (lines 19–57), there is no need to specify the version, as it is defined in the parent Maven project;
   </li>
-  <li>lines 40–51: dependencies required for the project’s test class. These dependencies have the [<span style="color: #008080">&lt;</span><span style="color: #3f7f7f">scope</span><span style="color: #008080">&gt;</span><span style="color: #000000">test</span><span style="color: #008080">&lt;</span><span style="color: #3f7f7f">/scope</span><span style="color: #008080">&gt;</span>] attribute, meaning they are only required for classes in the [src/test/java] folder. These dependencies will not be included in the final project archive;
+  <li>lines 40–51: dependencies required for the project’s test class. These dependencies have the [&lt;scope&gt;test&lt;/scope&gt;] attribute, which means they are only required for the classes in the [src / test / java] folder. These dependencies will not be included in the final project archive;
   </li>
-  <li>lines 53–56: the [<span style="color: #000000">spring-boot-starter-logging</span>] library will be used by Spring to log to the console;
+  <li>lines 53–56: the [spring-boot-starter-logging] library will be used by Spring for on-screen logging;
   </li>
   <li>lines 14–17: Maven configuration properties:
     <ul>
       <li>line 15: specifies that the source files are encoded in UTF-8;
       </li>
-      <li>line 16: specifies that the compiler version must be 1.8;
+      <li>line 16: specifies that the compiler to be used must be version 1.8;
       </li>
     </ul>
   </li>
 </ul>
-<p><a id="refheading22681565848973"></a></p>
+<p><span id="refheading22681565848973" name="refheading22681565848973" class="odt-bookmark-anchor"></span></p>
 <h2 id="75-entities-in-the-dao-layer">7.5. <span style="color: #4f81bd">Entities in the [DAO] layer</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000128000000CBA7F86E43.png" width="207" height="142" style="display:inline-block; margin:4px;width:5.48cm;height:3.759cm;" class="odt-zoomable" data-zoom-src="images/1000000000000128000000CBA7F86E43.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000128000000CBA7F86E43.png" width="207" height="142" style="display:inline-block; margin:4px;width:5.48cm;height:3.759cm;" class="odt-zoomable" data-zoom-src="images/1000000000000128000000CBA7F86E43.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <ul>
   <li>[ElectionsConfig] is the object model associated with a row in the [CONF] table;
   </li>
-  <li>[VoterList] is the object model associated with a row in the [LISTS] table;
+  <li>[ListeElectorale] is the object model associated with a row in the [LISTES] table;
   </li>
-  <li>[AbstactEntity] is the parent class of the two preceding classes. It encapsulates the [id, version] fields common to both classes;
+  <li>[AbstactEntity] is the parent class of the two preceding classes. It factors out the [id, version] fields common to both classes;
   </li>
   <li>[ElectionsException] is an exception class;
   </li>
 </ul>
-<p><a id="refheading22683565848973"></a></p>
-<h3 id="751-the-electionsexception-class">7.5.1. <span style="color: #4f81bd">The [ElectionsException] class</span></h3>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000128000000CB4ED74EBE.png" width="207" height="142" style="display:inline-block; margin:4px;width:5.48cm;height:3.759cm;" class="odt-zoomable" data-zoom-src="images/1000000000000128000000CB4ED74EBE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p><span id="refheading22683565848973" name="refheading22683565848973" class="odt-bookmark-anchor"></span></p>
+<h3 id="751-the-class-electionsexception">7.5.1. <span style="color: #4f81bd"><strong>The class [ElectionsException]</strong></span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000128000000CB4ED74EBE.png" width="207" height="142" style="display:inline-block; margin:4px;width:5.48cm;height:3.759cm;" class="odt-zoomable" data-zoom-src="images/1000000000000128000000CB4ED74EBE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [ElectionsException] class was described in Section<a href="#refheading1626141501930048"><u><span style="color: #0563c1"> 4.3</span></u></a>. Here is its code again:</p>
+<p>The class [ElectionsException] was described in Section<a href="td-layered-architectures.html#refheading1626141501930048"><u><span style="color: #0563c1"> 4.3</span></u></a>. Here is its code again:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> ...;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1512,20 +1514,20 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>An [ElectionsException] object is characterized by two pieces of information:</p>
+<p>A [ElectionsException] object is characterized by two pieces of information:</p>
 <ul>
   <li>line 16: an error code;
   </li>
-  <li>line 17: a list of error messages associated with the stack trace of the exceptions that occurred;
+  <li>line 17: a list of error messages associated with the stack of exceptions that occurred;
   </li>
   <li>the class has 5 constructors (lines 20, 24, 32, 40, 50);
   </li>
-  <li>lines 59–76: the [getErrorsForException] method retrieves the error messages from the exception stack;
+  <li>lines 59–76: the [getErreursForException] method retrieves the error messages from the exception stack;
   </li>
 </ul>
-<p><a id="refheading22685565848973"></a></p>
+<p><span id="refheading22685565848973" name="refheading22685565848973" class="odt-bookmark-anchor"></span></p>
 <h3 id="752-the-abstractentity-class">7.5.2. <span style="color: #4f81bd">The [AbstractEntity] class</span></h3>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000128000000CBC48C394C.png" width="207" height="142" style="display:inline-block; margin:4px;width:5.48cm;height:3.759cm;" class="odt-zoomable" data-zoom-src="images/1000000000000128000000CBC48C394C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000128000000CBC48C394C.png" width="207" height="142" style="display:inline-block; margin:4px;width:5.48cm;height:3.759cm;" class="odt-zoomable" data-zoom-src="images/1000000000000128000000CBC48C394C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The [AbstractEntity] class is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -1568,18 +1570,18 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>It stores the [ID, NAME] fields of the rows in the [CONF] and [LISTS] tables (lines 8–9).</p>
+<p>It stores the [ID, NOM] fields from the rows of tables [CONF] and [LISTES] (lines 8–9).</p>
 <ul>
-  <li>line 8: the class has the [Abstract] attribute indicating that it cannot be instantiated. It can only be derived;
+  <li>line 8: the class has the attribute [Abstract] indicating that it cannot be instantiated. It can only be derived;
   </li>
-  <li>lines 26–33: JSON signature of the object;
+  <li>Lines 26–33: jSON signature of the object;
   </li>
-  <li>line 28: the JSON string of [this] is returned. If, at runtime, [this] represents an object derived from [AbstractEntity], the JSON string of the derived object is obtained. Derived classes will thus not need to define a [toString] method. The one from the parent class is sufficient;
+  <li>line 28: the string jSON is returned from [this]. If, at runtime, [this] represents an object derived from [AbstactEntity], the string jSON of the derived object is obtained. Derived classes will therefore not need to define a [toString] method. The one from the parent class is sufficient;
   </li>
 </ul>
-<p><a id="refheading22687565848973"></a></p>
+<p><span id="refheading22687565848973" name="refheading22687565848973" class="odt-bookmark-anchor"></span></p>
 <h3 id="753-the-electionsconfig-class">7.5.3. <span style="color: #4f81bd">The [ElectionsConfig] class</span></h3>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000128000000CBD98166F6.png" width="207" height="142" style="display:inline-block; margin:4px;width:5.48cm;height:3.759cm;" class="odt-zoomable" data-zoom-src="images/1000000000000128000000CBD98166F6.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000128000000CBD98166F6.png" width="207" height="142" style="display:inline-block; margin:4px;width:5.48cm;height:3.759cm;" class="odt-zoomable" data-zoom-src="images/1000000000000128000000CBD98166F6.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The [ElectionsConfig] class is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -1616,11 +1618,11 @@
   <li>lines 8-9: store the information from the [SAP, SEUILELECTORAL] columns of the [CONF] table;
   </li>
 </ul>
-<p><a id="refheading22689565848973"></a></p>
-<h3 id="754-the-voterlist-class">7.5.4. <span style="color: #4f81bd">The [VoterList] class</span></h3>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000128000000CBABF9AE30.png" width="207" height="142" style="display:inline-block; margin:4px;width:5.48cm;height:3.759cm;" class="odt-zoomable" data-zoom-src="images/1000000000000128000000CBABF9AE30.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p><span id="refheading22689565848973" name="refheading22689565848973" class="odt-bookmark-anchor"></span></p>
+<h3 id="754-the-listeelectorale-class">7.5.4. <span style="color: #4f81bd">The [ListeElectorale] class</span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000128000000CBABF9AE30.png" width="207" height="142" style="display:inline-block; margin:4px;width:5.48cm;height:3.759cm;" class="odt-zoomable" data-zoom-src="images/1000000000000128000000CBABF9AE30.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [VoterList] class is as follows:</p>
+<p>The [ListeElectorale] class is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> elections.dao.entities;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1718,14 +1720,14 @@
 <ul>
   <li>line 3: the class extends the [AbstractEntity] class;
   </li>
-  <li>lines 6–9: the class stores the columns [NAME, VOTES, SEATS, ELIMINATED] from the [LISTS] table;
+  <li>lines 6–9: the class stores the [NOM, VOIX, SIEGES, ELIMINE] columns from the [LISTES] table;
   </li>
 </ul>
-<p><a id="refheading22691565848973"></a></p>
+<p><span id="refheading22691565848973" name="refheading22691565848973" class="odt-bookmark-anchor"></span></p>
 <h2 id="76-spring-configuration-of-the-dao-layer">7.6. <span style="color: #4f81bd">Spring configuration of the [DAO] layer</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005170000010DBE71959B.png" width="652" height="135" style="display:inline-block; margin:4px;width:17.238cm;height:3.56cm;" class="odt-zoomable" data-zoom-src="images/10000000000005170000010DBE71959B.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005170000010DBE71959B.png" width="652" height="135" style="display:inline-block; margin:4px;width:17.238cm;height:3.56cm;" class="odt-zoomable" data-zoom-src="images/10000000000005170000010DBE71959B.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000013B000000C19F3287BB.png" width="220" height="135" style="display:inline-block; margin:4px;width:5.83cm;height:3.572cm;" class="odt-zoomable" data-zoom-src="images/100000000000013B000000C19F3287BB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000013B000000C19F3287BB.png" width="220" height="135" style="display:inline-block; margin:4px;width:5.83cm;height:3.572cm;" class="odt-zoomable" data-zoom-src="images/100000000000013B000000C19F3287BB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The [AppConfig] class is a Spring configuration class that configures database access as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -1775,28 +1777,28 @@
 </code></pre></div>
 
 <ul>
-  <li>lines 25–38: Access to the database will be via a data source [tomcat-jdbc]. This type of data source was used and explained in section<a href="#refheading59611820156038"><u><span style="color: #0563c1"> 6.5</span></u></a>;
+  <li>lines 25–38: Access to BD will be via a [tomcat-jdbc] data source. This type of data source was used and explained in Section<a href="cours-introduction-to-api-jdbc.html#refheading59611820156038"><u><span style="color: #0563c1"> 6.5</span></u></a>;
   </li>
   <li>lines 17–23: a set of static constants accessible by all classes in the project;
   </li>
   <li>line 13: the [@Configuration] annotation makes the [AppConfig] class a Spring configuration class;
   </li>
-  <li>line 11: the [@ComponentScan] annotation specifies the packages where Spring objects can be found. Here, we will define a Spring object in the [dao] package. The [@ComponentScan] annotation makes the class a configuration class, saving us from having to add the [@Configuration] annotation;
+  <li>line 11: the [@ComponentScan] annotation indicates the packages where Spring objects can be found. Here, we will define a Spring object in the [dao] package. The [@ComponentScan] annotation makes the class a configuration class, which saves us from having to add the [@Configuration] annotation;
   </li>
   <li>Line 12 enables cache management. The principle is as follows:
     <ul>
-      <li>we apply the [@Cacheable(&#x27;cache_name&#x27;)] annotation to a method M. The &#x27;cache_name&#x27; is the name used on line 41;
+      <li>we apply the [@Cacheable(&#x27;nom_du_cache&#x27;)] annotation to a method M. The &#x27;cache_name&#x27; is the name used on line 41;
       </li>
-      <li>when method M is called for the first time, its results are returned and also stored in the cache named by the annotation;
+      <li>when method M is called for the first time, its results are returned and also placed in the cache named by the annotation;
       </li>
       <li>when method M is called subsequently with the same parameters as the first time, it is not executed, and Spring simply returns the cached values;
       </li>
     </ul>
   </li>
 </ul>
-<p><a id="refheading106239108242770"></a></p>
+<p><span id="refheading106239108242770" name="refheading106239108242770" class="odt-bookmark-anchor"></span></p>
 <h2 id="77-log-configuration">7.7. <span style="color: #4f81bd">Log configuration</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001AD000001B9F417F917.png" width="215" height="221" style="display:inline-block; margin:4px;width:5.676cm;height:5.835cm;" class="odt-zoomable" data-zoom-src="images/10000000000001AD000001B9F417F917.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001AD000001B9F417F917.png" width="215" height="221" style="display:inline-block; margin:4px;width:5.676cm;height:5.835cm;" class="odt-zoomable" data-zoom-src="images/10000000000001AD000001B9F417F917.png" /></td></tr></table>
 
 <p>The logging libraries are defined by the following dependency in [pom.xml]:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
@@ -1808,21 +1810,21 @@
 </code></pre></div>
 
 <p>This dependency includes the following libraries:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000123000000819DA6E3AA.png" width="212" height="94" style="display:inline-block; margin:4px;width:5.611cm;height:2.487cm;" class="odt-zoomable" data-zoom-src="images/1000000000000123000000819DA6E3AA.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000123000000819DA6E3AA.png" width="212" height="94" style="display:inline-block; margin:4px;width:5.611cm;height:2.487cm;" class="odt-zoomable" data-zoom-src="images/1000000000000123000000819DA6E3AA.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The [logback] library handles logging. It is configured by two files:</p>
 <ul>
   <li>[logback.xml] for the main code branch;
   </li>
-  <li>[logback-test.xml] for the test branch of the code. If this file is missing, the previous file is used instead;
+  <li>[logback-test.xml] for the code’s test branch. If this file is missing, the previous file is used instead;
   </li>
 </ul>
 
-<p>These two files must be located in the project’s [Classpath]. For this reason, they are placed in the folder:</p>
+<p>These two files must be located in the project’s [Classpath] directory. For this reason, they are placed in the folder:</p>
 <ul>
-  <li>[src/main/resources] for the main code branch;
+  <li>[src / main / ressources] for the main code branch;
   </li>
-  <li>[src/test/resources] for the test branch of the code;
+  <li>[src / test / ressources] for the code&#x27;s test branch;
   </li>
 </ul>
 
@@ -1831,7 +1833,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">configuration</span><span style="color:#008080">&gt;</span><span style="color:#000000"> </span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">appender</span> <span style="color:#7f007f">name</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;STDOUT&quot;</span> <span style="color:#7f007f">class</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;ch.qos.logback.core.ConsoleAppender&quot;</span><span style="color:#008080">&gt;</span><span style="color:#000000"> </span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&lt;!-- encoders are  by default assigned the type</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&lt;!-- encoders are by default assigned the type</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">         ch.qos.logback.classic.encoder.PatternLayoutEncoder --&gt;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">encoder</span><span style="color:#008080">&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">pattern</span><span style="color:#008080">&gt;</span><span style="color:#000000">%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">pattern</span><span style="color:#008080">&gt;</span></span></span>
@@ -1845,24 +1847,24 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">configuration</span><span style="color:#008080">&gt;</span></span></span>
 </code></pre></div>
 
-<p>Everything happens on line 12, where we set the desired log level:</p>
+<p>Everything happens on line 12, where the desired information level is set:</p>
 <ul>
   <li>[debug]: the most detailed level;
   </li>
   <li>[off]: no logs;
   </li>
-  <li>[info]: the normal logging level;
+  <li>[info]: normal logging level;
   </li>
   <li>[warn]: same as [info] plus warning messages. These messages indicate a potential error;
   </li>
 </ul>
 
-<p>Switch to [debug] mode as soon as errors appear during execution.</p>
-<p><a id="refheading22693565848973"></a></p>
+<p>Switch to [debug] mode as soon as errors occur during execution.</p>
+<p><span id="refheading22693565848973" name="refheading22693565848973" class="odt-bookmark-anchor"></span></p>
 <h2 id="78-implementation-of-the-dao-layer">7.8. <span style="color: #4f81bd">Implementation of the [DAO] layer</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000052300000111576A9DF3.png" width="658" height="137" style="display:inline-block; margin:4px;width:17.397cm;height:3.612cm;" class="odt-zoomable" data-zoom-src="images/100000000000052300000111576A9DF3.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000052300000111576A9DF3.png" width="658" height="137" style="display:inline-block; margin:4px;width:17.397cm;height:3.612cm;" class="odt-zoomable" data-zoom-src="images/100000000000052300000111576A9DF3.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000FD000000B8EDB337F3.png" width="177" height="129" style="display:inline-block; margin:4px;width:4.68cm;height:3.404cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FD000000B8EDB337F3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000FD000000B8EDB337F3.png" width="177" height="129" style="display:inline-block; margin:4px;width:4.68cm;height:3.404cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FD000000B8EDB337F3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The [IDao] interface of the [DAO] layer is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -1958,7 +1960,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// wrestling management</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// gestion du catch</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> ElectionsException doCatchException(</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">code1</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">code2</span><span style="color:#000000">, Connection </span><span style="color:#6a3e3e">connexion</span><span style="color:#000000">, Throwable </span><span style="color:#6a3e3e">th</span><span style="color:#000000">) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// we generate a [ElectionsException]</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        ElectionsException </span><span style="color:#6a3e3e">ex1</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> ElectionsException(</span><span style="color:#6a3e3e">code1</span><span style="color:#000000">, </span><span style="color:#6a3e3e">th</span><span style="color:#000000">);</span></span></span>
@@ -1976,21 +1978,21 @@
 </code></pre></div>
 
 <ul>
-  <li>line 24: the [<span style="color: #646464">@Cacheable</span>] annotation is a Spring annotation that instructs the system to cache the results of the [<span style="color: #000000">getElectionsConfig</span>] method. This is possible here because the contents of the [CONF] table never change. It would not be possible to apply this annotation to the [<span style="color: #000000">getListesElectorales</span>] method because the contents of the [LISTES] table change over time;
+  <li>line 24: the annotation [@Cacheable] is a Spring annotation that instructs the system to cache the results of the method [getElectionsConfig]. This is possible here because the contents of the table [CONF] never change. It would not be possible to place this annotation on the [getListesElectorales] method because the contents of the [LISTES] table change over time;
   </li>
-  <li>the [<span style="color: #000000">doCatchException</span>] and [<span style="color: #000000">doFinally</span>] methods return an [<span style="color: #000000">ElectionsException</span>] type. The [<span style="color: #000000">doFinally</span>] method returns a <i>null</i> pointer if the resources were released without errors;
+  <li>the methods [doCatchException] and [doFinally] return a type [ElectionsException]. The method [doFinally] returns a <i>null</i> pointer if the resources were released without errors;
   </li>
 </ul>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
-<p><strong>Task</strong>: Write the [ElectionDaoJdbc] class, drawing inspiration from the [IntroJdbc02] class studied in Section<a href="#refheading59651820156038"><u><span style="color: #0563c1"> 6.5.2</span></u></a>.</p>
+<p><strong>Task</strong>: Write the class [ElectionDaoJdbc] based on the class [IntroJdbc02] discussed in Section<a href="cours-introduction-to-api-jdbc.html#refheading59651820156038"><u><span style="color: #0563c1"> 6.5.2</span></u></a>.</p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
 
-<p><a id="refheading22695565848973"></a></p>
-<h2 id="79-the-main-test-class">7.9. <span style="color: #4f81bd">The [Main] test class</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005120000010C2BC21605.png" width="649" height="134" style="display:inline-block; margin:4px;width:17.171cm;height:3.545cm;" class="odt-zoomable" data-zoom-src="images/10000000000005120000010C2BC21605.png" /></td></tr></table>
+<p><span id="refheading22695565848973" name="refheading22695565848973" class="odt-bookmark-anchor"></span></p>
+<h2 id="79-the-test-class-main">7.9. <span style="color: #4f81bd">The test class [Main]</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005120000010C2BC21605.png" width="649" height="134" style="display:inline-block; margin:4px;width:17.171cm;height:3.545cm;" class="odt-zoomable" data-zoom-src="images/10000000000005120000010C2BC21605.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000E9000000DC13348C3A.png" width="163" height="154" style="display:inline-block; margin:4px;width:4.309cm;height:4.069cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E9000000DC13348C3A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E9000000DC13348C3A.png" width="163" height="154" style="display:inline-block; margin:4px;width:4.309cm;height:4.069cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E9000000DC13348C3A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The [Main] class is as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -2081,7 +2083,7 @@
 
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">try</span><span style="color:#000000"> (T ressource=expression) {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// exploitation de ressource</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// resource exploitation</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
@@ -2089,15 +2091,15 @@
 <ul>
   <li>(continued)
     <ul>
-      <li>The type T in line 1 must implement the [java.lang.AutoCloseable] interface;
+      <li>The type T in line 1 must implement the interface [java.lang.AutoCloseable];
       </li>
-      <li>Upon exiting the block of lines 1–4, the resource of type [java.lang.AutoCloseable] is automatically released, regardless of whether an exception occurred. Those familiar with the C# language will recognize this as a syntactic and functional counterpart to the <b><span style="color: #7f0055">using</span></b> clause <span style="color: #000000">(T resource = expression);</span>
+      <li>at the end of the block in lines 1–4, the resource of type [java.lang.AutoCloseable] is automatically released regardless of whether an exception occurred or not. Those familiar with the C# language will recognize this as a syntactic and functional counterpart to the <b><span style="color: #7f0055">using</span></b> clause <span style="color: #000000">(T resource = expression);</span>
       </li>
     </ul>
   </li>
-  <li>Lines 40–49: Use of the [DAO] layer to retrieve the contents of the [CONF] and [LISTES] tables;
+  <li>lines 40–49: use of the [DAO] layer to retrieve the contents of the [CONF] and [LISTES] tables;
   </li>
-  <li>lines 41-47: the [electionsconfig] cache is tested. This cache has been defined in two places:
+  <li>lines 41–47: the [electionsconfig] cache is tested. This cache has been defined in two places:
     <ul>
       <li>in the [ElectionsDaoJdbc] class:
       </li>
@@ -2113,7 +2115,7 @@
 <ul>
   <li>(continued)
     <ul>
-      <li>in the [AppConfig] configuration class:
+      <li>in the configuration class [AppConfig]:
       </li>
     </ul>
   </li>
@@ -2171,7 +2173,7 @@
 <ul>
   <li>Lines 2–4: show the impact of the cache:
     <ul>
-      <li>Request 1 takes 80 milliseconds;
+      <li>Query 1 takes 80 milliseconds;
       </li>
       <li>Query 2 takes 1 millisecond;
       </li>
@@ -2179,7 +2181,7 @@
   </li>
 </ul>
 
-<p>When the database is offline, the following results are obtained:</p>
+<p>When the database is down, the following results are obtained:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
 <span class="normal"><a href="#__codelineno-1-2">2</a></span>
 <span class="normal"><a href="#__codelineno-1-3">3</a></span>
@@ -2190,14 +2192,14 @@
 <a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="n">The</span> <span class="n">last</span> <span class="n">packet</span> <span class="n">sent</span> <span class="n">successfully</span> <span class="n">to</span> <span class="n">the</span> <span class="n">server</span> <span class="n">was</span> <span class="mi">0</span> <span class="n">milliseconds</span> <span class="n">ago</span><span class="o">.</span> <span class="n">The</span> <span class="n">driver</span> <span class="n">has</span> <span class="ow">not</span> <span class="n">received</span> <span class="nb">any</span> <span class="n">packets</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">server</span><span class="o">.</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="n">Connection</span> <span class="n">refused</span><span class="p">:</span> <span class="n">connect</span>
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading318051812363491"></a>
-<a id="tests-dao-jdbc"></a></p>
-<h2 id="710-junit-tests-for-the-electionsdaojdbc-class">7.10. <span style="color: #4f81bd">JUnit tests for the [ ElectionsDaoJdbc] class</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000504000001051711870E.png" width="642" height="131" style="display:inline-block; margin:4px;width:16.986cm;height:3.454cm;" class="odt-zoomable" data-zoom-src="images/1000000000000504000001051711870E.png" /></td></tr></table>
+<p><span id="refheading318051812363491" name="refheading318051812363491" class="odt-bookmark-anchor"></span>
+<span id="tests-dao-jdbc" name="tests-dao-jdbc" class="odt-bookmark-anchor"></span></p>
+<h2 id="710-tests-junit-of-class-electionsdaojdbc">7.10. <span style="color: #4f81bd">Tests JUnit of class [ElectionsDaoJdbc]</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000504000001051711870E.png" width="642" height="131" style="display:inline-block; margin:4px;width:16.986cm;height:3.454cm;" class="odt-zoomable" data-zoom-src="images/1000000000000504000001051711870E.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000F6000000DD8B3B1641.png" width="172" height="155" style="display:inline-block; margin:4px;width:4.56cm;height:4.098cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F6000000DD8B3B1641.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000F6000000DD8B3B1641.png" width="172" height="155" style="display:inline-block; margin:4px;width:4.56cm;height:4.098cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F6000000DD8B3B1641.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [Test01] class is the following [JUnit] test class:</p>
+<p>The class [Test01] is the following test class [JUnit]:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> elections.dao.junit;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -2226,9 +2228,9 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#646464">@Before</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> init() {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// the table is cleaned [LISTES]</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// competing lists</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// competitive listings</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        ListeElectorale[] </span><span style="color:#6a3e3e">listes</span><span style="color:#000000"> = </span><span style="color:#0000c0">electionsDao</span><span style="color:#000000">.getListesElectorales();</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// set votes and seats to 0 and eliminate false</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// set votes and seats to 0 and eliminate to false</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">voix</span><span style="color:#000000"> = 0;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">sièges</span><span style="color:#000000"> = 0;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">boolean</span><span style="color:#000000"> </span><span style="color:#6a3e3e">elimine</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">false</span><span style="color:#000000">;</span></span></span>
@@ -2237,7 +2239,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#6a3e3e">liste</span><span style="color:#000000">.setSieges(</span><span style="color:#6a3e3e">sièges</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#6a3e3e">liste</span><span style="color:#000000">.setElimine(</span><span style="color:#6a3e3e">elimine</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// we make this data persistent using the [dao] layer</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// make this data persistent using the [dao] layer</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000c0">electionsDao</span><span style="color:#000000">.setListesElectorales(</span><span style="color:#6a3e3e">listes</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -2249,18 +2251,18 @@
 </code></pre></div>
 
 <ul>
-  <li>line 17: the [<span style="color: #646464">RunWith</span>] annotation, which is a [JUnit] annotation (line 6), ensures integration with Spring via the [<span style="color: #000000">SpringJUnit4ClassRunner</span>] class;
+  <li>line 17: the annotation [RunWith], which is an annotation of [JUnit] (line 6), ensures integration with Spring via the class [SpringJUnit4ClassRunner];
   </li>
-  <li>line 16: the [<span style="color: #646464">SpringApplicationConfiguration</span>] annotation is a [Spring] annotation (line 8) that allows you to specify the configuration classes for the JUnit test. Here, we specify the [AppConfig] class used to configure the project. We then have access to all the Spring objects defined by this configuration class. This is how we can inject, on lines 21–22, a reference to the [DAO] layer that will be tested;
+  <li>line 16: the [SpringApplicationConfiguration] annotation is a [Spring] annotation (line 8) that allows you to specify the configuration classes for the JUnit test. Here, we specify the [AppConfig] class used to configure the project. We then have access to all the Spring objects defined by this configuration class. This is how we can inject, on lines 21–22, a reference to the [DAO] layer that will be tested;
   </li>
-  <li>line 25: The [<span style="color: #646464">Before</span>] annotation indicates a method that must be executed before each test;
+  <li>line 25: the [Before] annotation designates a method that must be executed before each test;
   </li>
-  <li>Lines 26–41: The [init] method sets the votes and seats in the [LISTES] table to zero and the [elimine] boolean to [false];
+  <li>lines 26–41: The method [init] sets the votes and seats in the lists of table [LISTES] to zero and the boolean [elimine] to [false];
   </li>
 </ul>
 
 <p>The only test method is as follows:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
 <span class="odt-code-line"><span class="odt-code-line-content">@Test</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> testElections01() {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;testElections01-------------------------------------&quot;</span><span style="color:#000000">);</span></span></span>
@@ -2271,7 +2273,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        Assert.</span><span style="font-style:italic;color:#000000">assertEquals</span><span style="color:#000000">(6, </span><span style="color:#6a3e3e">nbSiegesAPourvoir</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        Assert.</span><span style="font-style:italic;color:#000000">assertEquals</span><span style="color:#000000">(0.05, </span><span style="color:#6a3e3e">seuilElectoral</span><span style="color:#000000">, 1E-6);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// competing lists</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// competitive listings</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        ListeElectorale[] </span><span style="color:#6a3e3e">listes</span><span style="color:#000000"> = </span><span style="color:#0000c0">electionsDao</span><span style="color:#000000">.getListesElectorales();</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// display read values</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;Nombre de sièges à pourvoir : &quot;</span><span style="color:#000000"> + </span><span style="color:#6a3e3e">nbSiegesAPourvoir</span><span style="color:#000000">);</span></span></span>
@@ -2294,7 +2296,7 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#6a3e3e">elimine</span><span style="color:#000000"> = !</span><span style="color:#6a3e3e">elimine</span><span style="color:#000000">;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// we make this data persistent using the [dao] layer</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// make this data persistent using the [dao] layer</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000c0">electionsDao</span><span style="color:#000000">.setListesElectorales(</span><span style="color:#6a3e3e">listes</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// data re-reading</span></span></span>
@@ -2320,11 +2322,11 @@
 </code></pre></div>
 
 <ul>
-  <li>lines 5-9: we ensure that we can retrieve the contents of the [CONF] table;
+  <li>lines 5-9: we verify that we can retrieve the contents of table [CONF];
   </li>
-  <li>lines 11–19: we display the contents of the [LISTES] table. There are no tests here, only a visual check;
+  <li>lines 11-19: we display the contents of table [LISTES]. There are no tests here, only a visual check;
   </li>
-  <li>lines 21–35: we modify the [LISTES] table in the database by assigning values to the lists’ fields [voices, seats, eliminated];
+  <li>lines 21–35: we modify the [LISTES] table in the database by assigning values to the lists for their [voix, sieges, elimine] fields;
   </li>
   <li>lines 37–51: we read the [LISTES] table again and verify that the result matches what was entered;
   </li>
@@ -2420,23 +2422,23 @@
 <ul>
   <li>lines 1-23: Spring Test logs;
   </li>
-  <li>lines 25-26: the contents of the [CONF] table;
+  <li>lines 25-26: the contents of table [CONF];
   </li>
-  <li>lines 27-34: the initial contents of the [LISTES] table;
+  <li>lines 27-34: the initial contents of table [LISTES];
   </li>
-  <li>lines 35-42: the contents of the [LISTES] table after assigning values to the [voix, sieges, elimine] fields;
+  <li>lines 35-42: the contents of table [LISTES] after assigning values to the fields in [voix, sieges, elimine];
   </li>
 </ul>
 
-<p>Additionally, the JUnit test passes:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000015C000000CBF66E50FE.png" width="243" height="142" style="display:inline-block; margin:4px;width:6.44cm;height:3.757cm;" class="odt-zoomable" data-zoom-src="images/100000000000015C000000CBF66E50FE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>In addition, the JUnit test succeeds:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015C000000CBF66E50FE.png" width="243" height="142" style="display:inline-block; margin:4px;width:6.44cm;height:3.757cm;" class="odt-zoomable" data-zoom-src="images/100000000000015C000000CBF66E50FE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p><a id="refheading318151812363491"></a></p>
-<h2 id="711-creation-of-the-with-dependencies-archive-for-the-dao-layer">7.11. <span style="color: #4f81bd">Creation of the [with-dependencies] archive for the [dao] layer</span></h2>
+<p><span id="refheading318151812363491" name="refheading318151812363491" class="odt-bookmark-anchor"></span></p>
+<h2 id="711-creation-of-the-with-dependencies-archive-from-the-dao-layer">7.11. <span style="color: #4f81bd">Creation of the [with-dependencies] archive from the [dao] layer</span></h2>
 <p>The final project has the following architecture:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000052200000109068314C5.png" width="657" height="133" style="display:inline-block; margin:4px;width:17.383cm;height:3.507cm;" class="odt-zoomable" data-zoom-src="images/100000000000052200000109068314C5.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000052200000109068314C5.png" width="657" height="133" style="display:inline-block; margin:4px;width:17.383cm;height:3.507cm;" class="odt-zoomable" data-zoom-src="images/100000000000052200000109068314C5.png" /></td></tr></table>
 
-<p>Let’s review the project’s Maven configuration:</p>
+<p>Here is the project’s Maven configuration:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project</span> <span style="color:#7f007f">xmlns</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot;</span> <span style="color:#7f007f">xmlns:xsi</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#7f007f">xsi:schemaLocation</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span><span style="color:#008080">&gt;</span></span></span>
@@ -2518,9 +2520,9 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project</span><span style="color:#008080">&gt;</span></span></span>
 </code></pre></div>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000110000001949B862F61.png" width="212" height="315" style="display:inline-block; margin:4px;width:5.611cm;height:8.334cm;" class="odt-zoomable" data-zoom-src="images/1000000000000110000001949B862F61.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000110000001949B862F61.png" width="212" height="315" style="display:inline-block; margin:4px;width:5.611cm;height:8.334cm;" class="odt-zoomable" data-zoom-src="images/1000000000000110000001949B862F61.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>We will generate a single JAR file that will contain the classes from all of the above JARs plus those from the [DAO] layer project. This is done by making a change to the [pom.xml] file:</p>
+<p>We will generate a single jar file that will contain the classes from all of the above JARs plus those from the [DAO] layer project. This is done by making a modification to the [pom.xml] file:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project</span> <span style="color:#7f007f">xmlns</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot;</span> <span style="color:#7f007f">xmlns:xsi</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#7f007f">xsi:schemaLocation</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span><span style="color:#008080">&gt;</span></span></span>
@@ -2565,84 +2567,84 @@
 </code></pre></div>
 
 <ul>
-  <li>lines 25–37: configure a Maven plugin to generate the JAR;
+  <li>lines 25–37: configure a Maven plugin to generate the jar;
   </li>
   <li>line 15: specifies the Java version to use for compilation;
   </li>
 </ul>
 
-<p>Once this change is made, you can generate the JAR as follows [1-10]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004E5000002EDF261F0B0.png" width="627" height="375" style="display:inline-block; margin:4px;width:16.577cm;height:9.91cm;" class="odt-zoomable" data-zoom-src="images/10000000000004E5000002EDF261F0B0.png" /></td></tr></table>
+<p>Once this change is made, the jar can be generated as follows: [1-10]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004E5000002EDF261F0B0.png" width="627" height="375" style="display:inline-block; margin:4px;width:16.577cm;height:9.91cm;" class="odt-zoomable" data-zoom-src="images/10000000000004E5000002EDF261F0B0.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003DF00000141E7C0DBB7.png" width="496" height="161" style="display:inline-block; margin:4px;width:13.111cm;height:4.247cm;" class="odt-zoomable" data-zoom-src="images/10000000000003DF00000141E7C0DBB7.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003DF00000141E7C0DBB7.png" width="496" height="161" style="display:inline-block; margin:4px;width:13.111cm;height:4.247cm;" class="odt-zoomable" data-zoom-src="images/10000000000003DF00000141E7C0DBB7.png" /></td></tr></table>
 
 <ul>
-  <li>In [5], select the project folder using the button [6];
+  <li>In [5], select the project folder using the [6] button;
   </li>
-  <li>in [7], give the build configuration a name;
+  <li>In [7], name the build configuration;
   </li>
-  <li>in [8], enter the list of Maven tasks to execute:
+  <li>In [8], enter the list of Maven goals to execute:
     <ul>
-      <li>[clean]: clears the project’s [target] folder where the generated JAR will be placed;
+      <li>[clean]: clears the [target] folder of the project where the generated jar will be placed;
       </li>
       <li>[compile]: compiles the project;
       </li>
-      <li>[assembly:single]: generates a single JAR file containing all the classes of the project and its dependencies;
+      <li>[assembly:single]: generates a single jar file containing all the classes of the project and its dependencies;
       </li>
     </ul>
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004640000016A4EBC4A4F.png" width="562" height="181" style="display:inline-block; margin:4px;width:14.87cm;height:4.789cm;" class="odt-zoomable" data-zoom-src="images/10000000000004640000016A4EBC4A4F.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004640000016A4EBC4A4F.png" width="562" height="181" style="display:inline-block; margin:4px;width:14.87cm;height:4.789cm;" class="odt-zoomable" data-zoom-src="images/10000000000004640000016A4EBC4A4F.png" /></td></tr></table>
 
 <ul>
-  <li>in [9-10], verify that you have a <b>JDK </b>(Java Development Kit) and not a <b>JRE </b>(Java Runtime Environment). The difference is that the JDK includes a compiler, whereas the JRE does not. If you do not have a JDK, you must add one in [10] using [11]. To do this, follow the procedure described in section<a href="#refheading17454269506693"><u><span style="color: #0563c1"> 3.1</span></u></a>;
+  <li>In [9-10], verify that you have a <b>JDK </b>(Java Development Kit) and not a <b>JRE </b>(Java Runtime Environment). The difference is that JDK includes a compiler, whereas JRE does not. If you do not have JDK, you must add one in [10] with [11]. To do this, follow the procedure described in section<a href="td-classes.html#refheading17454269506693"><u><span style="color: #0563c1"> 3.1</span></u></a>;
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004F2000000EE9C7D9767.png" width="633" height="119" style="display:inline-block; margin:4px;width:16.748cm;height:3.149cm;" class="odt-zoomable" data-zoom-src="images/10000000000004F2000000EE9C7D9767.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004F2000000EE9C7D9767.png" width="633" height="119" style="display:inline-block; margin:4px;width:16.748cm;height:3.149cm;" class="odt-zoomable" data-zoom-src="images/10000000000004F2000000EE9C7D9767.png" /></td></tr></table>
 
 <ul>
-  <li>In [17], run the build configuration;
+  <li>In [17], run the execution configuration;
   </li>
-  <li>in [13], the generated archive;
+  <li>In [13], the generated archive;
   </li>
 </ul>
 
 <p>You can open this archive with an unzipper:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000013500000180C2689868.png" width="216" height="269" style="display:inline-block; margin:4px;width:5.72cm;height:7.108cm;" class="odt-zoomable" data-zoom-src="images/100000000000013500000180C2689868.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000013500000180C2689868.png" width="216" height="269" style="display:inline-block; margin:4px;width:5.72cm;height:7.108cm;" class="odt-zoomable" data-zoom-src="images/100000000000013500000180C2689868.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p><a id="refheading22697565848973"></a></p>
+<p><span id="refheading22697565848973" name="refheading22697565848973" class="odt-bookmark-anchor"></span></p>
 <h2 id="712-testing-the-dao-layer-archive">7.12. <span style="color: #4f81bd">Testing the [DAO] layer archive</span></h2>
 <p>Let’s create a standard Eclipse project (not Maven) [1]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002D5000000BFFAF27BA0.png" width="363" height="96" style="display:inline-block; margin:4px;width:9.592cm;height:2.528cm;" class="odt-zoomable" data-zoom-src="images/10000000000002D5000000BFFAF27BA0.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002D5000000BFFAF27BA0.png" width="363" height="96" style="display:inline-block; margin:4px;width:9.592cm;height:2.528cm;" class="odt-zoomable" data-zoom-src="images/10000000000002D5000000BFFAF27BA0.png" /></td></tr></table>
 
-<p>Let&#x27;s copy and paste the [dao.console] package from the [elections-dao-jdbc-01] project into the [elections-dao-jdbc-02] project [2]. Several errors appear because the [Main] class references classes that are not in its [Classpath]. We will modify the [Classpath].</p>
-<p>First, we create [2-8] a [lib] folder in the new project:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005AF0000028393526CB7.png" width="680" height="301" style="display:inline-block; margin:4px;width:17.999cm;height:7.953cm;" class="odt-zoomable" data-zoom-src="images/10000000000005AF0000028393526CB7.png" /></td></tr></table>
+<p>Let’s copy and paste the [dao.console] package from the [elections-dao-jdbc-01] project into the [elections-dao-jdbc-02] [2] project. Numerous errors appear because the [Main] class references classes that are not in its [Classpath]. We will modify this one.</p>
+<p>First, we create a folder named [2-8] in the new project:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005AF0000028393526CB7.png" width="680" height="301" style="display:inline-block; margin:4px;width:17.999cm;height:7.953cm;" class="odt-zoomable" data-zoom-src="images/10000000000005AF0000028393526CB7.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004B9000001363273150F.png" width="605" height="155" style="display:inline-block; margin:4px;width:15.995cm;height:4.101cm;" class="odt-zoomable" data-zoom-src="images/10000000000004B9000001363273150F.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004B9000001363273150F.png" width="605" height="155" style="display:inline-block; margin:4px;width:15.995cm;height:4.101cm;" class="odt-zoomable" data-zoom-src="images/10000000000004B9000001363273150F.png" /></td></tr></table>
 
-<p>In [9], we place the archive created in the previous step into the [lib] folder, then modify the project’s Build Path:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000446000001E12F4F0629.png" width="547" height="240" style="display:inline-block; margin:4px;width:14.473cm;height:6.362cm;" class="odt-zoomable" data-zoom-src="images/1000000000000446000001E12F4F0629.png" /></td></tr></table>
+<p>In [9], we place the archive created in the previous step into the [lib] folder, then we modify the project’s Build Path:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000446000001E12F4F0629.png" width="547" height="240" style="display:inline-block; margin:4px;width:14.473cm;height:6.362cm;" class="odt-zoomable" data-zoom-src="images/1000000000000446000001E12F4F0629.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004690000016F69FAE278.png" width="565" height="184" style="display:inline-block; margin:4px;width:14.937cm;height:4.856cm;" class="odt-zoomable" data-zoom-src="images/10000000000004690000016F69FAE278.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004690000016F69FAE278.png" width="565" height="184" style="display:inline-block; margin:4px;width:14.937cm;height:4.856cm;" class="odt-zoomable" data-zoom-src="images/10000000000004690000016F69FAE278.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000590000002ABEFCC8920.png" width="680" height="326" style="display:inline-block; margin:4px;width:17.999cm;height:8.632cm;" class="odt-zoomable" data-zoom-src="images/1000000000000590000002ABEFCC8920.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000590000002ABEFCC8920.png" width="680" height="326" style="display:inline-block; margin:4px;width:17.999cm;height:8.632cm;" class="odt-zoomable" data-zoom-src="images/1000000000000590000002ABEFCC8920.png" /></td></tr></table>
 
 <ul>
-  <li>in [18], we imported the archive of the [DAO] layer created previously;
+  <li>In [18], we have imported the archive of the layer [DAO] created previously;
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000307000000DBE24C6827.png" width="388" height="109" style="display:inline-block; margin:4px;width:10.253cm;height:2.896cm;" class="odt-zoomable" data-zoom-src="images/1000000000000307000000DBE24C6827.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000307000000DBE24C6827.png" width="388" height="109" style="display:inline-block; margin:4px;width:10.253cm;height:2.896cm;" class="odt-zoomable" data-zoom-src="images/1000000000000307000000DBE24C6827.png" /></td></tr></table>
 
 <ul>
-  <li>in [19], the project no longer shows any errors;
+  <li>In [19], the project no longer has any errors;
   </li>
 </ul>
 
-<p>We can then run the [Main] class. We get the same results as before.</p>
+<p>We can then run the [Main] class. We obtain the same results as before.</p>
 
 
 

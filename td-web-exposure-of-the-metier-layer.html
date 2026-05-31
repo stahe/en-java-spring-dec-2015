@@ -12,10 +12,10 @@
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/en-java-spring-dec-2015/td-web-exposure-of-the-business-layer.html">
+        <link rel="canonical" href="https://stahe.github.io/en-java-spring-dec-2015/td-web-exposure-of-the-metier-layer.html">
       
       
-        <link rel="prev" href="course-exposing-a-database-on-the-web-with-spring-mvc.html">
+        <link rel="prev" href="cours-exposing-a-database-on-the-web-with-spring-mvc.html">
       
       
         <link rel="next" href="td-creating-a-client-for-the-web-service.html">
@@ -29,7 +29,7 @@
     
     
       
-        <title>14. [TD]: Web exposure of the [business] layer - Introduction to the Java Language and the Spring Ecosystem</title>
+        <title>14. [TD]: Web exposure of the [metier] layer - Introduction to the Java Language and the Spring Ecosystem</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#14-td-web-exposure-of-the-business-layer" class="md-skip">
+        <a href="#14-td-web-exposure-of-the-metier-layer" class="md-skip">
           Skip to content
         </a>
       
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              14. [TD]: Web exposure of the [business] layer
+              14. [TD]: Web exposure of the [metier] layer
             
           </span>
         </div>
@@ -330,14 +332,14 @@
   
   
     <li class="md-nav__item">
-      <a href="assignment-the-problem.html" class="md-nav__link">
+      <a href="td-the-problem.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. [Assignment]: The Problem
+    2. [TD]: The Problem
   
 
     
@@ -391,7 +393,7 @@
   <span class="md-ellipsis">
     
   
-    4. [TD]: Layered architectures
+    4. [TD]: Layered Architectures
   
 
     
@@ -411,14 +413,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-introduction-to-the-spring-framework.html" class="md-nav__link">
+      <a href="cours-introduction-to-the-spring-framework.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    5. [Course]: Introduction to the Spring Framework
+    5. [Cours]: Introduction to the Spring Framework
   
 
     
@@ -438,14 +440,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-introduction-to-the-jdbc-api.html" class="md-nav__link">
+      <a href="cours-introduction-to-api-jdbc.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. [Course]: Introduction to the JDBC API
+    6. [Cours]: Introduction to API JDBC
   
 
     
@@ -465,14 +467,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-implementation-of-the-dao-layer-of-the-td-using-the-jdbc-api.html" class="md-nav__link">
+      <a href="td-implementation-of-the-dao-layer-of-td-with-api-and-jdbc.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    7. [TD]: Implementation of the [DAO] layer of the TD using the JDBC API
+    7. [TD]: Implementation of the [DAO] layer of TD with API and JDBC
   
 
     
@@ -492,14 +494,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-the-business-layer.html" class="md-nav__link">
+      <a href="td-the-metier-layer.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8. [TD]: The [business] layer
+    8. [TD]: The [metier] layer
   
 
     
@@ -519,14 +521,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-implementation-of-the-ui-layer-with-a-console-program.html" class="md-nav__link">
+      <a href="td-implementation-of-the-ui-layer-using-a-console-program.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    9. [TD]: Implementation of the [ui] layer with a console program
+    9. [TD]: Implementation of the [ui] layer using a console program
   
 
     
@@ -546,14 +548,14 @@
   
   
     <li class="md-nav__item">
-      <a href="assignment-implementation-of-the-ui-layer-using-a-swing-interface--.html" class="md-nav__link">
+      <a href="td-implementation-of-the-ui-layer-with-a-swing-interface--.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    10. [Assignment]: Implementation of the [ui] layer using a Swing interface- 
+    10. [TD]: Implementation of the [ui] layer with a Swing interface- 
   
 
     
@@ -573,14 +575,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-managing-relational-databases-with-spring-data.html" class="md-nav__link">
+      <a href="cours-managing-relational-databases-with-spring-data.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    11. [Course]: Managing Relational Databases with Spring Data
+    11. [Cours]: Managing Relational Databases with Spring Data
   
 
     
@@ -600,14 +602,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-implementation-of-the-dao-layer-of-the-td-using-spring-data.html" class="md-nav__link">
+      <a href="td-implementation-of-the-dao-layer-of-td-with-spring-data.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    12. [TD]: Implementation of the [DAO] layer of the TD using [Spring Data]
+    12. [TD]: Implementation of the [DAO] layer of TD with [Spring Data]
   
 
     
@@ -627,14 +629,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-exposing-a-database-on-the-web-with-spring-mvc.html" class="md-nav__link">
+      <a href="cours-exposing-a-database-on-the-web-with-spring-mvc.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    13. [Course]: Exposing a Database on the Web with Spring MVC
+    13. [Cours]: Exposing a database on the web with Spring MVC
   
 
     
@@ -670,7 +672,7 @@
   <span class="md-ellipsis">
     
   
-    14. [TD]: Web exposure of the [business] layer
+    14. [TD]: Web exposure of the [metier] layer
   
 
     
@@ -681,14 +683,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="td-web-exposure-of-the-business-layer.html" class="md-nav__link md-nav__link--active">
+      <a href="td-web-exposure-of-the-metier-layer.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    14. [TD]: Web exposure of the [business] layer
+    14. [TD]: Web exposure of the [metier] layer
   
 
     
@@ -725,15 +727,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#142-the-eclipse-project-for-the-business-layer" class="md-nav__link">
+  <a href="#142-the-eclipse-project-for-the-metier-layer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        14.2. The Eclipse project for the [business] layer
+        14.2. The Eclipse project for the [métier] layer
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="14.2. The Eclipse project for the [business] layer">
+    <nav class="md-nav" aria-label="14.2. The Eclipse project for the [métier] layer">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -759,10 +761,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#1423-implementation-of-the-business-layer" class="md-nav__link">
+  <a href="#1423-implementation-of-the-metier-layer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        14.2.3. Implementation of the [business] layer
+        14.2.3. Implementation of the [métier] layer
       
     </span>
   </a>
@@ -770,10 +772,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#1424-testing-the-business-layer" class="md-nav__link">
+  <a href="#1424-testing-the-metier-layer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        14.2.4. Testing the [business] layer
+        14.2.4. Testing the [métier] layer
       
     </span>
   </a>
@@ -830,10 +832,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#147-the-response-from-the-web-service-urls" class="md-nav__link">
+  <a href="#147-the-response-from-the-url-of-the-web-service" class="md-nav__link">
     <span class="md-ellipsis">
       
-        14.7. The response from the web service URLs
+        14.7. The response from the URL of the web service
       
     </span>
   </a>
@@ -844,7 +846,7 @@
   <a href="#148-implementation-of-the-web-service-json" class="md-nav__link">
     <span class="md-ellipsis">
       
-        14.8. Implementation of the web service / JSON
+        14.8. Implementation of the web service / jSON
       
     </span>
   </a>
@@ -884,7 +886,7 @@
   <span class="md-ellipsis">
     
   
-    15. [TD]: Creating a client for the web service
+    15. [TD]: creating a client for the web service
   
 
     
@@ -904,14 +906,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-securing-access-to-a-web-service-with-spring-security.html" class="md-nav__link">
+      <a href="cours-securing-access-to-a-web-service-with-spring-security.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    16. [Course]: Securing access to a web service with Spring Security
+    16. [Cours]: Securing access to a web service with Spring Security
   
 
     
@@ -938,7 +940,7 @@
   <span class="md-ellipsis">
     
   
-    17. [TD]: Securing the web server / JSON for elections
+    17. [TD]: securing the web server / jSON for elections
   
 
     
@@ -958,14 +960,14 @@
   
   
     <li class="md-nav__item">
-      <a href="course-cross-origin-resource-sharing.html" class="md-nav__link">
+      <a href="cours-cross-domain-access-management.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    18. [Course]: Cross-Origin Resource Sharing
+    18. [Cours]: Cross-domain access management
   
 
     
@@ -985,14 +987,14 @@
   
   
     <li class="md-nav__item">
-      <a href="td-cross-origin-resource-sharing-cors.html" class="md-nav__link">
+      <a href="td-elections-with-cross-domain-requests.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    19. [TD] Cross-Origin Resource Sharing (CORS)
+    19. [TD] Elections with cross-domain requests
   
 
     
@@ -1019,7 +1021,7 @@
   <span class="md-ellipsis">
     
   
-    20. Asynchronous Programming with RxJava
+    20. Asynchronous programming with RxJava
   
 
     
@@ -1103,31 +1105,31 @@
 
 
 
-<p><a id="refheading18028265679331"></a></p>
-<h1 id="14-td-web-exposure-of-the-business-layer">14. <span style="color: #365f91">[TD]: Web exposure of the [business] layer</span></h1>
-<p><strong>Keywords</strong>: multi-tier architecture, Spring, dependency injection, web service / JSON, client / server.</p>
+<p><span id="refheading18028265679331" name="refheading18028265679331" class="odt-bookmark-anchor"></span></p>
+<h1 id="14-td-web-exposure-of-the-metier-layer">14. <span style="color: #365f91"><strong>[TD]: Web exposure of the [metier] layer</strong></span></h1>
+<p><strong>Keywords</strong>: multi-tier architecture, Spring, dependency injection, web service / jSON, client / server.</p>
 <p>Let’s return to the current architecture of the TD application:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004D20000010079CD4A52.png" width="617" height="128" style="display:inline-block; margin:4px;width:16.325cm;height:3.387cm;" class="odt-zoomable" data-zoom-src="images/10000000000004D20000010079CD4A52.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004D20000010079CD4A52.png" width="617" height="128" style="display:inline-block; margin:4px;width:16.325cm;height:3.387cm;" class="odt-zoomable" data-zoom-src="images/10000000000004D20000010079CD4A52.png" /></td></tr></table>
 
 <p>We will evolve this architecture into the following:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004D8000001138084BFB3.png" width="620" height="137" style="display:inline-block; margin:4px;width:16.404cm;height:3.637cm;" class="odt-zoomable" data-zoom-src="images/10000000000004D8000001138084BFB3.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004D8000001138084BFB3.png" width="620" height="137" style="display:inline-block; margin:4px;width:16.404cm;height:3.637cm;" class="odt-zoomable" data-zoom-src="images/10000000000004D8000001138084BFB3.png" /></td></tr></table>
 
-<p>in order to expose the [IMetier] interface of the business layer on the web. To do this, we will follow the methodology described in section<a href="#refheading416278986338762"><u><span style="color: #0563c1"> 13.5</span></u></a>.</p>
-<p><a id="refheading1217181037674463"></a></p>
+<p>in order to expose the [IMetier] interface of the business layer on the web. To do this, we will follow the methodology described in section<a href="cours-exposing-a-database-on-the-web-with-spring-mvc.html#refheading416278986338762"><u><span style="color: #0563c1"> 13.5</span></u></a>.</p>
+<p><span id="refheading1217181037674463" name="refheading1217181037674463" class="odt-bookmark-anchor"></span></p>
 <h2 id="141-support">14.1. <span style="color: #4f81bd">Support</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001060000007DF83B60DF.png" width="183" height="87" style="display:inline-block; margin:4px;width:4.851cm;height:2.314cm;" class="odt-zoomable" data-zoom-src="images/10000000000001060000007DF83B60DF.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001060000007DF83B60DF.png" width="183" height="87" style="display:inline-block; margin:4px;width:4.851cm;height:2.314cm;" class="odt-zoomable" data-zoom-src="images/10000000000001060000007DF83B60DF.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p><a id="refheading987748731570901"></a></p>
-<p>The projects for this chapter can be found in the [support / chap-14] folder.</p>
-<p><a id="refheading180302656793311"></a></p>
-<h2 id="142-the-eclipse-project-for-the-business-layer">14.2. <span style="color: #4f81bd">The Eclipse project for the [business] layer</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004DA000000FB45BFD6B4.png" width="621" height="126" style="display:inline-block; margin:4px;width:16.431cm;height:3.321cm;" class="odt-zoomable" data-zoom-src="images/10000000000004DA000000FB45BFD6B4.png" /></td></tr></table>
+<p><span id="refheading987748731570901" name="refheading987748731570901" class="odt-bookmark-anchor"></span></p>
+<p>The projects in this chapter can be found in the [support / chap-14] folder.</p>
+<p><span id="refheading180302656793311" name="refheading180302656793311" class="odt-bookmark-anchor"></span></p>
+<h2 id="142-the-eclipse-project-for-the-metier-layer">14.2. <span style="color: #4f81bd">The Eclipse project for the [métier] layer</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004DA000000FB45BFD6B4.png" width="621" height="126" style="display:inline-block; margin:4px;width:16.431cm;height:3.321cm;" class="odt-zoomable" data-zoom-src="images/10000000000004DA000000FB45BFD6B4.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000118000000EA47979940.png" width="196" height="164" style="display:inline-block; margin:4px;width:5.181cm;height:4.33cm;" class="odt-zoomable" data-zoom-src="images/1000000000000118000000EA47979940.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000118000000EA47979940.png" width="196" height="164" style="display:inline-block; margin:4px;width:5.181cm;height:4.33cm;" class="odt-zoomable" data-zoom-src="images/1000000000000118000000EA47979940.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p><a id="refheading251900391218965"></a></p>
+<p><span id="refheading251900391218965" name="refheading251900391218965" class="odt-bookmark-anchor"></span></p>
 <h3 id="1421-maven-configuration">14.2.1. <span style="color: #4f81bd">Maven Configuration</span></h3>
-<p>The [business] layer project is a Maven project configured by the following [pom.xml] file:</p>
+<p>The [métier] layer project is a Maven project configured by the following [pom.xml] file:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;?</span><span style="color:#3f7f7f">xml</span> <span style="color:#7f007f">version</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;1.0&quot;</span> <span style="color:#7f007f">encoding</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;UTF-8&quot;</span><span style="color:#008080">?&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project</span> <span style="color:#7f007f">xmlns</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot;</span></span></span>
@@ -1184,16 +1186,16 @@
 </code></pre></div>
 
 <ul>
-  <li>lines 18–22: the dependency on the [DAO] layer built in paragraph<a href="#refheading2192602014630537"><u><span style="color: #0563c1"> 12</span></u></a>;
+  <li>lines 18–22: the dependency on the [DAO] layer built in paragraph<a href="td-implementation-of-the-dao-layer-of-td-with-spring-data.html#refheading2192602014630537"><u><span style="color: #0563c1"> 12</span></u></a>;
   </li>
   <li>lines 23–34: the dependencies required for testing;
   </li>
 </ul>
-<p><a id="refheading251902391218965"></a></p>
+<p><span id="refheading251902391218965" name="refheading251902391218965" class="odt-bookmark-anchor"></span></p>
 <h3 id="1422-spring-configuration">14.2.2. <span style="color: #4f81bd">Spring Configuration</span></h3>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000011700000083837432B9.png" width="196" height="92" style="display:inline-block; margin:4px;width:5.181cm;height:2.432cm;" class="odt-zoomable" data-zoom-src="images/100000000000011700000083837432B9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000011700000083837432B9.png" width="196" height="92" style="display:inline-block; margin:4px;width:5.181cm;height:2.432cm;" class="odt-zoomable" data-zoom-src="images/100000000000011700000083837432B9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The [business] layer project is a Spring project configured by the following [MetierConfig] file:</p>
+<p>The [métier] layer project is a Spring project configured by the following [MetierConfig] file:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> elections.metier.config;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1209,50 +1211,50 @@
 </code></pre></div>
 
 <ul>
-  <li>We do not use the [@Configuration] annotation here, which would make the class a Spring configuration class. The presence of the [@Import] and [@ComponentScan] annotations automatically makes it a configuration class;
+  <li>We do not use the [@Configuration] annotation here, which would make the class a Spring configuration class. The presence of the [@Import, @ComponentScan] annotations automatically makes it a configuration class;
   </li>
-  <li>Line 8: We import the configuration file from the [DAO] layer. We then have access to all the beans defined by this file;
+  <li>line 8: we import the configuration file from the [DAO] layer. We then have access to all the beans defined by this file;
   </li>
-  <li>Line 9: Other Spring beans are to be found in the [<span style="color: #2a00ff">elections.metier.service</span>] folder;
+  <li>line 9: other Spring beans are to be found in the [elections.metier.service] folder;
   </li>
 </ul>
-<p><a id="refheading251904391218965"></a></p>
-<h3 id="1423-implementation-of-the-business-layer">14.2.3. <span style="color: #4f81bd">Implementation of the [business] layer</span></h3>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000010C0000008FFD111688.png" width="187" height="100" style="display:inline-block; margin:4px;width:4.96cm;height:2.648cm;" class="odt-zoomable" data-zoom-src="images/100000000000010C0000008FFD111688.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p><span id="refheading251904391218965" name="refheading251904391218965" class="odt-bookmark-anchor"></span></p>
+<h3 id="1423-implementation-of-the-metier-layer">14.2.3. <span style="color: #4f81bd">Implementation of the [métier] layer</span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000010C0000008FFD111688.png" width="187" height="100" style="display:inline-block; margin:4px;width:4.96cm;height:2.648cm;" class="odt-zoomable" data-zoom-src="images/100000000000010C0000008FFD111688.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The implementation of the [business] layer is the one defined in Section<a href="#refheading318251812363491"><u><span style="color: #0563c1"> 8.5</span></u></a>.</p>
-<p><a id="refheading251906391218965"></a></p>
-<h3 id="1424-testing-the-business-layer">14.2.4. <span style="color: #4f81bd">Testing the [business] layer</span></h3>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000010500000096106C9004.png" width="183" height="105" style="display:inline-block; margin:4px;width:4.83cm;height:2.776cm;" class="odt-zoomable" data-zoom-src="images/100000000000010500000096106C9004.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The implementation of the [métier] layer is the one defined in Section<a href="td-the-metier-layer.html#refheading318251812363491"><u><span style="color: #0563c1"> 8.5</span></u></a>.</p>
+<p><span id="refheading251906391218965" name="refheading251906391218965" class="odt-bookmark-anchor"></span></p>
+<h3 id="1424-testing-the-metier-layer">14.2.4. <span style="color: #4f81bd">Testing the [métier] layer</span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000010500000096106C9004.png" width="183" height="105" style="display:inline-block; margin:4px;width:4.83cm;height:2.776cm;" class="odt-zoomable" data-zoom-src="images/100000000000010500000096106C9004.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The test class is the one described in Section<a href="#refheading318231812363491"><u><span style="color: #0563c1"> 8.6</span></u></a>.</p>
+<p>The test class is the one described in Section<a href="td-the-metier-layer.html#refheading318231812363491"><u><span style="color: #0563c1"> 8.6</span></u></a>.</p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
-<p><strong>Task</strong>: Implement the [business] layer project and pass its unit test. Generate the layer archive in the local Maven repository (Run As / Maven / Install).</p>
+<p><strong>Task</strong>: Implement the [métier] layer project and pass its unit test. Generate the layer archive in the local Maven repository (run as/Maven/install).</p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
 
-<p><a id="refheading18030265679331"></a></p>
+<p><span id="refheading18030265679331" name="refheading18030265679331" class="odt-bookmark-anchor"></span></p>
 <h2 id="143-the-eclipse-project-for-the-web-layer">14.3. <span style="color: #4f81bd">The Eclipse project for the [web] layer</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004E700000109B8AD6479.png" width="628" height="133" style="display:inline-block; margin:4px;width:16.603cm;height:3.507cm;" class="odt-zoomable" data-zoom-src="images/10000000000004E700000109B8AD6479.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004E700000109B8AD6479.png" width="628" height="133" style="display:inline-block; margin:4px;width:16.603cm;height:3.507cm;" class="odt-zoomable" data-zoom-src="images/10000000000004E700000109B8AD6479.png" /></td></tr></table>
 
-<p>The web layer is a Spring MVC layer:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000046A000001643A4134AE.png" width="565" height="178" style="display:inline-block; margin:4px;width:14.949cm;height:4.71cm;" class="odt-zoomable" data-zoom-src="images/100000000000046A000001643A4134AE.png" /></td></tr></table>
+<p>The web layer is a Spring layer MVC:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000046A000001643A4134AE.png" width="565" height="178" style="display:inline-block; margin:4px;width:14.949cm;height:4.71cm;" class="odt-zoomable" data-zoom-src="images/100000000000046A000001643A4134AE.png" /></td></tr></table>
 
 <p>The Eclipse project has the following structure:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000144000000DF0DF25CC2.png" width="227" height="156" style="display:inline-block; margin:4px;width:6.001cm;height:4.129cm;" class="odt-zoomable" data-zoom-src="images/1000000000000144000000DF0DF25CC2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000E2000000AAC294C278.png" width="158" height="119" style="display:inline-block; margin:4px;width:4.189cm;height:3.15cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E2000000AAC294C278.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000144000000DF0DF25CC2.png" width="227" height="156" style="display:inline-block; margin:4px;width:6.001cm;height:4.129cm;" class="odt-zoomable" data-zoom-src="images/1000000000000144000000DF0DF25CC2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E2000000AAC294C278.png" width="158" height="119" style="display:inline-block; margin:4px;width:4.189cm;height:3.15cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E2000000AAC294C278.png" /></td></tr></table>
 
 <ul>
   <li>[Boot.java] is the class that launches the web service;
   </li>
   <li>[WebConfig.java] is the web service configuration class;
   </li>
-  <li>[Response.java] is the response generated by the various URLs of the web service;
+  <li>[Response.java] is the response generated by the various URL components of the web service;
   </li>
   <li>[ElectionsController] is the web service implementation class;
   </li>
 </ul>
 
-<p><a id="refheading18032265679331"></a></p>
-<h2 id="144-maven-configuration">14.4. <span style="color: #4f81bd">Maven Configuration</span></h2>
+<p><span id="refheading18032265679331" name="refheading18032265679331" class="odt-bookmark-anchor"></span></p>
+<h2 id="144-maven-configuration">14.4. <span style="color: #4f81bd"><strong>Maven Configuration</strong></span></h2>
 <p>The project is a Maven project configured by the following [pom.xml] file:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project</span> <span style="color:#7f007f">xmlns</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot;</span> <span style="color:#7f007f">xmlns:xsi</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span>
@@ -1304,15 +1306,15 @@
 </code></pre></div>
 
 <ul>
-  <li>lines 19–23: the dependency on the [business] layer archive. This is the one we created in paragraph<a href="#refheading18028265679331"><u><span style="color: #0563c1"> 14</span></u></a>;
+  <li>lines 19–23: the dependency on the [métier] layer archive. This is the one we created in paragraph<a href="#refheading18028265679331"><u><span style="color: #0563c1"> 14</span></u></a>;
   </li>
-  <li>lines 25–28: the dependency for a Spring MVC application;
+  <li>lines 25–28: the dependency for the Spring application MVC;
   </li>
 </ul>
 
-<p><a id="refheading18034265679331"></a></p>
+<p><span id="refheading18034265679331" name="refheading18034265679331" class="odt-bookmark-anchor"></span></p>
 <h2 id="145-spring-configuration">14.5. <span style="color: #4f81bd">Spring Configuration</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000014100000093208C1DB3.png" width="225" height="103" style="display:inline-block; margin:4px;width:5.941cm;height:2.722cm;" class="odt-zoomable" data-zoom-src="images/100000000000014100000093208C1DB3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014100000093208C1DB3.png" width="225" height="103" style="display:inline-block; margin:4px;width:5.941cm;height:2.722cm;" class="odt-zoomable" data-zoom-src="images/100000000000014100000093208C1DB3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The [WebConfig] class configures the web service:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -1369,18 +1371,18 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<ul>
-  <li>The meaning of this configuration was explained in Section<a href="#refheading17988265679331"><u><span style="color: #0563c1"> 13.5.3.1</span></u></a>. We will only explain the new features:
+<ol>
+  <li>The meaning of this configuration was explained in section<a href="cours-exposing-a-database-on-the-web-with-spring-mvc.html#refheading17988265679331"><u><span style="color: #0563c1"> 13.5.3.1</span></u></a>. We will only explain the new features:
   </li>
-  <li>line 22: we import the configuration file from the [business] layer to make use of all its beans;
+  <li>line 22: we import the configuration file for the [métier] layer to make use of all its beans;
   </li>
-  <li>line 23: we specify that other beans will be found in the [<span style="color: #2a00ff">elections.webjson.server.service</span>] folder;
+  <li>line 23: we specify that other beans will be found in the [elections.webjson.server.service] folder;
   </li>
-</ul>
+</ol>
 
-<p><a id="refheading18036265679331"></a></p>
+<p><span id="refheading18036265679331" name="refheading18036265679331" class="odt-bookmark-anchor"></span></p>
 <h2 id="146-the-web-service-launch-class">14.6. <span style="color: #4f81bd">The web service launch class</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001390000009220D29527.png" width="219" height="102" style="display:inline-block; margin:4px;width:5.791cm;height:2.701cm;" class="odt-zoomable" data-zoom-src="images/10000000000001390000009220D29527.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001390000009220D29527.png" width="219" height="102" style="display:inline-block; margin:4px;width:5.791cm;height:2.701cm;" class="odt-zoomable" data-zoom-src="images/10000000000001390000009220D29527.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The [Boot] class launches the web service as follows:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
@@ -1398,15 +1400,15 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<ul>
-  <li>Line 10: The static method [<span style="color: #000000">SpringApplication.</span><i><span style="color: #000000">run</span></i>] will use the configuration file [WebConfig]. Because of the [@EnableAutoConfiguration] annotation, Spring Boot will start the Tomcat server and deploy the web service on it;
+<ol>
+  <li>Line 10: The static method [SpringApplication.run] will use the configuration file [WebConfig]. Because of the annotation [@EnableAutoConfiguration], Spring Boot will start the Tomcat server and deploy the web service on it;
   </li>
-</ul>
-<p><a id="refheading18038265679331"></a></p>
-<h2 id="147-the-response-from-the-web-service-urls">14.7. <span style="color: #4f81bd">The response from the web service URLs</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000146000000A451BFCA3B.png" width="228" height="115" style="display:inline-block; margin:4px;width:6.04cm;height:3.039cm;" class="odt-zoomable" data-zoom-src="images/1000000000000146000000A451BFCA3B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+</ol>
+<p><span id="refheading18038265679331" name="refheading18038265679331" class="odt-bookmark-anchor"></span></p>
+<h2 id="147-the-response-from-the-url-of-the-web-service">14.7. <span style="color: #4f81bd">The response from the URL of the web service</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000146000000A451BFCA3B.png" width="228" height="115" style="display:inline-block; margin:4px;width:6.04cm;height:3.039cm;" class="odt-zoomable" data-zoom-src="images/1000000000000146000000A451BFCA3B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>All URLs of the web service / JSON send the same type of response:</p>
+<p>All URL requests from the web service / jSON send the same type of response:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> elections.webjson.service;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1438,12 +1440,12 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>This class was introduced and discussed in Section<a href="#refheading399246986338762"><u><span style="color: #0563c1"> 13.5.5.3</span></u></a>.</p>
-<p><a id="refheading18040265679331"></a></p>
-<h2 id="148-implementation-of-the-web-service-json">14.8. <span style="color: #4f81bd">Implementation of the web service / JSON</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000146000000A451BFCA3B.png" width="228" height="115" style="display:inline-block; margin:4px;width:6.04cm;height:3.039cm;" class="odt-zoomable" data-zoom-src="images/1000000000000146000000A451BFCA3B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>This class was introduced and discussed in Section<a href="cours-exposing-a-database-on-the-web-with-spring-mvc.html#refheading399246986338762"><u><span style="color: #0563c1"> 13.5.5.3</span></u></a>.</p>
+<p><span id="refheading18040265679331" name="refheading18040265679331" class="odt-bookmark-anchor"></span></p>
+<h2 id="148-implementation-of-the-web-service-json">14.8. <span style="color: #4f81bd">Implementation of the web service / jSON</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000146000000A451BFCA3B.png" width="228" height="115" style="display:inline-block; margin:4px;width:6.04cm;height:3.039cm;" class="odt-zoomable" data-zoom-src="images/1000000000000146000000A451BFCA3B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The /jSON web service is implemented by the following [ElectionsController] class:</p>
+<p>The web service / jSON is implemented by the following class [ElectionsController]:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> elections.webjson.service;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
@@ -1535,68 +1537,68 @@
 </code></pre></div>
 
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
-<p><strong>Task</strong>: Following the steps in Section<a href="#refheading480904986338762"><u><span style="color: #0563c1"> 13.5.5</span></u></a>, complete the code for the [<span style="color: #000000">ElectionsController</span>] class.</p>
+<p><strong>Task</strong>: Following the steps in Section<a href="cours-exposing-a-database-on-the-web-with-spring-mvc.html#refheading480904986338762"><u><span style="color: #0563c1"> 13.5.5</span></u></a>, complete the code for the [ElectionsController] class.</p>
 <hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
 <p><strong>Notes</strong>: </p>
-<ul>
-  <li>There are no JSON filters here because the [CONF] and [LISTES] tables are not linked by a foreign key relationship, which significantly simplifies the web service code;
+<ol>
+  <li>There are no jSON filters here because the tables [CONF] and [LISTES] are not linked by a foreign key relationship, which significantly simplifies the web service code;
   </li>
   <li>Do not forget the various necessary Spring annotations;
   </li>
-  <li>The URLs will be named after the associated methods;
+  <li>We will name the URL methods after their associated methods;
   </li>
-  <li>The [setListeElectorales] method is called with a [POST] operation. The posted value is the array of competing lists (of type <i>ListeElectorale[]) </i>with their attributes [seats, votes, eliminated], which must be saved to the database. This method returns a [Response&lt;Void&gt;] with a [status=0] field if there were no errors, otherwise something else;
+  <li>The [setListeElectorales] method is called with a [POST] operation. The posted value is the array of competing lists (of type <i>ListeElectorale[]) </i>with their [sieges, voix, elimine] attributes, which must be saved to the database. This method returns a type [Response&lt;Void&gt;] with a field [status=0] if there were no errors, otherwise something else;
   </li>
-  <li>The [calculateSeats] method is called with a [POST] operation. The posted value is the array of competing lists (of type <i>ElectoralList[]) </i>with their attributes [name, votes]. This method returns a [Response&lt;<i>ElectoralList[]</i>&gt;] with, as its body, the electoral lists with their [seats, eliminated] fields initialized;
+  <li>The [calculerSieges] method is called with a [POST] operation. The posted value is the array of competing lists (of type <i>ListeElectorale[]) </i>with their [nom, voix] attributes. This method returns a [Response&lt;<i>ListeElectorale[]</i>&gt;] type with, as its body, the electoral lists with their [sieges, elimine] fields initialized;
   </li>
-</ul>
+</ol>
 
-<p><a id="refheading18042265679331"></a></p>
+<p><span id="refheading18042265679331" name="refheading18042265679331" class="odt-bookmark-anchor"></span></p>
 <h2 id="149-tests">14.9. <span style="color: #4f81bd">Tests</span></h2>
 <p>After launching the web service, perform the following tests to ensure the web service is functioning properly using the [Advanced Rest Client] utility:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004740000019153345254.png" width="570" height="201" style="display:inline-block; margin:4px;width:15.081cm;height:5.306cm;" class="odt-zoomable" data-zoom-src="images/10000000000004740000019153345254.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004740000019153345254.png" width="570" height="201" style="display:inline-block; margin:4px;width:15.081cm;height:5.306cm;" class="odt-zoomable" data-zoom-src="images/10000000000004740000019153345254.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>The JSON response to the previous request is as follows [1]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004EE0000010E9AF4E549.png" width="631" height="135" style="display:inline-block; margin:4px;width:16.695cm;height:3.572cm;" class="odt-zoomable" data-zoom-src="images/10000000000004EE0000010E9AF4E549.png" /></td></tr></table>
+<p>The response jSON to the previous request is as follows [1]:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004EE0000010E9AF4E549.png" width="631" height="135" style="display:inline-block; margin:4px;width:16.695cm;height:3.572cm;" class="odt-zoomable" data-zoom-src="images/10000000000004EE0000010E9AF4E549.png" /></td></tr></table>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>1</b></div><img src="images/100000000000020E0000009B405BC0BA.png" width="327" height="96" style="display:inline-block; margin:4px;width:8.641cm;height:2.545cm;" class="odt-zoomable" data-zoom-src="images/100000000000020E0000009B405BC0BA.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>2</b></div><img src="images/10000000000001660000009D582D7FD4.png" width="251" height="110" style="display:inline-block; margin:4px;width:6.63cm;height:2.909cm;" class="odt-zoomable" data-zoom-src="images/10000000000001660000009D582D7FD4.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>1</b></div><img src="images/100000000000020E0000009B405BC0BA.png" width="327" height="96" style="display:inline-block; margin:4px;width:8.641cm;height:2.545cm;" class="odt-zoomable" data-zoom-src="images/100000000000020E0000009B405BC0BA.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>2</b></div><img src="images/10000000000001660000009D582D7FD4.png" width="251" height="110" style="display:inline-block; margin:4px;width:6.63cm;height:2.909cm;" class="odt-zoomable" data-zoom-src="images/10000000000001660000009D582D7FD4.png" /></td></tr></table>
 
 <p>In [2], copy the response to the clipboard, then paste it into any text editor [3]:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004DB000000B345A6C2CD.png" width="622" height="89" style="display:inline-block; margin:4px;width:16.445cm;height:2.367cm;" class="odt-zoomable" data-zoom-src="images/10000000000004DB000000B345A6C2CD.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004DB000000B345A6C2CD.png" width="622" height="89" style="display:inline-block; margin:4px;width:16.445cm;height:2.367cm;" class="odt-zoomable" data-zoom-src="images/10000000000004DB000000B345A6C2CD.png" /></td></tr></table>
 
 <p>Isolate the value of the [body] field and change, for example, the votes for the lists. Below [4], we set the votes for all lists to 100:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005350000009F9BBD92F1.png" width="667" height="79" style="display:inline-block; margin:4px;width:17.635cm;height:2.103cm;" class="odt-zoomable" data-zoom-src="images/10000000000005350000009F9BBD92F1.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005350000009F9BBD92F1.png" width="667" height="79" style="display:inline-block; margin:4px;width:17.635cm;height:2.103cm;" class="odt-zoomable" data-zoom-src="images/10000000000005350000009F9BBD92F1.png" /></td></tr></table>
 
-<p>Verify that your JSON string begins with [ and ends with ]. These characters are used to delimit a JSON array. In [5], paste the JSON string above. This will be the value posted to the next URL. To do this, select the HTTP method [POST] [7].</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000389000002951E58C4B7.png" width="453" height="331" style="display:inline-block; margin:4px;width:11.973cm;height:8.745cm;" class="odt-zoomable" data-zoom-src="images/1000000000000389000002951E58C4B7.png" /></td></tr></table>
+<p>Verify that your string jSON begins with [ et se termine par ]. These characters are used to delimit an array jSON. In [5], paste the string jSON above. This will be the value posted for the next URL. To do this, select the method HTTP [POST] [7].</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000389000002951E58C4B7.png" width="453" height="331" style="display:inline-block; margin:4px;width:11.973cm;height:8.745cm;" class="odt-zoomable" data-zoom-src="images/1000000000000389000002951E58C4B7.png" /></td></tr></table>
 
 <ul>
-  <li>In [6], request the URL [setListesElectorales]. This URL is requested using a POST request. The posted value is the JSON array of the competing lists, whose results must be saved to the database;
+  <li>In [6], request URL [setListesElectorales]. This URL is requested with a POST. The posted value is the jSON table of competing lists whose results must be recorded in the database;
   </li>
 </ul>
 
 <p>The following result is obtained:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000012D000000AAEFA1BA96.png" width="211" height="119" style="display:inline-block; margin:4px;width:5.57cm;height:3.147cm;" class="odt-zoomable" data-zoom-src="images/100000000000012D000000AAEFA1BA96.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000012D000000AAEFA1BA96.png" width="211" height="119" style="display:inline-block; margin:4px;width:5.57cm;height:3.147cm;" class="odt-zoomable" data-zoom-src="images/100000000000012D000000AAEFA1BA96.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 <p>The [status=0] field indicates that there were no errors. To verify this, request the competing lists again and check that the changes you made to the lists have been applied:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000047B000002A09AA33DAB.png" width="574" height="336" style="display:inline-block; margin:4px;width:15.175cm;height:8.892cm;" class="odt-zoomable" data-zoom-src="images/100000000000047B000002A09AA33DAB.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000047B000002A09AA33DAB.png" width="574" height="336" style="display:inline-block; margin:4px;width:15.175cm;height:8.892cm;" class="odt-zoomable" data-zoom-src="images/100000000000047B000002A09AA33DAB.png" /></td></tr></table>
 
-<p>We make another [POST] request to calculate the seats won by the lists:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000036B0000026DEF80E326.png" width="438" height="311" style="display:inline-block; margin:4px;width:11.576cm;height:8.216cm;" class="odt-zoomable" data-zoom-src="images/100000000000036B0000026DEF80E326.png" /></td></tr></table>
+<p>We run [POST] again to calculate the seats won by the lists:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000036B0000026DEF80E326.png" width="438" height="311" style="display:inline-block; margin:4px;width:11.576cm;height:8.216cm;" class="odt-zoomable" data-zoom-src="images/100000000000036B0000026DEF80E326.png" /></td></tr></table>
 
-<ul>
-  <li>in [1]: the URL for calculating seats;
+<ol>
+  <li>in [1]: the URL from the seat calculation;
   </li>
-  <li>in [2]: we send a [POST] request;
+  <li>in [2]: run a [POST];
   </li>
-  <li>in [3]: the competing lists. We set the [votes] field to the values from the tutorial, all [seats] are set to 0, and all [eliminate] fields are set to false;
+  <li>in [3]: the competing lists. We assign the values from TD to the [voix] field, all [sieges] fields are set to 0, and all [elimine] fields are set to false;
   </li>
-</ul>
+</ol>
 
-<p>The result obtained is as follows:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000010E00000280D0177E14.png" width="189" height="448" style="display:inline-block; margin:4px;width:5.001cm;height:11.853cm;" class="odt-zoomable" data-zoom-src="images/100000000000010E00000280D0177E14.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>The result is as follows:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000010E00000280D0177E14.png" width="189" height="448" style="display:inline-block; margin:4px;width:5.001cm;height:11.853cm;" class="odt-zoomable" data-zoom-src="images/100000000000010E00000280D0177E14.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
 
 
